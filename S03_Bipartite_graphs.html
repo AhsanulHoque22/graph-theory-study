@@ -54,22 +54,32 @@
 
   <section class="part" id="concepts" aria-labelledby="concepts-h">
     <h2 id="concepts-h">Concepts and theory</h2>
+    <div class="key-box">
+      <h4>What is new on this page</h4>
+      <ul>
+        <li><strong>New, study here:</strong> <a class="goto" data-goto="c34">Concept 3.4</a>, <a class="goto" data-goto="q7">Q7</a>, <a class="goto" data-goto="q40">Q40</a>, <a class="goto" data-goto="q49">Q49</a>, <a class="goto" data-goto="ex34">Exercise 3.4(i)</a> and <a class="goto" data-goto="pp17">PP 17</a> and <a class="goto" data-goto="pp18">PP 18</a>.</li>
+        <li><strong>Already covered, only revise:</strong> Concepts 3.1 to 3.3, <a class="goto" data-goto="q8">Q8</a> and <a class="goto" data-goto="q42">Q42</a>. Each one says where you met it.</li>
+      </ul>
+    </div>
     <p class="lede">For each concept, read the background first. Then read the theory and look at the picture.</p>
 
     <article class="concept" id="c31">
       <h3>3.1 Bipartite graphs</h3>
+      <p class="uses"><strong>Already covered:</strong> The definitions are in <a class="goto" data-goto="th-bip">Chapter 1: bipartite graphs</a>. Edge counts are in <a class="goto" data-goto="w27">Exercise 1.27</a>.</p>
       <details class="background"><summary>Background: two teams</summary><div><p>Think of students and projects. A line joins a student to a project the student likes. No line joins two students, and no line joins two projects. That picture is a bipartite graph.</p></div></details>
       <ul class="points"><li>A graph is <strong>bipartite</strong> if its vertices split into two sets A and B, and every edge joins a vertex of A to a vertex of B.</li><li>We often colour A black and B white. Then every edge joins two different colours.</li><li>The <strong>complete bipartite graph</strong> \(K_{r,s}\) has r black and s white vertices. Every black vertex is joined to every white vertex.</li></ul><p>\(K_{r,s}\) has:</p><div class="math">$$r+s \text{ vertices and } r\times s \text{ edges}$$</div><div class="viz" data-viz="s3-bip" data-goto="c31"></div>
       <p class="uses"><strong>Used in:</strong> <a class="goto" data-goto="q8"></a>, <a class="goto" data-goto="q40"></a>, <a class="goto" data-goto="q42"></a>, <a class="goto" data-goto="q49"></a>, <a class="goto" data-goto="w26"></a>, <a class="goto" data-goto="w27"></a></p>
     </article>
     <article class="concept" id="c32">
       <h3>3.2 How to test: colouring and odd cycles</h3>
+      <p class="uses"><strong>Already covered:</strong> The theorem and its full proof are in <a class="goto" data-goto="c2bip">Theorem 2.1</a> and <a class="goto" data-goto="pp21">PP 21</a>.</p>
       <details class="background"><summary>Background: colouring turn by turn</summary><div><p>Colour one vertex black. Colour its neighbours white. Colour their neighbours black, and so on. If an edge ever joins two vertices of one colour, the graph is not bipartite.</p></div></details>
       <ul class="points"><li><strong>Theorem.</strong> A graph is bipartite exactly when it has no cycle of odd length. The full proof is <a class="goto" data-goto="c2bip">Theorem 2.1</a> and <a class="goto" data-goto="pp21">PP 21</a>.</li><li>A triangle is a cycle of length 3. So a graph with a triangle is never bipartite.</li><li>Colouring level by level is the breadth-first search order.</li></ul><div class="viz" data-viz="s3-color" data-goto="c32"></div>
       <p class="uses"><strong>Used in:</strong> <a class="goto" data-goto="pp18"></a>, <a class="goto" data-goto="q7"></a>, <a class="goto" data-goto="ex34"></a>, <a class="goto" data-goto="pp21"></a></p>
     </article>
     <article class="concept" id="c33">
       <h3>3.3 How many edges can a bipartite graph have?</h3>
+      <p class="uses"><strong>Already covered:</strong> The proofs are in <a class="goto" data-goto="pp19">PP 19</a>, <a class="goto" data-goto="pp20">PP 20</a> and <a class="goto" data-goto="x244">Exercise 2.44</a>.</p>
       <details class="background"><summary>Background: splitting into two groups</summary><div><p>Split 6 people into two groups. Only people in different groups shake hands. The split 3 and 3 gives the most handshakes: 9.</p></div></details>
       <ul class="points"><li>With sides of sizes k and n − k, the graph has at most k(n − k) edges.</li><li>The product is largest when the sides are as equal as possible.</li><li>Proof: <a class="goto" data-goto="pp19">PP 19</a>. A wider fact about triangle-free graphs: <a class="goto" data-goto="pp20">PP 20</a> and <a class="goto" data-goto="x244">Exercise 2.44</a>.</li></ul><div class="math">$$m \le \left\lfloor \frac{n^2}{4} \right\rfloor$$</div><div class="viz" data-viz="s3-max" data-goto="c33"></div>
       <p class="uses"><strong>Used in:</strong> <a class="goto" data-goto="q42"></a>, <a class="goto" data-goto="pp19"></a>, <a class="goto" data-goto="pp20"></a></p>
@@ -148,6 +158,7 @@
     </article>
     <article class="item" id="q8">
       <div class="item-head"><h3>van Steen Q8: the complement of a bipartite graph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q8</span></div>
+      <p class="uses"><strong>Already covered:</strong> <a class="goto" data-goto="w33">Exercise 1.33</a> shows that the complement of a complete bipartite graph is two complete graphs.</p>
       <div class="statement"><p>Show that the <strong>complement</strong> of a bipartite graph need not be bipartite. The complement has the same vertices, with an edge exactly where G has none.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points"><li>One example is enough. Take \(K_{3,3}\).</li><li>In its complement, the three black vertices are all joined to each other. So are the three white ones.</li><li>That gives a triangle. A triangle is an odd cycle, so the complement is not bipartite.</li></ul><div class="viz" data-viz="s3-q8" data-goto="q8"></div>
@@ -162,6 +173,7 @@
     </article>
     <article class="item" id="q42">
       <div class="item-head"><h3>van Steen Q42: the maximum number of edges <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q42</span></div>
+      <p class="uses"><strong>Already covered:</strong> This is the same result as <a class="goto" data-goto="pp19">PP 19</a>.</p>
       <div class="statement"><p>Find the maximum number of edges in a bipartite graph on n vertices.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points"><li>With side sizes \(m_1\) and \(m_2\) there are at most \(m_1 m_2\) edges.</li><li>The product is largest when the sides are equal, or differ by one.</li></ul><div class="math">$$\max m = \left\lfloor \frac{n^2}{4} \right\rfloor$$</div><ul class="points"><li>The proof is <a class="goto" data-goto="pp19">PP 19</a>.</li></ul><div class="viz" data-viz="s3-max" data-goto="q42"></div>
@@ -176,6 +188,7 @@
     </article>
     <article class="item" id="ex34">
       <div class="item-head"><h3>Wilson Exercise 3.4(i): every tree is bipartite</h3><span class="ref">Wilson 3.4(i)</span></div>
+      <p class="uses"><strong>Already covered:</strong> It uses <a class="goto" data-goto="c2bip">Theorem 2.1</a>, met on the Chapter 2 page.</p>
       <div class="statement"><p>Prove that every tree is a bipartite graph. A <strong>tree</strong> is a connected graph with no cycle.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points"><li>A tree has no cycle at all. So it has no cycle of odd length.</li><li>By <a class="goto" data-goto="c32">Concept 3.2</a>, a graph with no odd cycle is bipartite.</li><li><strong>Direct way.</strong> Pick a root. Colour a vertex black if its distance from the root is even, and white if it is odd. Each edge changes the distance by one, so it joins two colours.</li></ul><div class="viz" data-viz="s3-tree" data-goto="ex34"></div>
@@ -185,6 +198,7 @@
       <h3>Also in the guideline for this topic, solved on the chapter pages</h3>
       <ul class="points">
         <li><a class="goto" data-goto="c2bip">Theorem 2.1 and its proof</a></li>
+        <li><a class="goto" data-goto="w33">Exercise 1.33</a>: the complement of a complete bipartite graph</li>
         <li><a class="goto" data-goto="x231">Exercise 2.31(i)</a>: a bipartite graph with an odd number of vertices is non-Hamiltonian</li>
         <li><a class="goto" data-goto="x244">Exercise 2.44</a>: a triangle-free graph on 2k vertices has at most k² edges</li>
         <li><a class="goto" data-goto="w26">Exercise 1.26</a> and <a class="goto" data-goto="w27">Exercise 1.27</a>: bipartite graphs in the table, and edge counts</li>
@@ -252,6 +266,7 @@
     </article>
     <article class="item" id="pp18">
       <div class="item-head"><h3>PP 18: complete and bipartite subgraphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 3</span></div>
+      <p class="uses"><strong>Already covered:</strong> Part (a) uses the triangle argument of <a class="goto" data-goto="pp21">PP 21</a>, part (a).</p>
       <div class="statement"><p><strong>Problem.</strong> Let H be a subgraph of G with at least three vertices.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Can G be bipartite and H be complete?</li><li>(b) Can G be complete and H be bipartite?</li></ul><p>Explain your answers.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points"><li><strong>(a) No.</strong> A complete graph on 3 or more vertices contains a triangle. A subgraph of a bipartite graph is bipartite (<a class="goto" data-goto="q49">Q49</a>), so it has no triangle.</li><li><strong>(b) Yes.</strong> Take G = \(K_3\). Let H be the path through its three vertices, using two edges. H is bipartite.</li></ul><div class="viz" data-viz="s3-pp18" data-goto="pp18"></div>
