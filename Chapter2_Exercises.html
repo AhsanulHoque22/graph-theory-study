@@ -996,23 +996,11 @@
     </article>
     <article class="item" id="pp21">
       <div class="item-head"><h3>PP 21: odd cycles and bipartite graphs</h3><span class="ref">Practice problem</span></div>
-      <div class="statement"><p><strong>Problem.</strong> (a) Prove that a graph containing a triangle is not bipartite. (b) Extend (a) to cycles of length</p>
-<div class="math">$$l\ge 3$$</div>
-<p>: for which</p>
-<div class="math">$$l$$</div>
-<p>does a cycle of length</p>
-<div class="math">$$l$$</div>
-<p>prevent the graph from being bipartite? (c) Prove that a graph is bipartite if and only if it contains no odd cycle.</p></div>
+      <div class="statement"><p><strong>Problem.</strong></p><ul class="points"><li>(a) Prove that a graph containing a triangle is not bipartite.</li><li>(b) Extend (a) to cycles of length \(l\ge 3\): for which \(l\) does a cycle of length \(l\) prevent the graph from being bipartite?</li><li>(c) Prove that a graph is bipartite if and only if it contains no odd cycle.</li></ul></div>
       
       <details class="solution" open><summary>Solution</summary><div><ol class="steps">
      <li><strong>(a)</strong> Let x, y, z be a triangle. In a bipartite graph neighbours lie on opposite sides, so x and y are on opposite sides, y and z are on opposite sides, and x and z are on opposite sides. Three vertices cannot each be on the opposite side from the other two, so there is no bipartition.</li>
-     <li><strong>(b)</strong> Walking around a cycle of length
-     <div class="math">$$l$$</div>
-     each step switches side in a bipartite graph. Returning to the start needs
-     <div class="math">$$l$$</div>
-     steps to be even. So an odd cycle
-     <div class="math">$$l \text{ odd}, \; l\ge 3$$</div>
-     prevents bipartiteness. An even cycle does not, on its own.</li>
+     <li><strong>(b)</strong> Walking around a cycle of length \(l\), each step switches side in a bipartite graph. Returning to the start needs \(l\) steps to be even. So an odd cycle \(l\) (with \(l\) odd and \(l\ge 3\)) prevents bipartiteness. An even cycle does not, on its own.</li>
      <li><strong>(c)</strong> This is Theorem 2.1: bipartite if and only if every cycle is even, that is, if and only if there is no odd cycle.</li>
     </ol></div></details>
     </article>
