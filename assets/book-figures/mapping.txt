@@ -1,0 +1,21 @@
+Book figure images extracted from Intro.-to-Graph-Theory.pdf (Wilson, 5th ed).
+Confirmed by viewing the image:
+fig1-3   two isomorphic graphs (exercise 1.4 context)
+fig1-9   table of connected graphs up to five vertices (exercises 1.8, 1.9, 1.11, 1.12, 1.26)
+fig1-20  adjacency and incidence matrices example
+fig1-22  two graphs to show isomorphic (exercise 1.4)
+fig1-25  graphs to locate in the table (exercise 1.8)
+fig1-26  cycles and complete graphs to locate in the table (exercise 1.9)
+fig1-28  graph with numbered edges (exercise 1.20)
+fig1-29  adjacency matrix (exercise 1.22)
+fig1-30  incidence matrix (exercise 1.23)
+fig1-33  complete bipartite graphs K1,3, K2,3, K3,3, K4,3 (exercise 1.25 context)
+fig1-34  the cube Q3 with labels
+fig1-39  digraph (exercises 1.39, 1.41)
+fig1-45  the eight-circles graph (exercise 1.47)
+fig1-47  three digraphs (exercise 1.37)
+fig1-59  H1 and H2 subgraphs (exercise 1.49)
+fig1-60  stacking result (exercise 1.49)
+fig1-61  four cubes (exercise 1.49)
+fig1-62  four cubes with no solution (exercise 1.50)
+Not yet confirmed (figure numbers uncertain): images bk-001, 003-007, 010-011, 012-018, 020, 027-029, 030-032, 035-038, 040-044, 046, 048-051.

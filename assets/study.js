@@ -1,0 +1,430 @@
+/* Shared behaviour for every study-material page.
+   - Registry: where every named item lives (section page + anchor).
+   - data-goto="key" links resolve to the right page and anchor, from any page.
+   - Each figure with data-goto gets a "Go to" link under it.
+   - Every page gets a Previous / Next section footer.
+   Add new sections or items to REGISTRY; every page picks them up. */
+(function () {
+  'use strict';
+
+  var SECTIONS = [
+    { n: 1, title: 'Modelling with graphs', file: 'S01_Modelling_with_graphs.html' },
+    { n: 2, title: 'Degrees, paths and distance', file: 'S02_Degrees_paths_distance.html' },
+    { n: 3, title: 'Bipartite graphs', file: null },
+    { n: 4, title: 'Graphs and matrices', file: null },
+    { n: 5, title: 'Directed graphs and tournaments', file: null },
+    { n: 6, title: 'Scheduling: paths in directed networks', file: null },
+    { n: 7, title: 'Trees', file: null },
+    { n: 8, title: 'Rooted trees and decision trees', file: null },
+    { n: 9, title: 'Eulerian and Hamiltonian graphs', file: null },
+    { n: 10, title: 'Planar graphs', file: null },
+    { n: 11, title: 'Colouring', file: null },
+    { n: 12, title: 'Connectivity, matchings and flows', file: null },
+    { n: 13, title: 'Spectral graph theory', file: null },
+    { n: 14, title: 'Random graphs and networks', file: null }
+  ];
+
+  /* key -> label and the section number that holds it */
+  var REGISTRY = {
+    c11: { s: 1, label: 'Concept 1.1: what a graph is' },
+    c12: { s: 1, label: 'Concept 1.2: the state graph' },
+    c13: { s: 1, label: 'Concept 1.3: directed graphs' },
+    c14: { s: 1, label: 'Concept 1.4: breadth-first search' },
+    c15: { s: 1, label: 'Concept 1.5: puzzles with graph pictures' },
+    'ch0notes': { s: 1, file: 'Chapter0_Exercises.html', label: 'Chapter 0: short notes' },
+    'ch0-01': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.1' }, 'ch0-02': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.2' },
+    'ch0-03': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.3' }, 'ch0-04': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.4' },
+    'ch0-05': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.5' }, 'ch0-06': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.6' },
+    'ch0-07': { s: 1, file: 'Chapter0_Exercises.html', label: 'Exercise 0.7' },
+    'th-iso': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: isomorphism' }, 'th-comp': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: components' },
+    'th-sub': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: subgraphs, deleting and contracting' }, 'th-del': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: deleting' }, 'th-con': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: contracting' },
+    'th-mat': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: adjacency and incidence matrices' }, 'th-bip': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: bipartite graphs' },
+    'th-basic': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: basic terms' }, 'th-count': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: counting graphs' }, 'th-deg': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: degree sequences' },
+    'th-named': { s: 1, file: 'Chapter1_Exercises.html', label: 'Theory: named families' },
+    'c2walk': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: walks, trails, paths and cycles' },
+    'c2conn': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: connectivity and edges' },
+    'c2bip': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: bipartite graphs' },
+    'c2edges': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: bounds on the number of edges' },
+    'c2sep': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: separating sets and cut-vertices' },
+    'c2kappa': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: vertex connectivity and 2-connected graphs' },
+    'c2euler': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: Eulerian graphs' },
+    'c2ham': { s: 2, file: 'Chapter2_Exercises.html', label: 'Chapter 2: Hamiltonian graphs' },
+    ex147: { s: 1, label: 'Exercise 1.47' }, ex148: { s: 1, label: 'Exercise 1.48' },
+    ex149: { s: 1, label: 'Exercise 1.49' }, ex150: { s: 1, label: 'Exercise 1.50' },
+    pp1: { s: 1, label: 'PP 1: wolf, goat and cabbage' }, pp2: { s: 1, label: 'PP 2: jealous husbands' },
+    pp3: { s: 1, label: 'PP 3: three jealous wives' }, pp4: { s: 1, label: 'PP 4: water jugs' },
+    c21: { s: 2, label: 'Concept 2.1: degree and the handshaking lemma' },
+    c22: { s: 2, label: 'Concept 2.2: density, complete graphs, complements' },
+    c23: { s: 2, label: 'Concept 2.3: walks, paths, distance, diameter' },
+    c24: { s: 2, label: 'Concept 2.4: proof tools' },
+    q4: { s: 2, label: 'Exercise 2.1 (van Steen Q4)' }, q5: { s: 2, label: 'Exercise 2.2 (van Steen Q5)' },
+    q6: { s: 2, label: 'Exercise 2.3 (van Steen Q6)' }, q21: { s: 2, label: 'Exercise 2.4 (van Steen Q21)' },
+    q22: { s: 2, label: 'Exercise 2.5 (van Steen Q22)' },
+    pp5: { s: 2, label: 'PP 5: density' }, pp6: { s: 2, label: 'PP 6: twelve edges, six vertices of degree 3' },
+    pp7: { s: 2, label: 'PP 7: degrees 5 or 6' }, pp8: { s: 2, label: 'PP 8: same degree' },
+    pp9: { s: 2, label: 'PP 9: n vertices, n edges' }, pp10: { s: 2, label: 'PP 10: paths of length 2' },
+    pp11: { s: 2, label: 'PP 11: many edges force connectivity' }, pp12: { s: 2, label: 'PP 12: a triangle or its complement' },
+    pp13: { s: 2, label: 'PP 13: long paths and cycles' }, pp14: { s: 2, label: 'PP 14: longest paths share a vertex' },
+    pp15: { s: 2, label: 'PP 15: diameter at most 2' }, pp16: { s: 2, label: 'PP 16: diameter of the complement' }
+  };
+
+  var body = document.body;
+  var here = parseInt(body.getAttribute('data-section'), 10);
+
+  var currentFile = location.pathname.split('/').pop();
+
+  function pageFor(key) {
+    var item = REGISTRY[key];
+    if (!item) return null;
+    var file = item.file || (SECTIONS[item.s - 1] && SECTIONS[item.s - 1].file);
+    if (!file) return null;
+    return { file: file, s: item.s, label: item.label };
+  }
+
+  function hrefFor(key) {
+    var p = pageFor(key);
+    if (!p) return null;
+    return (p.file === currentFile ? '' : p.file) + '#' + key;
+  }
+
+  /* 1. resolve every data-goto link on the page */
+  document.querySelectorAll('[data-goto]').forEach(function (el) {
+    if (el.tagName === 'A') return;
+  });
+  document.querySelectorAll('a[data-goto]').forEach(function (a) {
+    var key = a.getAttribute('data-goto');
+    var href = hrefFor(key);
+    if (!href && document.getElementById(key)) href = '#' + key; // an item on this same page
+    if (href) a.setAttribute('href', href);
+    else { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.textContent = a.textContent + ' (not written yet)'; }
+    if (!a.textContent.trim() || a.textContent.trim() === '') a.textContent = (REGISTRY[key] || {}).label || key;
+  });
+
+  /* 2. a "Go to" row under each figure that belongs to an item */
+  document.querySelectorAll('.viz[data-goto]').forEach(function (viz) {
+    var key = viz.getAttribute('data-goto');
+    var p = pageFor(key);
+    if (!p) return;
+    if (p.file === currentFile) return; // a figure already sits in its own item: no self-link
+    var row = document.createElement('p');
+    row.className = 'viz-goto';
+    var a = document.createElement('a');
+    a.className = 'goto';
+    a.href = hrefFor(key);
+    a.textContent = 'Go to: ' + p.label;
+    row.appendChild(a);
+    viz.parentNode.insertBefore(row, viz.nextSibling);
+  });
+
+  /* 3. Previous / Next section footer on every page */
+  var footer = document.getElementById('section-nav');
+  if (footer) {
+    var prev = SECTIONS[here - 2], next = SECTIONS[here];
+    footer.innerHTML = '';
+    function link(sec, dir) {
+      var el = document.createElement(sec && sec.file ? 'a' : 'span');
+      el.className = 'nav-link' + (sec && sec.file ? '' : ' disabled');
+      var label = sec ? ('Section ' + sec.n + ': ' + sec.title) : 'none';
+      if (sec && sec.file) el.setAttribute('href', sec.file);
+      el.textContent = (dir === 'prev' ? '← ' : '') + label + (dir === 'next' ? ' →' : '');
+      if (sec && !sec.file) el.textContent += ' (not written yet)';
+      return el;
+    }
+    if (prev) footer.appendChild(link(prev, 'prev'));
+    else footer.appendChild(document.createElement('span'));
+    var backPlan = document.createElement('a');
+    backPlan.className = 'nav-link';
+    backPlan.href = '../Graph_Theory_Study_Plan.html';
+    backPlan.textContent = 'Back to the study plan';
+    footer.appendChild(backPlan);
+    if (next) footer.appendChild(link(next, 'next'));
+  }
+  /* 4. Top bar drop-downs: hovering a top bar button lists the items in that part (rule N22) */
+  function labelOf(article) {
+    var h = article.querySelector('h3');
+    return h ? h.textContent.trim() : article.id;
+  }
+  document.querySelectorAll('nav.index a[href^="#"]').forEach(function (link) {
+    var id = link.getAttribute('href').slice(1);
+    var part = document.getElementById(id);
+    if (!part) return;
+    var items = [];
+    part.querySelectorAll('article[id]').forEach(function (art) {
+      if (!art.closest('.doubts') || part.id === 'doubts') items.push(art);
+    });
+    if (!items.length) return;
+    var group = document.createElement('span');
+    group.className = 'nav-group';
+    link.parentNode.insertBefore(group, link);
+    group.appendChild(link);
+    var menu = document.createElement('ul');
+    menu.className = 'nav-menu';
+    menu.setAttribute('aria-label', link.textContent.trim() + ' items');
+    items.forEach(function (art) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + art.id;
+      a.textContent = labelOf(art);
+      li.appendChild(a);
+      menu.appendChild(li);
+    });
+    group.appendChild(menu);
+  });
+
+  /* 5. Highlight a line (rule N29). Select text, then press Highlight in the toolbar.
+     Highlights are kept per page in localStorage and painted again on every visit.
+     Each text block (p, li, h4, td, dt, dd) has a key: its article id and its position in that article. */
+  var HL_KEY = 'gt-highlights-' + (currentFile || 'index');
+  var HL_BLOCKS = 'p, li, h4, td, dt, dd';
+  var HL_EXTRA = 'h1, h2, h3, summary, th, figcaption, blockquote, div.math';
+  var HL_SKIP = '.viz, nav, .progress-block, .topbar, .viz-goto';
+  var hlStore = {};
+  try { hlStore = JSON.parse(localStorage.getItem(HL_KEY) || '{}'); } catch (e) { hlStore = {}; }
+
+  function hlSave() {
+    try { localStorage.setItem(HL_KEY, JSON.stringify(hlStore)); } catch (e) { /* storage full or blocked: highlight still works this visit */ }
+  }
+
+  var blocks = [];
+
+  /* A block is a list of units: a run of text (length = its characters) or one MathJax formula (length 1). */
+  function hlUnits(block) {
+    var out = [];
+    (function walk(node) {
+      for (var c = node.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { if (c.data.length) out.push({ type: 'text', node: c, len: c.data.length }); }
+        else if (c.nodeType === 1) {
+          var tag = c.tagName.toLowerCase();
+          if (tag === 'mjx-container') out.push({ type: 'math', el: c, len: 1 });
+          else if (tag !== 'script' && tag !== 'style') walk(c);
+        }
+      }
+    })(block);
+    return out;
+  }
+
+  function hlLength(block) {
+    return hlUnits(block).reduce(function (s, u) { return s + u.len; }, 0);
+  }
+
+  /* offset, in units, of a DOM point from the start of the block. A point inside a formula counts as
+     just before the formula (start point) or just after it (end point). */
+  function hlPos(block, bn, bo, isStart) {
+    var base = bn.nodeType === 3 ? bn.parentNode : bn;
+    var mc = base.closest ? base.closest('mjx-container') : null;
+    if (mc && block.contains(mc)) {
+      bo = Array.prototype.indexOf.call(mc.parentNode.childNodes, mc) + (isStart ? 0 : 1);
+      bn = mc.parentNode;
+    }
+    var r = document.createRange();
+    r.setStart(block, 0);
+    r.setEnd(bn, bo);
+    var pos = 0;
+    hlUnits(block).forEach(function (u) {
+      if (u.type === 'math') { if (r.intersectsNode(u.el)) pos += 1; return; }
+      if (u.node === bn) { pos += bo; return; }
+      if (r.intersectsNode(u.node)) pos += u.len;
+    });
+    return pos;
+  }
+
+  function hlUnwrap(block) {
+    block.querySelectorAll('mark.hl').forEach(function (m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    block.querySelectorAll('.hl-math').forEach(function (f) { f.classList.remove('hl-math'); f.removeAttribute('title'); });
+    block.normalize();
+  }
+
+  function hlWrap(block, s, e) {
+    var pos = 0;
+    hlUnits(block).forEach(function (u) {
+      if (u.type === 'math') {
+        if (pos >= s && pos < e) { u.el.classList.add('hl-math'); u.el.title = 'Click to remove this highlight'; }
+        pos += 1;
+        return;
+      }
+      var from = pos, a = Math.max(s, pos), z = Math.min(e, pos + u.len);
+      pos += u.len;
+      if (a >= z) return;
+      var start = a - from, end = z - from;
+      var mid = u.node;
+      if (start > 0) mid = mid.splitText(start);
+      if (mid.data.length > end - start) mid.splitText(end - start);
+      var m = document.createElement('mark');
+      m.className = 'hl';
+      m.title = 'Click to remove this highlight';
+      mid.parentNode.insertBefore(m, mid);
+      m.appendChild(mid);
+    });
+  }
+
+  function hlPaint(block) {
+    hlUnwrap(block);
+    (hlStore[block.getAttribute('data-hl-key')] || []).forEach(function (iv) {
+      hlWrap(block, iv[0], iv[1]);
+    });
+  }
+
+  /* keys: text blocks as before (oid#n), so saved highlights keep their place; headings, table headers,
+     summaries, captions, quotes and display formulas get their own prefix (x:oid#n) */
+  function buildBlocks() {
+    var counts = {};
+    document.querySelectorAll(HL_BLOCKS).forEach(function (el) {
+      if (el.closest(HL_SKIP)) return;
+      if (el.querySelector(HL_BLOCKS)) return; /* only the innermost block gets a key */
+      var owner = el.closest('article[id], section[id]');
+      var oid = owner ? owner.id : 'main';
+      counts[oid] = (counts[oid] || 0) + 1;
+      el.setAttribute('data-hl-key', oid + '#' + counts[oid]);
+      blocks.push(el);
+    });
+    var counts2 = {};
+    document.querySelectorAll(HL_EXTRA).forEach(function (el) {
+      if (el.closest(HL_SKIP)) return;
+      if (el.closest(HL_BLOCKS) || el.querySelector(HL_BLOCKS + ', ' + HL_EXTRA)) return; /* innermost, outside text blocks */
+      var owner = el.closest('article[id], section[id]');
+      var oid = owner ? owner.id : 'main';
+      counts2[oid] = (counts2[oid] || 0) + 1;
+      el.setAttribute('data-hl-key', 'x:' + oid + '#' + counts2[oid]);
+      blocks.push(el);
+    });
+  }
+
+  /* MathJax typesets the formulas after the script runs: build the blocks and paint only after that */
+  function whenTypeset(fn) {
+    function ready() {
+      var mj = window.MathJax;
+      if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(fn, fn);
+      else fn();
+    }
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready);
+  }
+
+  whenTypeset(function () {
+    buildBlocks();
+    blocks.forEach(function (b) {
+      if (hlStore[b.getAttribute('data-hl-key')]) hlPaint(b);
+    });
+  });
+
+  function hlMerge(list) {
+    var sorted = list.slice().sort(function (a, b) { return a[0] - b[0]; });
+    var out = [];
+    sorted.forEach(function (iv) {
+      var last = out[out.length - 1];
+      if (last && iv[0] <= last[1]) last[1] = Math.max(last[1], iv[1]);
+      else out.push([iv[0], iv[1]]);
+    });
+    return out;
+  }
+
+  function hlSubtract(list, s, e) {
+    var out = [];
+    list.forEach(function (iv) {
+      if (iv[1] <= s || iv[0] >= e) { out.push(iv); return; }
+      if (iv[0] < s) out.push([iv[0], s]);
+      if (iv[1] > e) out.push([e, iv[1]]);
+    });
+    return out;
+  }
+
+  /* the selection, if it touches a text block */
+  function hlSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var r = sel.getRangeAt(0);
+    var touches = blocks.some(function (b) { return r.intersectsNode(b); });
+    return touches ? r : null;
+  }
+
+  /* per block: the unit span of the selection inside that block */
+  function hlSpans(r) {
+    var spans = [];
+    blocks.forEach(function (b) {
+      if (!r.intersectsNode(b)) return;
+      var s = 0, e = hlLength(b);
+      if (b.contains(r.startContainer)) s = hlPos(b, r.startContainer, r.startOffset, true);
+      if (b.contains(r.endContainer)) e = hlPos(b, r.endContainer, r.endOffset, false);
+      if (e > s) spans.push({ block: b, key: b.getAttribute('data-hl-key'), s: s, e: e });
+    });
+    return spans;
+  }
+
+  /* the floating toolbar */
+  var bar = document.createElement('div');
+  bar.className = 'hl-bar';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', 'Highlight selected text');
+  function hlButton(text, onPick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.addEventListener('mousedown', function (ev) { ev.preventDefault(); }); /* keep the selection */
+    b.addEventListener('click', onPick);
+    return b;
+  }
+  var status = document.createElement('span');
+  status.className = 'sr-only';
+  status.setAttribute('aria-live', 'polite');
+  bar.appendChild(hlButton('Highlight', function () { hlAdd(); }));
+  document.body.appendChild(bar);
+  document.body.appendChild(status); /* outside the toolbar, so screen readers hear it while the toolbar is hidden */
+
+  function hlHide() { bar.classList.remove('is-open'); }
+
+  function hlPlace(r) {
+    var rect = r.getBoundingClientRect();
+    var x = Math.min(Math.max(rect.left + rect.width / 2, 150), window.innerWidth - 150);
+    var y = rect.top > 60 ? rect.top - 48 : rect.bottom + 8;
+    bar.style.left = x + 'px';
+    bar.style.top = y + 'px';
+  }
+
+  function hlAdd() {
+    var r = hlSelection();
+    if (!r) return;
+    var spans = hlSpans(r); /* read every offset before the DOM changes */
+    spans.forEach(function (sp) {
+      hlStore[sp.key] = hlMerge((hlStore[sp.key] || []).concat([[sp.s, sp.e]]));
+      hlPaint(sp.block);
+    });
+    hlSave();
+    status.textContent = 'Highlighted';
+    window.getSelection().removeAllRanges();
+    hlHide();
+  }
+
+  document.addEventListener('selectionchange', function () {
+    var r = hlSelection();
+    if (!r) { hlHide(); return; }
+    hlPlace(r);
+    bar.classList.add('is-open');
+  });
+  /* scrolling keeps the toolbar with the selection; it only hides when the selection is gone */
+  window.addEventListener('scroll', function () {
+    var r = hlSelection();
+    if (!r) { hlHide(); return; }
+    hlPlace(r);
+    bar.classList.add('is-open');
+  }, { passive: true });
+
+  /* click a highlight (text or formula) to remove it: subtract its span from the block's saved list */
+  document.addEventListener('click', function (ev) {
+    var m = ev.target.closest ? ev.target.closest('mark.hl, .hl-math') : null;
+    if (!m) return;
+    var block = m.closest('[data-hl-key]');
+    if (!block) return;
+    var key = block.getAttribute('data-hl-key');
+    var s = hlPos(block, m, 0, true);
+    var e = s + (m.classList.contains('hl-math') ? 1 : m.textContent.length);
+    var list = hlSubtract(hlStore[key] || [], s, e);
+    if (list.length) hlStore[key] = list; else delete hlStore[key];
+    hlPaint(block);
+    hlSave();
+    status.textContent = 'Highlight removed';
+  });
+})();

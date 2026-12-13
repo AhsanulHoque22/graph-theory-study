@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 exercises (Wilson)</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="2c">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="plan.html"><span aria-hidden="true">&larr;</span> Back to the study plan</a>
+  <span class="crumb">Wilson Chapter 2 notes</span>
+</nav>
+
+<main class="sheet">
+  <header>
+    <h1>Wilson, Chapter 2: connectivity, Eulerian graphs and applications</h1>
+    <p class="muted">Covered in class: Section 2.1 up to Theorem 2.4, Section 2.2 (Eulerian graphs and digraphs), and Section 2.4 (shortest path, critical path, travelling salesman). Section 2.3 is not covered in class and is not here, except the two items the exam guideline lists.</p>
+    <p>Each theorem has its statement, its proof where it is needed, and a figure. Exercises follow the theory, then the practice problems on the same topics.</p>
+  </header>
+<p class="gl-legend"><span class="gl-mark">Not in guideline</span> marks material outside the exam guideline. It is kept, marked, and not removed. Material removed from this page is in <a href="archive/Chapter2_removed_2026-12-13.html">the archive</a>.</p>
+
+  <nav class="index" aria-label="Parts of this chapter">
+    <a href="#theory">Theory</a>
+    <a href="#solved">Exercises</a>
+    <a href="#pp">Practice problems</a>
+    <a href="#pending">Still open</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="part" id="theory" aria-labelledby="theory-h">
+    <h2 id="theory-h">Theory from Wilson, Chapter 2</h2>
+    <p class="lede">Read in order: Section 2.1 (connectivity), Section 2.2 (Eulerian), Section 2.4 (applications). Each theorem is stated as in Wilson, then proved or explained, then drawn.</p>
+
+    <section class="notation" id="ch2-notation" aria-labelledby="ch2-notation-h">
+      <h3 id="ch2-notation-h">Notation used on this page</h3>
+      <p class="muted">These symbols are used exactly as in Wilson, Chapter 2. A symbol marked with * is added for this course.</p>
+      <table class="grid">
+        <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>v₀ → v₁ → … → vₖ</td><td>A walk of length k. Each arrow is an edge (or an arc in a digraph).</td></tr>
+          <tr><td>Closed walk</td><td>A walk that ends at the vertex where it started, <span>$$v_0=v_k$$</span>.</td></tr>
+          <tr><td>Path, cycle</td><td>A path has no repeated vertex. A cycle is a closed walk with no repeated vertex except its first and last.</td></tr>
+          <tr><td>Eulerian</td><td>A graph or digraph is Eulerian when it has a closed walk that uses every edge (or arc) exactly once.</td></tr>
+          <tr><td>Hamiltonian</td><td>A graph or digraph is Hamiltonian when it has a cycle through every vertex.</td></tr>
+          <tr><td>|S|, Ø</td><td>|S| is the number of elements in a set S. Ø is the empty set.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <h3 class="part-h">Section 2.1: connectivity (up to Theorem 2.4)</h3>
+
+<article class="concept" id="c2walk">
+      <h3>Walks, trails, paths and cycles</h3>
+      <details class="background"><summary>Background: going from one vertex to another</summary><div><p>A walk is a route through a graph: you follow edges, one after another. The rules below make the route stricter, step by step.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 2.1):</strong> A <em>walk</em> in G is a finite sequence of edges</p>
+        <div class="math">$$v_0v_1,\ v_1v_2,\ \ldots,\ v_{m-1}v_m$$</div>
+        <p>in which any two consecutive edges are adjacent or identical. Its <em>length</em> is the number of edges. A walk in which all the edges are distinct is a <em>trail</em>. If, in addition, the vertices</p>
+        <div class="math">$$v_0,\ v_1,\ \ldots,\ v_m$$</div>
+        <p>are distinct (except possibly the first and last), the trail is a <em>path</em>. A walk, path or trail is <em>closed</em> if</p>
+        <div class="math">$$v_0=v_m$$</div>
+        <p>and a closed path with at least one edge is a <em>cycle</em>.</p></div>
+      <ul class="points">
+        <li>A loop is a cycle of length 1. A pair of multiple edges is a cycle of length 2.</li>
+        <li>A cycle of length 3 is a <strong>triangle</strong>.</li>
+        <li>Every path is a trail, and every trail is a walk. The converse is false: a trail can repeat a vertex.</li>
+        <li>The distance between two vertices and the diameter are in <a href="S02_Degrees_paths_distance.html#c23">Concept 2.3 in Section 2</a>.</li>
+      </ul>
+      <div class="viz" data-viz="ch2walk" data-goto="c2walk"></div>
+    </article>
+
+    <article class="concept" id="c2bip">
+      <h3>Theorem 2.1: bipartite graphs and even cycles</h3>
+      <details class="background"><summary>Background: two colours with no clash</summary><div><p>A graph is bipartite if its vertices split into two sets A and B so that every edge joins A to B. Equivalently, you can colour the vertices with two colours so that no edge has two ends of the same colour.</p></div></details>
+      <div class="book-def"><p><strong>Theorem 2.1 (Wilson).</strong> A graph G is bipartite if and only if every cycle of G has even length.</p></div>
+      <h4 class="sub-h">Proof</h4>
+      <p><strong>Part 1: if G is bipartite, every cycle has even length.</strong></p>
+      <p>Proof:</p>
+      <ol class="steps">
+        <li>Since G is bipartite, we can divide its vertices into two disjoint sets A and B.</li>
+        <li>Every edge connects a vertex from A to a vertex from B.</li>
+        <li>Consider a cycle:
+          <div class="math">$$v_0 \to v_1 \to v_2 \to \cdots \to v_m \to v_0$$</div>
+        </li>
+        <li>Assume v<sub>0</sub> belongs to A. Since edges connect different sets, the vertices must alternate:
+          <div class="math">$$A \to B \to A \to B \to \cdots$$</div>
+        </li>
+        <li>To return to the starting vertex v<sub>0</sub>, we must return to set A. Therefore, the cycle must contain an even number of edges.</li>
+      </ol>
+      <p>Hence, every cycle has even length. &#9633;</p>
+      <p><strong>Part 2: if every cycle has even length, G is bipartite.</strong></p>
+      <p>Proof:</p>
+      <ol class="steps">
+        <li>Choose any vertex v in the connected graph G. (If G is not connected, apply the argument to each component.)</li>
+        <li>Divide all vertices into two sets:
+          <ul>
+            <li><strong>Set A:</strong> vertices whose shortest distance from v is even (0, 2, 4, ...).</li>
+            <li><strong>Set B:</strong> vertices whose shortest distance from v is odd (1, 3, 5, ...).</li>
+          </ul>
+        </li>
+        <li>Now, suppose two vertices belonging to the same set are connected by an edge.</li>
+        <li>Their shortest paths to v have the same length, so they have the same parity. The two shortest paths and the edge between them form a closed walk of odd length, and such a walk contains an odd cycle.</li>
+        <li>But this contradicts the given condition that every cycle has even length.</li>
+        <li>Therefore, no two vertices within the same set can be adjacent. Every edge must connect a vertex from A to a vertex from B.</li>
+      </ol>
+      <p>Hence, G is bipartite. &#9633;</p>
+      <div class="viz" data-viz="ch2bip" data-goto="c2bip"></div>
+      <h4 class="sub-h">The method: two-colouring test</h4>
+      <div class="key-box">
+        <h4>Two-colouring test</h4>
+        <ol class="steps">
+          <li><strong>Pick</strong> an uncoloured vertex and give it colour A.</li>
+          <li><strong>Colour the neighbours</strong> of every coloured vertex with the other colour.</li>
+          <li><strong>Check each edge.</strong> If an edge joins two vertices of the same colour, stop: the graph has an odd cycle and is not bipartite.</li>
+          <li><strong>Repeat</strong> from step 1 for any uncoloured vertex in another component.</li>
+          <li><strong>If no edge clashes,</strong> the colours give the two sets A and B: the graph is bipartite.</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="concept" id="c2edges">
+      <h3>Bounds on the number of edges in a connected graph</h3>
+      <details class="background"><summary>Background: how many edges can a graph have?</summary><div><p>A tree is a connected graph with no cycles. A tree uses the fewest edges.</p>
+        <div class="math">$$\text{The complete graph } K_n \text{ joins every pair of vertices.}$$</div>
+        <p>So it uses the most.</p></div></details>
+      <p>The textbook now moves to a new topic: <strong>Bounds on the number of edges in a connected graph.</strong></p>
+      <div class="math">$$\text{For a simple connected graph with } n \text{ vertices:}$$</div>
+      <p><strong>Minimum number of edges:</strong></p>
+      <div class="math">$$m \ge n - 1$$</div>
+      <p>This happens when the graph is a tree (no cycles).</p>
+      <p><strong>Maximum number of edges:</strong></p>
+      <div class="math">$$m \le \frac{n(n-1)}{2}$$</div>
+      <div class="math">$$\text{This happens when the graph is complete } (K_n).$$</div>
+      <p>Therefore:</p>
+      <div class="math">$$n - 1 \le m \le \frac{n(n-1)}{2}$$</div>
+    </article>
+
+    <article class="concept" id="c2conn">
+      <h3>Theorem 2.2 and Corollary 2.3: how many edges a graph with k components has</h3>
+      <details class="background"><summary>Background: components and the edge count</summary><div><p>A component is a maximal connected piece. A graph with k components has at least n - k edges, because each piece needs a tree's worth of edges to be connected. It can have many more, but not more than a complete graph on each piece allows.</p></div></details>
+      <div class="book-def"><p><strong>Theorem 2.2 (Wilson).</strong></p>
+        <div class="math">$$\text{Let } G \text{ be a simple graph on } n \text{ vertices. If } G \text{ has } k \text{ components, then the number } m \text{ of edges satisfies}$$</div>
+        <div class="math">$$n-k \le m \le \tfrac12 (n-k)(n-k+1)$$</div></div>
+      <div class="viz" data-viz="th22" data-goto="c2conn"></div>
+      <div class="book-def"><p><strong>Corollary 2.3 (Wilson).</strong></p>
+        <div class="math">$$\text{Any simple graph with } n \text{ vertices and more than } \tfrac12 (n-1)(n-2) \text{ edges is connected.}$$</div></div>
+      <p><strong>Proof.</strong> Suppose G is disconnected, so</p>
+      <div class="math">$$k \ge 2$$</div>
+      <p>By Theorem 2.2,</p>
+      <div class="math">$$m \le \tfrac12 (n-k)(n-k+1)$$</div>
+      <p>Since</p>
+      <div class="math">$$n-k \le n-2$$</div>
+      <p>this is at most</p>
+      <div class="math">$$\tfrac12 (n-2)(n-1)$$</div>
+      <p>So G has at most</p>
+      <div class="math">$$\tfrac12 (n-1)(n-2)$$</div>
+      <p>edges, which contradicts the hypothesis.</p>
+      <div class="viz" data-viz="cor23" data-goto="c2conn"></div>
+    </article>
+
+    <article class="concept" id="c2menger">
+      <h3>Menger's Theorem (Theorem 2.4)</h3>
+      <p><strong>Important theorem</strong></p>
+      <p><strong>Textbook statement:</strong></p>
+      <p>A graph \(G\) is \(k\)-edge-connected if and only if any two distinct vertices of \(G\) are joined by at least \(k\) paths, no two of which have any edges in common.</p>
+      <h4 class="sub-h">What does this mean?</h4>
+      <ul class="points">
+        <li>\(k\)-edge-connected means we need to remove at least \(k\) edges to disconnect the graph.</li>
+        <li>Edge-disjoint paths mean the paths cannot share any edges.</li>
+        <li>They can share vertices, but they cannot share edges.</li>
+      </ul>
+      <h4 class="sub-h">Example:</h4>
+      <p>Suppose two vertices \(u\) and \(v\) are connected by 3 edge-disjoint paths.</p>
+      <p>This means:</p>
+      <ul class="points">
+        <li>Path 1 uses one set of edges.</li>
+        <li>Path 2 uses another set of edges.</li>
+        <li>Path 3 uses another set of edges.</li>
+      </ul>
+      <p>You must remove at least one edge from each path to disconnect \(u\) from \(v\).</p>
+      <p>Therefore, the graph has edge connectivity of at least 3.</p>
+      <div class="viz" data-viz="th24" data-goto="c2menger"></div>
+      <p><strong>Remember:</strong></p>
+      <div class="math">$$\boxed{k\text{-edge-connected}\iff k\text{ edge-disjoint paths}}$$</div>
+    </article>
+
+    <article class="concept" id="c2sep">
+      <h3>Separating Set and Cut-Vertex</h3>
+      <p>Now the textbook introduces a similar concept, but instead of removing edges, we remove vertices.</p>
+      <h4 class="sub-h">Separating Set</h4>
+      <p>A separating set in a connected graph \(G\) is a set of vertices whose deletion makes the graph disconnected.</p>
+      <p><strong>Important:</strong> When we delete a vertex, all edges connected to that vertex are also deleted.</p>
+      <p>For example, suppose removing vertices \(w\) and \(x\) disconnects a graph.</p>
+      <p>Then:</p>
+      <div class="math">$$\{w,x\}$$</div>
+      <p>is called a separating set.</p>
+      <p>The textbook's Figure 2.6 gives examples of separating sets:</p>
+      <ul class="points">
+        <li><div class="math">$$\{w,x\}$$</div></li>
+        <li><div class="math">$$\{w,x,y\}$$</div></li>
+      </ul>
+      <p>Both are separating sets because deleting them makes the graph disconnected.</p>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-6.png" alt="Book Figure 2.6: the graph left after deleting w and x" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.6: the disconnected graph left after removing w and x (screenshot from Wilson).</figcaption></figure>
+      <h4 class="sub-h">Cut-Vertex</h4>
+      <p>A cut-vertex is simply a separating set containing exactly one vertex.</p>
+      <p>In other words:</p>
+      <p><strong>A cut-vertex is a vertex whose removal disconnects the graph.</strong></p>
+      <p>Look at Figure 2.7 in your textbook.</p>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-7.png" alt="Book Figure 2.7: a cut-vertex v" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.7: the vertex v is a cut-vertex (screenshot from Wilson).</figcaption></figure>
+      <p>The central vertex \(v\) is a cut-vertex.</p>
+      <p>Why?</p>
+      <ol class="steps">
+        <li>Initially, the graph is connected.</li>
+        <li>Remove vertex \(v\).</li>
+        <li>The left and right parts become disconnected.</li>
+      </ol>
+      <p>Therefore, \(v\) is a cut-vertex.</p>
+      <div class="viz" data-viz="cutv" data-goto="c2sep"></div>
+    </article>
+
+    <article class="concept" id="c2kappa">
+      <h3>Vertex Connectivity \(\kappa(G)\)</h3>
+      <p>The textbook defines vertex connectivity as:</p>
+      <div class="math">$$\boxed{\kappa(G)=\text{size of the smallest separating set}}$$</div>
+      <p>In simple words:</p>
+      <p>It tells us the minimum number of vertices we must remove to disconnect a graph.</p>
+      <h4 class="sub-h">Example</h4>
+      <p>Suppose the smallest separating set is:</p>
+      <div class="math">$$\{w,x\}$$</div>
+      <p>Then:</p>
+      <div class="math">$$\boxed{\kappa(G)=2}$$</div>
+      <p>This means:</p>
+      <ul class="points">
+        <li>Removing one vertex cannot disconnect the graph.</li>
+        <li>Removing two particular vertices can disconnect the graph.</li>
+      </ul>
+      <h4 class="sub-h">What is a k-connected graph?</h4>
+      <p>A graph is called \(k\)-connected if:</p>
+      <div class="math">$$\boxed{\kappa(G)\geq k}$$</div>
+      <p>For example:</p>
+      <table>
+        <tr><th>Connectivity</th><th>Meaning</th></tr>
+        <tr><td>1-connected</td><td>At least 1 vertex must be removed to disconnect it.</td></tr>
+        <tr><td>2-connected</td><td>At least 2 vertices must be removed.</td></tr>
+        <tr><td>3-connected</td><td>At least 3 vertices must be removed.</td></tr>
+      </table>
+      <h3>Relationship between 2-connected graphs and paths</h3>
+      <p>Your textbook gives another important result:</p>
+      <p>A graph with at least 3 vertices is 2-connected if and only if any two distinct vertices are joined by at least two paths with no other vertices in common.</p>
+      <div class="viz" data-viz="twoiff" data-goto="c2kappa"></div>
+      <p>This is similar to Menger's theorem, but there is one important difference.</p>
+      <table>
+        <tr><th>Edge connectivity</th><th>Vertex connectivity</th></tr>
+        <tr><td>Paths cannot share edges.</td><td>Paths cannot share internal vertices.</td></tr>
+        <tr><td>Called edge-disjoint paths.</td><td>Called internally vertex-disjoint paths.</td></tr>
+      </table>
+      <p><strong>Example:</strong></p>
+      <p>If two vertices have two internally vertex-disjoint paths, removing any single internal vertex cannot destroy both paths.</p>
+      <div class="viz" data-viz="twoconn" data-goto="c2kappa"></div>
+      <p>This is the key idea behind 2-connectivity.</p>
+      <h3>Final exam revision</h3>
+      <table>
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td>Edge-disjoint paths</td><td>Paths that share no edges.</td></tr>
+        <tr><td>Separating set</td><td>Set of vertices whose removal disconnects the graph.</td></tr>
+        <tr><td>Cut-vertex</td><td>A single vertex whose removal disconnects the graph.</td></tr>
+        <tr><td>Vertex connectivity \(\kappa(G)\)</td><td>Size of the smallest separating set.</td></tr>
+        <tr><td>\(k\)-connected graph</td><td>A graph with vertex connectivity at least \(k\).</td></tr>
+        <tr><td>2-connected graph</td><td>Any two vertices have two internally vertex-disjoint paths.</td></tr>
+      </table>
+      <p><strong>The most important distinction to remember:</strong></p>
+      <ul class="points">
+        <li>Edge connectivity → Remove edges.</li>
+        <li>Vertex connectivity → Remove vertices.</li>
+        <li>Cut-vertex → Removing just one vertex disconnects the graph.</li>
+      </ul>
+      <p>These concepts are closely related, but don't confuse edge-disjoint paths with vertex-disjoint paths.</p>
+    </article>
+
+    <h3 class="part-h">Section 2.2: Eulerian graphs and digraphs</h3>
+
+    <article class="concept" id="c2euler">
+      <h3>Eulerian graphs: Lemma 2.8, Theorem 2.9 and Corollaries 2.10 and 2.11 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: the Konigsberg bridges</summary><div><p>In 1735 Euler asked whether you can cross each of the seven bridges of Konigsberg exactly once and return to the start. The answer depends only on the degrees of the land areas, which is the idea of this section.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's definitions (Section 2.2).</strong> A connected graph G is <em>Eulerian</em> if it has a closed trail that includes every edge of G. A connected graph is <em>semi-Eulerian</em> if it has a trail, not closed, that includes every edge.</p></div>
+      <div class="book-def"><p><strong>Lemma 2.8 (Wilson).</strong> If every vertex of G has degree at least 2, then G contains a cycle.</p></div>
+      <p><strong>Proof.</strong></p>
+      <ol class="steps">
+        <li>If G has a loop or a multiple edge, that already gives a cycle. So assume G is simple.</li>
+        <li>Start at any vertex v0. Walk to a neighbour v1. From each vi, walk to a neighbour vi+1 different from vi-1. This is always possible, because vi has degree at least 2.</li>
+        <li>G has finitely many vertices, so some vertex repeats. Take the first repeated vertex vk. The part of the walk between its two occurrences is a cycle.</li>
+      </ol>
+      <div class="book-def"><p><strong>Theorem 2.9 (Euler, 1735).</strong> A connected graph G is Eulerian if and only if the degree of each vertex of G is even.</p></div>
+      <p><strong>Proof.</strong></p>
+      <ol class="steps">
+        <li><strong>Eulerian implies even.</strong> Each pass of an Eulerian trail through a vertex uses two edges at it. Every edge is used once, so the degree is a sum of 2s, hence even.</li>
+        <li><strong>Even implies Eulerian.</strong> Induction on the number of edges. Every vertex has degree at least 2, so Lemma 2.8 gives a cycle C. If C contains every edge, we are done.</li>
+        <li>Otherwise remove the edges of C. The remaining graph has even degrees, and each component has an Eulerian trail by induction. Since G is connected, some component meets C, so the trails can be joined into one closed trail of G.</li>
+      </ol>
+      <div class="viz" data-viz="th29" data-goto="c2euler"></div>
+      <div class="viz" data-viz="ch2euler" data-goto="c2euler"></div>
+      <div class="book-def"><p><strong>Corollary 2.10 (Wilson).</strong> A connected graph is Eulerian if and only if its set of edges can be split into edge-disjoint cycles.</p></div>
+      <div class="viz" data-viz="cor210" data-goto="c2euler"></div>
+      <div class="book-def"><p><strong>Corollary 2.11 (Wilson).</strong> A connected graph is semi-Eulerian if and only if it has exactly two vertices of odd degree.</p></div>
+      <div class="viz" data-viz="cor211" data-goto="c2euler"></div>
+      <ul class="points">
+        <li>The two odd vertices of a semi-Eulerian graph are the start and the end of the semi-Eulerian trail.</li>
+        <li>The proofs of Corollaries 2.10 and 2.11 are in <a class="goto" data-goto="x218">Exercise 2.18</a>.</li>
+      </ul>
+      <div class="book-def"><p><strong>Theorem 2.12 (Wilson).</strong> Let G be an Eulerian graph. The following construction always produces an Eulerian trail. Start at any vertex u and traverse the edges in any order, subject to two rules: (i) erase each edge as you traverse it, and erase any isolated vertices that result; (ii) use a bridge only when there is no alternative.</p></div>
+      <p>The figure above shows the construction on a small graph. Rule (ii) is the reason the trail never gets stuck.</p>
+    </article>
+
+    <article class="concept" id="c2digraph">
+      <h3>Theorem 2.13: Eulerian digraphs</h3>
+      <div class="book-def"><p><strong>Theorem 2.13 (Wilson).</strong> A strongly connected digraph is Eulerian if and only if</p>
+      <div class="math">$$\text{for each vertex } v, \quad \operatorname{outdeg}(v)=\operatorname{indeg}(v)$$</div></div>
+      <p>The proof is the same as for Theorem 2.9, and Wilson leaves it as an exercise: <a class="goto" data-goto="x223">Exercise 2.23</a>. The idea: follow arcs in their direction. Each time you enter a vertex, you can leave it again, so arcs in and out must balance.</p>
+      <div class="viz" data-viz="th213" data-goto="c2digraph"></div>
+    </article>
+
+    <article class="concept" id="c2infinite">
+      <h3>Theorems 2.14 and 2.15: infinite Eulerian graphs</h3>
+      <div class="book-def"><p><strong>Theorem 2.14 (Wilson).</strong> Let G be a countable connected graph which is Eulerian. Then (i) G has no vertices of odd degree; (ii) for each finite subgraph H of G, the infinite graph K obtained by deleting the edges of H has at most two infinite components; (iii) if, in addition, each vertex of H has even degree, then K has exactly one infinite component.</p></div>
+      <div class="book-def"><p><strong>Theorem 2.15 (Wilson).</strong> If G is a connected countable graph, then G is Eulerian if and only if conditions (i), (ii) and (iii) of Theorem 2.14 are satisfied.</p></div>
+      <ul class="points">
+        <li><strong>Condition (i).</strong> Every vertex has even degree, as in the finite case.</li>
+        <li><strong>Condition (ii).</strong> Removing a finite set of edges leaves at most two infinite pieces. A two-way infinite path leaves exactly two.</li>
+        <li><strong>Condition (iii).</strong> When the removed edges form a finite part where every vertex has even degree, exactly one infinite piece remains.</li>
+      </ul>
+      <div class="viz" data-viz="th214" data-goto="c2infinite"></div>
+    </article>
+
+    <h3 class="part-h">Section 2.4: applications (shortest path, critical path, travelling salesman)</h3>
+
+    <article class="concept" id="c2sp">
+      <h3>The shortest path problem (labelling algorithm)</h3>
+      <details class="background"><summary>Background: a weighted graph</summary><div><p>A weighted graph has a number w(e) on each edge e, for example a road length or a travel time. The weight of a path is the sum of its edge weights. The shortest path problem asks for a path from A to L with the least total weight.</p></div></details>
+      <div class="book-def"><p><strong>Wilson's method (Section 2.4).</strong> Move across the graph, labelling each vertex V with l(V), the shortest distance from A found so far. Labels are permanent or temporary. The method works when every weight is non-negative.</p></div>
+      <ol class="steps">
+        <li><strong>Start.</strong> Give A the permanent label 0.</li>
+        <li><strong>Update.</strong> For each neighbour of the newest permanent vertex, give it the temporary label (its label + the edge weight), or keep a smaller temporary label.</li>
+        <li><strong>Make permanent.</strong> The smallest temporary label becomes permanent.</li>
+        <li><strong>Repeat</strong> steps 2 and 3 until the target vertex is permanent. Its label is the shortest distance.</li>
+        <li><strong>Trace back.</strong> An edge uv is on a shortest path when
+          <div class="math">$$l(v)-l(u)=w(uv)$$</div>
+          Read the path back from the target.</li>
+      </ol>
+      <div class="viz" data-viz="sp1" data-goto="c2sp"></div>
+      <ul class="points">
+        <li>Wilson's example is Figure 2.35, with the labels in Figure 2.36. For the exercises, see <a class="goto" data-goto="x236">Exercise 2.36</a> (Figure 2.42) and <a class="goto" data-goto="x237">Exercise 2.37</a> (Figure 2.35).</li>
+      </ul>
+    </article>
+
+    <article class="concept" id="c2crit">
+      <h3>The critical path problem</h3>
+      <details class="background"><summary>Background: what is a critical path?</summary><div><p>Imagine building a house. Some jobs must wait for other jobs. The whole job is finished only when every chain of jobs is finished. The longest chain decides the total time. That longest chain is the critical path.</p></div></details>
+      <h4 class="sub-h">Words to know</h4>
+      <ul class="points">
+        <li><strong>Activity.</strong> One task, such as painting the walls. In the picture it is an arrow.</li>
+        <li><strong>Duration.</strong> How many days the task takes. It is the number on the arrow.</li>
+        <li><strong>Event.</strong> A dot. It is a moment when some tasks are finished.</li>
+        <li><strong>Slack.</strong> How many days a task can be late without making the whole job late.</li>
+        <li><strong>Critical path.</strong> The chain of tasks with no slack. It sets the total time.</li>
+      </ul>
+      <h4 class="sub-h">The method, step by step</h4>
+      <ol class="steps">
+        <li><strong>Step 1: earliest days (left to right).</strong> Start at S on day 0. For each dot, look at the tasks that arrive at it. For each one, add the duration to the day that task starts. The earliest day of the dot is the largest of these sums.</li>
+        <li><strong>Step 2: total time.</strong> The earliest day of the last dot T is the total time of the job.</li>
+        <li><strong>Step 3: latest days (right to left).</strong> Start at T with the total time. For each dot, look at the tasks that leave it. For each one, take the latest day of the task's end and subtract the duration. The latest day of the dot is the smallest of these numbers.</li>
+        <li><strong>Step 4: slack.</strong> For a task, slack = (latest day of its end) - (earliest day of its start) - (duration). Slack 0 means the task has no room to wait.</li>
+        <li><strong>Step 5: critical path.</strong> Join the tasks with slack 0 from S to T. This chain is the critical path.</li>
+      </ol>
+      <h4 class="sub-h">Worked example</h4>
+      <p>Look at the figure below. It has six dots, S, a, b, c, d and T. The table shows the two days for each dot.</p>
+      <table>
+        <tr><th>Dot</th><th>Earliest day</th><th>Latest day</th><th>Slack</th></tr>
+        <tr><td>S</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>a</td><td>3</td><td>4</td><td>1</td></tr>
+        <tr><td>b</td><td>2</td><td>2</td><td>0</td></tr>
+        <tr><td>d</td><td>5</td><td>6</td><td>1</td></tr>
+        <tr><td>c</td><td>8</td><td>8</td><td>0</td></tr>
+        <tr><td>T</td><td>11</td><td>11</td><td>0</td></tr>
+      </table>
+      <p>The dots with slack 0 are S, b, c and T. The critical path is S to b to c to T. The job takes 2 + 6 + 3 = 11 days. Tasks a and d have 1 day of slack each.</p>
+      <div class="viz" data-viz="cp1" data-goto="c2crit"></div>
+      <ul class="points">
+        <li>Wilson's example is Figure 2.37 (the activity network). For the exercises, see <a class="goto" data-goto="x239">Exercise 2.39</a> (latest times, Figures 2.37 and 2.38) and <a class="goto" data-goto="x240">Exercise 2.40</a> (longest path, Figure 2.44).</li>
+      </ul>
+    </article>
+
+    <article class="concept" id="c2tsp">
+      <h3>The travelling salesman problem</h3>
+      <div class="book-def"><p><strong>Definition (Wilson, Section 2.4).</strong> In a weighted complete graph, find a Hamiltonian cycle (a tour through every vertex once, back to the start) with the least total weight.</p></div>
+      <ul class="points">
+        <li><strong>No efficient method is known.</strong> For
+          <div class="math">$$n$$</div>
+          cities there are
+          <div class="math">$$\frac{(n-1)!}{2}$$</div>
+          tours, so checking them all is slow when
+          <div class="math">$$n$$</div>
+          is large.</li>
+        <li>Wilson's approach: use a heuristic that is quick but may give only an approximation.</li>
+        <li>The example below checks every tour through A for four cities.</li>
+      </ul>
+      <div class="viz" data-viz="tsp1" data-goto="c2tsp"></div>
+      <ul class="points">
+        <li>For the exercises: <a class="goto" data-goto="x242">Exercise 2.42</a> (travelling salesman, Figure 2.46) and <a class="goto" data-goto="x243">Exercise 2.43</a> (greatest-weight Hamiltonian cycle, Figure 2.41).</li>
+      </ul>
+    </article>
+  </section>
+
+
+  <section class="part" id="solved" aria-labelledby="solved-h">
+    <h2 id="solved-h">Exercises</h2>
+    <p class="lede">Only the exercises on the topics covered in class, and the two Section 2.3 items the exam guideline lists. Exercises 2.36 to 2.40 are worked out on the book's figures.</p>
+<article class="item" id="x21">
+      <div class="item-head"><h3>Exercise 2.1: trails, paths, cycles and cutsets in the Petersen graph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.1s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The Petersen graph is labelled as in Exercise 1.4: outer ring O1 to O5, inner star I1 to I5.</p><p><strong>Question.</strong> (i) a trail of length 5; (ii) a path of length 9; (iii) cycles of lengths 5, 6, 8 and 9; (iv) cutsets with three, four and five edges.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Trail of length 5:</strong> O1, O5, O4, O3, I4, I1 (edges O1O5, O5O4, O4O3, O3I4, I4I1 are all different).</li>
+          <li><strong>(ii) Path of length 9:</strong> O1, O5, O4, O3, O2, I2, I3, I4, I1, I5. All ten vertices are different.</li>
+          <li><strong>(iii) Cycles:</strong> length 5: O1, O5, O4, O3, O2. Length 6: I1, I4, O3, O4, O5, O1. Length 8: I1, I4, O3, O4, I5, I2, O2, O1. Length 9: I1, I4, O3, O4, I5, I2, I3, O5, O1.</li>
+          <li><strong>(iv) Cutsets:</strong> the three edges at O2 (O1O2, O2O3, O2I2) form a cutset of size 3. Size 4: O1O2, O2O3, I2I3, I2I5. Size 5: O1O2, O2O3, O5I3, I2I5, I3I4. Each set disconnects the graph, and removing any one of its edges reconnects it.</li>
+        </ul>
+        <div class="viz" data-viz="ch2pet" data-goto="x21"></div>
+      </div></details>
+    </article>
+<article class="item" id="x24">
+      <div class="item-head"><h3>Exercise 2.4: prove Corollary 2.3 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Corollary 2.3: any simple graph with n vertices and more than (\(n-1\))(\(n-2\))/2 edges is connected.</p><p><strong>Question.</strong> Prove it, using Theorem 2.2.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Assume the graph is disconnected.</strong> Then it has k components, with k at least 2. Theorem 2.2 gives an upper bound for the number m of edges (see the <a class="goto" href="#c2conn">connectivity note</a>):</li>
+        </ul>
+        <div class="math">$$m \le \frac{(n-k)(n-k+1)}{2}$$</div>
+        <ul class="points">
+          <li><strong>The bound is largest when k is smallest.</strong> The expression (\(n-k\))(\(n-k\)+1) decreases as k increases, so for k at least 2 it is at most (\(n-2\))(\(n-1\)). So m is at most (\(n-1\))(\(n-2\))/2.</li>
+          <li><strong>Contradiction.</strong> The graph has more than (\(n-1\))(\(n-2\))/2 edges, so it cannot be disconnected. It is connected.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+<article class="item" id="x215">
+      <div class="item-head"><h3>Exercise 2.15: Eulerian or semi-Eulerian graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.15s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Theorem 2.9 says a connected graph is Eulerian if all degrees are even. Corollary 2.11 says it is semi-Eulerian if exactly two degrees are odd.</p><p><strong>Question.</strong> Which of K(5), K(2,3), the cube, the octahedron and the Petersen graph are Eulerian or semi-Eulerian?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) K(5):</strong> every vertex has degree 4, which is even. Eulerian.</li>
+          <li><strong>(ii) K(2,3):</strong> two vertices have degree 3 and three have degree 2. Exactly two odd degrees. Semi-Eulerian.</li>
+          <li><strong>(iii) The cube:</strong> all eight vertices have degree 3. Eight odd degrees. Neither.</li>
+          <li><strong>(iv) The octahedron:</strong> every vertex has degree 4. Eulerian.</li>
+          <li><strong>(v) The Petersen graph:</strong> all ten vertices have degree 3. Neither.</li>
+        </ul>
+        <p class="muted">Book answer: Eulerian, semi-Eulerian, neither, Eulerian, neither. Matches.</p>
+        
+      </div></details>
+    </article>
+<article class="item" id="x216">
+      <div class="item-head"><h3>Exercise 2.16: Eulerian and semi-Eulerian graphs in the table of Figure 1.9 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.16s</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The table of Figure 1.9 lists the connected simple graphs. It is in the <a class="goto" href="Chapter1_Exercises.html#th-deg">degree sequence note</a>.</p><p><strong>Question.</strong> Locate all the Eulerian and semi-Eulerian graphs in the table.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: table of connected simple graphs" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 1.9: table of connected simple graphs (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps">
+          <li><strong>Check the graph is connected.</strong> Theorem 2.9 and Corollary 2.11 are for connected graphs.</li>
+          <li><strong>Read the degree of each vertex.</strong> The degree sequence in the table gives these.</li>
+          <li><strong>Count the vertices of odd degree.</strong></li>
+          <li><strong>Zero odd vertices:</strong> the graph is Eulerian (Theorem 2.9).</li>
+          <li><strong>Exactly two odd vertices:</strong> the graph is semi-Eulerian (Corollary 2.11). Its trail starts and ends at those two vertices.</li>
+          <li><strong>Any other count:</strong> the graph is neither.</li>
+        </ol>
+        <ul class="points">
+          <li><strong>Eulerian (book answer):</strong> 1, 4, 8, 18, 21, 25, 31.</li>
+          <li><strong>Semi-Eulerian (book answer):</strong> 2, 3, 6, 7, 9, 13, 14, 16, 17, 19, 22, 23, 26, 28, 30.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+<article class="item" id="x217">
+      <div class="item-head"><h3>Exercise 2.17: Eulerian complete, complete bipartite, Platonic, wheel and cube graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.17</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Use Theorem 2.9: the graph is Eulerian when every degree is even.</p><p><strong>Question.</strong> (i) For which n is K(n) Eulerian? (ii) Which K(r,s) are Eulerian? (iii) Which Platonic graphs are Eulerian? (iv) For which n is W(n) Eulerian? (v) For which k is Q(k) Eulerian?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) K(n).</strong> Every vertex has degree \(n-1\). This is even when \(n\) is odd. So K(n) is Eulerian for odd \(n\) and not otherwise (for \(n\ge 3\)).</li>
+          <li><strong>(ii) K(r,s).</strong> Vertices on one side have degree s, and those on the other side have degree r. All degrees are even exactly when r and s are both even.</li>
+          <li><strong>(iii) Platonic graphs.</strong> The tetrahedron (degree 3), the cube (degree 3), the icosahedron (degree 5) and the dodecahedron (degree 3) have odd degrees. The octahedron has degree 4, so it is Eulerian. Only the octahedron is Eulerian.</li>
+          <li><strong>(iv) W(n).</strong> The rim vertices always have degree 3, which is odd. So W(n) is never Eulerian.</li>
+          <li><strong>(v) Q(k).</strong> Every vertex has degree k. So Q(k) is Eulerian exactly when k is even.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+<article class="item" id="x218">
+      <div class="item-head"><h3>Exercise 2.18: prove Corollaries 2.10 and 2.11 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.18</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Corollary 2.10: a connected graph is Eulerian if and only if its edges split into edge-disjoint cycles. Corollary 2.11: a connected graph is semi-Eulerian if and only if it has exactly two vertices of odd degree.</p><p><strong>Question.</strong> Prove both.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Corollary 2.10.</strong></p>
+        <ul class="points">
+          <li><strong>If the graph is Eulerian:</strong> follow the Eulerian trail. Whenever it returns to a vertex it has already visited, the part between the two visits is a closed trail. Cutting the trail at repeated vertices gives edge-disjoint cycles that cover all edges.</li>
+          <li><strong>If the edges split into cycles:</strong> each cycle adds 2 to the degree of each of its vertices, so every degree is even. The graph is connected, so it is Eulerian by Theorem 2.9.</li>
+        </ul>
+        <p><strong>Corollary 2.11.</strong></p>
+        <ul class="points">
+          <li><strong>If there is a semi-Eulerian trail</strong> from u to w (u not equal to w): every vertex other than u and w is passed through, so has even degree. The degrees of u and w are odd. So there are exactly two odd vertices.</li>
+          <li><strong>If there are exactly two odd vertices u and w:</strong> add an edge uw. Now every degree is even, so the graph is Eulerian by Theorem 2.9. Remove the new edge from the Eulerian trail. The result is a trail from u to w that uses every original edge: the graph is semi-Eulerian.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+    <article class="item" id="x219">
+      <div class="item-head"><h3>Exercise 2.19: trails covering a graph with odd vertices, and the Figure 2.20 pen-strokes <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G be a connected graph with k (&gt; 0) vertices of odd degree. (i) Show that the minimum number of trails that together include every edge of G, and have no edge in common, is k/2. (ii) How many continuous pen-strokes are needed to draw the diagram in Figure 2.20 without repeating any line?</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-20.png" alt="Book Figure 2.20: diagram for Exercise 2.19(ii)" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.20: diagram for Exercise 2.19(ii) (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p><strong>(i)</strong></p>
+  <ol class="steps">
+   <li>Join the k odd vertices in pairs by k/2 new edges. Every vertex now has even degree, and the new graph is still connected.</li>
+   <li>By Theorem 2.9 it has an Eulerian circuit. Delete the k/2 new edges from it. This cuts the circuit into exactly k/2 trails that together contain every edge of G, with no edge in common.</li>
+   <li><strong>Lower bound.</strong> Each odd vertex of G must be an end of at least one of these trails. A trail has only two ends, so at least k/2 trails are needed.</li>
+  </ol>
+  <p><strong>(ii)</strong></p>
+  <ol class="steps">
+   <li>I read Figure 2.20 from the screenshot: the outer circle and the inner circle each meet the four spokes at four points, and the middle circle meets the spokes at four points of degree 4.</li>
+   <li>So the points on the outer and inner circles are the 8 odd vertices (degree 3). Here
+   <div class="math">$$k=8$$</div></li>
+   <li>By (i), the minimum number of pen-strokes is
+   <div class="math">$$\frac k2 = 4$$</div></li>
+  </ol>
+  <p><strong>Answer.</strong> Four pen-strokes.</p></div></details>
+    </article>
+    <article class="item" id="x221">
+      <div class="item-head"><h3>Exercise 2.21: randomly traceable Eulerian graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> An Eulerian graph is randomly traceable from v if, whenever we start from v and traverse the graph in an arbitrary way, never using any edge twice, we eventually obtain an Eulerian trail. (i) Show that the graph in Figure 2.22 is randomly traceable. (ii) Give an Eulerian graph that is not randomly traceable. (iii) Why might such a graph suit an exhibition layout?</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-22.png" alt="Book Figure 2.22: graph for Exercise 2.21(i)" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.22: graph for Exercise 2.21(i) (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p><strong>(i)</strong></p>
+  <p>Let v be the labelled vertex in the middle. Vertex v has degree 6, the right vertex R has degree 4, and every other vertex has degree 2. Every degree is even, so the graph is Eulerian.</p>
+  <ol class="steps">
+   <li><strong>Forced passages.</strong> A vertex of degree 2 is entered by one edge and left by the other, so a walk that reaches it must go through. The left part is the 4-cycle v-T-L-B-v. The right part is four paths of length 2 from v to R, through TR, M1, M2 and BR.</li>
+   <li><strong>A stuck walk is at v.</strong> Suppose a walk gets stuck at a vertex x other than v. Each earlier pass through x used two edges at x, and the final arrival used one more. So an odd number of edges at x is used. But every degree is even, so all edges at x can be used only if the count is even. Contradiction. So the walk can only be stuck at v.</li>
+   <li><strong>Stuck at v means everything is used.</strong> Getting stuck at v uses all six edges at v. The left cycle is entered only through v-T and v-B, so the walk covers it completely when it uses those two edges. Each right path v-X-R is used completely when its edge at v is used. So every edge is used.</li>
+   <li>So every such walk ends, at v, after using every edge once. That is an Eulerian trail, so the graph is randomly traceable from v.</li>
+  </ol>
+  <p><strong>(ii)</strong> The bowtie: two triangles sharing the vertex c. It is Eulerian (all degrees even). Start at a and go a to b to c to a. Now a has used both its edges, so the walk stops. The other triangle is never traced, so the walk is not an Eulerian trail. The bowtie is not randomly traceable from a.</p>
+  <p><strong>(iii)</strong> A randomly traceable graph lets a visitor walk through the exhibition without following a fixed route, and still see every corridor exactly once.</p></div></details>
+    </article>
+    <article class="item" id="x222">
+      <div class="item-head"><h3>Exercise 2.22: an Eulerian trail in the tournament of Figure 2.23 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 2.23 is a tournament: it has one arc between each pair of vertices. Find an Eulerian trail in it.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-23.png" alt="Book Figure 2.23: tournament for Exercise 2.22" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.23: tournament for Exercise 2.22 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p>I read the ten arcs from the figure: a to b, a to e, b to d, b to e, c to a, c to b, d to a, d to c, e to c, e to d. Each vertex has in-degree 2 and out-degree 2, and the digraph is strongly connected. By Theorem 2.13 an Eulerian trail exists.</p>
+  <ol class="steps">
+   <li>a to e, e to d, d to a, a to b, b to d, d to c, c to b, b to e, e to c, c to a.</li>
+  </ol>
+  <p><strong>Answer.</strong> The trail a, e, d, a, b, d, c, b, e, c, a uses each of the 10 arcs once, following their directions. This agrees with the book's answer.</p></div></details>
+    </article>
+<article class="item" id="x223">
+      <div class="item-head"><h3>Exercise 2.23: Theorem 2.13 and the digraph analogues of Corollaries 2.10 and 2.11 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.23</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Theorem 2.13: a strongly connected digraph is Eulerian if and only if, for each vertex, the in-degree equals the out-degree.</p><p><strong>Question.</strong> Prove Theorem 2.13, and the digraph analogues of Corollaries 2.10 and 2.11.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Theorem 2.13, "only if".</strong> In an Eulerian trail, each visit to a vertex uses one arc in and one arc out. So the in-degree and out-degree of each vertex are equal.</li>
+          <li><strong>Theorem 2.13, "if".</strong> Follow arcs from any vertex until you get stuck. Because in-degree equals out-degree, you can only get stuck at the start. Cut out this closed trail, and insert further closed trails into it, as in the proof of Theorem 2.9. Strong connectivity makes this possible at every step.</li>
+          <li><strong>Digraph analogue of Corollary 2.10.</strong> A strongly connected digraph is Eulerian if and only if its arcs split into arc-disjoint directed cycles. The proof is the same as in Exercise 2.18.</li>
+          <li><strong>Digraph analogue of Corollary 2.11.</strong> A weakly connected digraph has an open Eulerian trail if and only if one vertex has out-degree one more than in-degree, one vertex has in-degree one more than out-degree, and all others balance. Add an arc from the second vertex to the first and use Theorem 2.13.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+<article class="item" id="x224">
+      <div class="item-head"><h3>Exercise 2.24: a circular arrangement of nine 1s, nine 2s and nine 3s <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.24</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let D have the vertices 11, 12, 13, 21, 22, 23, 31, 32, 33. An arc joins ij to kl exactly when</p>
+<div class="math">$$j=k$$</div><p><strong>Question.</strong> Find an Eulerian trail in D, and use it to get a circular arrangement of 27 symbols in which each triple (111, 233, ...) occurs exactly once.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Step 1: check the degrees.</strong> Each vertex ij has out-arcs ij to jk for
+          <div class="math">$$k=1,2,3$$</div>
+          So out-degree 3. Each vertex kl has in-arcs ij to kl for
+          <div class="math">$$i=1,2,3$$</div>
+          So in-degree 3. The digraph is strongly connected, so Theorem 2.13 gives an Eulerian trail.</li>
+          <li><strong>Step 2: find the trail</strong> by following arcs, never reusing an arc (Hierholzer's method). It uses all 27 arcs.</li>
+          <li><strong>Step 3: read the symbols.</strong> Each vertex ij gives the first symbol i. Going round the trail gives a circular list of 27 symbols.</li>
+          <li><strong>Result:</strong> 111211312212313213322232333.</li>
+          <li><strong>Check.</strong> Each arc of the trail is a triple ijk, read as three consecutive symbols. The 27 arcs give 27 different triples, so every triple from 111 to 333 occurs exactly once.</li>
+        </ul>
+        
+      </div></details>
+    </article>
+    <article class="item" id="x226">
+      <div class="item-head"><h3>Exercises 2.25 and 2.26: Eulerian trails in the infinite lattices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> 2.25: (i) find an Eulerian trail in the infinite square lattice S; (ii) verify that S satisfies the conditions of Theorem 2.14. 2.26: repeat Exercise 2.25 for the infinite triangular lattice.</p></div>
+      
+      <details class="solution" open><summary>Solution</summary><div><p><strong>Part (ii) and 2.26 (conditions).</strong> Both lattices are connected and locally finite, so they are countable (Corollary 1.5). The conditions of Theorem 2.14 are checked as follows.</p>
+  <ol class="steps">
+   <li><strong>Condition (i).</strong> Every vertex of S has degree 4, and every vertex of the triangular lattice has degree 6. No vertex has odd degree.</li>
+   <li><strong>Conditions (ii) and (iii).</strong> Let H be any finite subgraph. Choose a large square box B that contains all of H. Outside B, no edge has been deleted, and the vertices outside B form one connected region (the outside of a box is connected in both lattices). Every infinite component of K must meet this region, so K has exactly one infinite component. This gives (ii), and also (iii), since K has exactly one infinite component whenever H's vertices have even degree.</li>
+  </ol>
+  <p>By Theorem 2.15 (Ore), a countable connected graph satisfying (i) to (iii) is Eulerian. So both lattices are Eulerian.</p>
+  <p><strong>Still open.</strong> An explicit two-way Eulerian trail for S (2.25(i)) and for the triangular lattice (2.26). Theorem 2.15 gives existence only, and I have not yet written a trail that is provably complete for the whole infinite lattice.</p></div></details>
+    </article>
+    <article class="item" id="x2_20">
+      <div class="item-head"><h3>Exercise 2.20: Fleury's algorithm on the graph of Figure 2.21 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Use Fleury's algorithm to produce an Eulerian trail for the graph in Figure 2.21.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-21.png" alt="Book Figure 2.21: graph for Exercise 2.20" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.21: graph for Exercise 2.20 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p>Name the vertices of Figure 2.21 as follows: a (top left), b (bottom left), u (top middle, labelled u in the figure), c (bottom middle), d (top right of the middle block), e (bottom of the middle block), f (top right), g (bottom right). The 12 edges are au, ac, bu, bc, uc, ud, ce, de, df, eg, ef, gd. Every vertex has even degree (a, b, f, g have degree 2; u, c, d, e have degree 4), so the graph is Eulerian.</p>
+  <ol class="steps">
+   <li>Start at a. Both a-u and a-c are safe (neither is a bridge). Take a-u.</li>
+   <li>At u, take u-b. Then b-c, then c-u.</li>
+   <li>At u, take u-d (the only edge left at u). Then d-f, f-e.</li>
+   <li>At e, take e-g (ed and ec are still available, and e-g is not a bridge). Then g-d.</li>
+   <li>At d, take d-e. Then e-c, then c-a.</li>
+  </ol>
+  <p><strong>Answer.</strong> The Eulerian trail is a, u, b, c, u, d, f, e, g, d, e, c, a. It uses all 12 edges once each. I checked the bridge condition at each step by computer.</p></div></details>
+    </article>
+    <article class="item" id="x231">
+      <div class="item-head"><h3>Exercise 2.31 (i): bipartite graphs with an odd number of vertices are non-Hamiltonian</h3><span class="ref">Wilson 2.31</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Consider a bipartite graph G with sides A and B. Prove that, if G has an odd number of vertices, then G is non-Hamiltonian.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Proof.</strong> A Hamiltonian cycle alternates between A and B, because each edge joins A to B. Going round the cycle, the vertices alternate A, B, A, B, and so on, so the cycle has the same number of vertices in A as in B. Then the total number of vertices is even, which contradicts the assumption. So G is non-Hamiltonian.</p>
+      </div></details>
+    </article>
+    <article class="item" id="x236">
+      <div class="item-head"><h3>Exercise 2.36: shortest path from A to G <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Use the shortest path algorithm to find the shortest path from A to G in the weighted graph of Figure 2.42.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-42.png" alt="Book Figure 2.42: weighted graph for Exercise 2.36" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.42: weighted graph for Exercise 2.36 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+   <li>A gets the permanent label:
+     <div class="math">$$A=0$$</div>
+     Its neighbours get temporary labels:
+     <div class="math">$$B=30,\quad C=50$$</div></li>
+   <li>B has the smallest temporary label, so it becomes permanent:
+     <div class="math">$$B=30$$</div>
+     From B the labels update to:
+     <div class="math">$$C=30+19=49,\quad D=36,\quad E=30+40=70$$</div></li>
+   <li>D becomes permanent:
+     <div class="math">$$D=36$$</div>
+     From D the labels update to:
+     <div class="math">$$C=36+12=48,\quad F=36+23=59$$</div>
+     E keeps its label:
+     <div class="math">$$E=70$$</div></li>
+   <li>C becomes permanent:
+     <div class="math">$$C=48$$</div>
+     From C, F improves to:
+     <div class="math">$$F=48+10=58$$</div></li>
+   <li>F becomes permanent:
+     <div class="math">$$F=58$$</div>
+     From F the labels update to:
+     <div class="math">$$E=58+11=69,\quad G=58+20=78$$</div></li>
+   <li>E becomes permanent:
+     <div class="math">$$E=69$$</div>
+     From E, G improves to:
+     <div class="math">$$G=69+8=77$$</div></li>
+   <li>G becomes permanent, so the shortest distance from A to G is:
+     <div class="math">$$77$$</div></li>
+   <li><strong>Trace back.</strong> Read the path back from G, using the edge that gives each label:
+     <div class="math">$$G \leftarrow E:\ 69+8=77,\quad E \leftarrow F:\ 58+11=69,\quad F \leftarrow C:\ 58=48+10$$</div>
+     <div class="math">$$C \leftarrow D:\ 48=36+12,\quad D \leftarrow B:\ 36=30+6,\quad B \leftarrow A:\ 30$$</div></li>
+  </ol>
+  <p><strong>Answer.</strong> The shortest path is A-B-D-C-F-E-G, with length</p>
+    <div class="math">$$30+6+12+10+11+8=77$$</div></div></details>
+    </article>
+    <article class="item" id="x237">
+      <div class="item-head"><h3>Exercise 2.37: shortest path from L to A in Figure 2.35 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Use the shortest path algorithm to find the shortest path from L to A in Figure 2.35, and check that your answer agrees with that given in Figure 2.36.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-35.png" alt="Book Figure 2.35: road network for Exercise 2.37" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.35: road network for Exercise 2.37 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+   <li>L gets the permanent label:
+     <div class="math">$$L=0$$</div>
+     Its neighbours get temporary labels:
+     <div class="math">$$K=3,\quad J=5,\quad H=9$$</div></li>
+   <li>K becomes permanent. From K the labels update to:
+     <div class="math">$$I=3+2=5,\quad H=\min(9,\ 3+6)=9$$</div></li>
+   <li>I becomes permanent. From I, F gets its label:
+     <div class="math">$$F=5+2=7$$</div></li>
+   <li>F becomes permanent. From F the labels update to:
+     <div class="math">$$H=\min(9,\ 7+1)=8,\quad C=7+9=16$$</div></li>
+   <li>J becomes permanent. From J, G gets its label:
+     <div class="math">$$G=5+5=10$$</div></li>
+   <li>H becomes permanent. From H, E gets its label:
+     <div class="math">$$E=8+2=10$$</div></li>
+   <li>E becomes permanent. From E the labels update to:
+     <div class="math">$$B=10+4=14,\quad A=10+9=19,\quad C=\min(16,\ 10+6)=16$$</div>
+     The label of G stays:
+     <div class="math">$$G=10$$</div></li>
+   <li>G becomes permanent. From G, D gets its label:
+     <div class="math">$$D=10+3=13$$</div></li>
+   <li>D becomes permanent. From D:
+     <div class="math">$$B=\min(14,\ 13+2)=14$$</div></li>
+   <li>B becomes permanent. From B, A improves to:
+     <div class="math">$$A=14+3=17$$</div></li>
+   <li>C becomes permanent. From C:
+     <div class="math">$$A=\min(17,\ 16+2)=17$$</div></li>
+   <li>A becomes permanent, so the shortest distance from L to A is:
+     <div class="math">$$17$$</div></li>
+   <li><strong>Trace back.</strong> Read the path back from A, using the edge that gives each label:
+   <div class="math">$$A \leftarrow B:\ 14+3=17,\quad B \leftarrow E:\ 10+4=14,\quad E \leftarrow H:\ 8+2=10$$</div>
+   <div class="math">$$H \leftarrow F:\ 7+1=8,\quad F \leftarrow I:\ 5+2=7,\quad I \leftarrow K:\ 3+2=5,\quad K \leftarrow L:\ 3$$</div></li>
+  </ol>
+  <p><strong>Check against Figure 2.36.</strong> The path L-K-I-F-H-E-B-A has length</p>
+    <div class="math">$$3+2+2+1+2+4+3=17$$</div>
+    <p>The book's labels give the same total, so the answers agree.</p></div></details>
+    </article>
+    <article class="item" id="x238">
+      <div class="item-head"><h3>Exercise 2.38: shortest paths from S <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Find the shortest path from S to each other vertex in the weighted graph of Figure 2.43.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-43.png" alt="Book Figure 2.43: weighted graph for Exercise 2.38" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.43: weighted graph for Exercise 2.38 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+   <li>The start S gets the permanent label:
+     <div class="math">$$S=0$$</div>
+     The temporary labels are:
+     <div class="math">$$A=1,\quad B=3,\quad C=6$$</div></li>
+   <li>A becomes permanent. From A the labels update to:
+     <div class="math">$$D=1+2=3,\quad E=1+4=5$$</div>
+     The label of B stays:
+     <div class="math">$$B=3$$</div></li>
+   <li>B becomes permanent. From B the labels update to:
+     <div class="math">$$C=3+2=5,\quad F=3+3=6$$</div>
+     E keeps its label:
+     <div class="math">$$E=5$$</div></li>
+   <li>D becomes permanent. From D, E improves to:
+     <div class="math">$$E=3+1=4$$</div></li>
+   <li>E becomes permanent. From E, T gets its label:
+     <div class="math">$$T=4+5=9$$</div></li>
+   <li>C becomes permanent. The label of F stays:
+     <div class="math">$$F=6$$</div></li>
+   <li>F becomes permanent. From F, T improves to:
+     <div class="math">$$T=6+2=8$$</div></li>
+   <li>T becomes permanent, so the shortest distance from S to T is:
+     <div class="math">$$8$$</div></li>
+  </ol>
+  <table class="grid"><thead><tr><th scope="col">Vertex</th><th scope="col">Shortest path from S</th><th scope="col">Length</th></tr></thead><tbody>
+   <tr><td>A</td><td>S-A</td><td>1</td></tr>
+   <tr><td>B</td><td>S-B</td><td>3</td></tr>
+   <tr><td>C</td><td>S-B-C</td><td>5</td></tr>
+   <tr><td>D</td><td>S-A-D</td><td>3</td></tr>
+   <tr><td>E</td><td>S-A-D-E</td><td>4</td></tr>
+   <tr><td>F</td><td>S-B-F</td><td>6</td></tr>
+   <tr><td>T</td><td>S-B-F-T</td><td>8</td></tr>
+  </tbody></table></div></details>
+    </article>
+    <article class="item" id="x239">
+      <div class="item-head"><h3>Exercise 2.39: latest times at G, E and B <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> In the critical path problem in the text (Figure 2.37), calculate the latest times at which we can reach the vertices G, E and B.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-37.png" alt="Book Figure 2.37: the activity network for the critical path" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.37: the activity network for the critical path (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+   <li><strong>Earliest times</strong> (left to right):
+     <div class="math">$$A=0,\ B=3,\ C=2,\ D=5,\ F=11,\ E=9,\ G=10,\ H=12,\ I=13,\ J=17,\ K=18,\ L=22$$</div>
+     The job takes
+     <div class="math">$$22$$</div></li>
+   <li><strong>Latest times</strong> (right to left, starting with <span>$$L=22$$</span>):
+     <div class="math">$$J=22-5=17,\quad K=22-3=19,\quad H=\min(17-5,\ 22-9,\ 19-6)=12$$</div>
+     <div class="math">$$I=19-2=17,\quad F=\min(12-1,\ 17-2)=11,\quad G=17-5=12$$</div></li>
+   <li>E has arcs to G and to H, so its latest time is:
+     <div class="math">$$E=\min(12-1,\ 12-2)=10$$</div></li>
+   <li>B has arcs to D, E and C. D's latest time is G's latest minus 3, which is 9. So B's latest time is:
+     <div class="math">$$B=\min(9-2,\ 10-4,\ \text{latest}(C)-2)=\min(7,\ 6,\ \ldots)=6$$</div></li>
+  </ol>
+  <p><strong>Answer.</strong> The latest times are:</p>
+    <div class="math">$$G=12,\quad E=10,\quad B=6$$</div></div></details>
+    </article>
+    <article class="item" id="x240">
+      <div class="item-head"><h3>Exercise 2.40: longest path from A to G in Figure 2.44 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Find the longest path from A to G in the network of Figure 2.44.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-44.png" alt="Book Figure 2.44: network for Exercise 2.40" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.44: network for Exercise 2.40 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.44 is an acyclic digraph, so we can label the vertices in order A, B, C, D, F, E, G, and take the largest sum into each vertex.</p>
+  <ol class="steps">
+   <li>A gets its label:
+     <div class="math">$$A=0$$</div>
+     B gets its label:
+     <div class="math">$$B=30$$</div>
+     C takes the larger of two sums:
+     <div class="math">$$C=\max(50,\ 30+19)=50$$</div></li>
+   <li>D and F take the largest sums:
+     <div class="math">$$D=\max(30+6,\ 50+12)=62,\quad F=\max(50+10,\ 62+23)=85$$</div></li>
+   <li>E takes the largest sum:
+     <div class="math">$$E=\max(30+40,\ 62+35,\ 85+11)=97$$</div></li>
+   <li>G takes the largest sum:
+     <div class="math">$$G=\max(97+8,\ 85+20)=105$$</div></li>
+  </ol>
+  <p><strong>Answer.</strong> The longest path from A to G has length 105. Two paths achieve it: A-C-D-E-G and A-C-D-F-G. Their lengths are:</p>
+  <div class="math">$$50+12+35+8=105$$</div>
+  <div class="math">$$50+12+23+20=105$$</div></div></details>
+    </article>
+<article class="item" id="x244">
+      <div class="item-head"><h3>Exercise 2.44: triangle-free graphs on 2k vertices have at most k&sup2; edges</h3><span class="ref">Wilson 2.44</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A triangle is three vertices that are all joined to each other. A graph with no triangle is triangle-free.</p><p><strong>Question.</strong></p>
+      <div class="math">$$\text{Let } G \text{ be a simple graph on } 2k \text{ vertices with no triangle.}$$</div>
+      <p>Prove, by induction on k, that G has at most</p>
+      <div class="math">$$k^2 \text{ edges.}$$</div>
+      <p>Give an example where this bound is reached.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Base case, k = 1.</strong> Two vertices have at most one edge, and
+          <div class="math">$$1 = 1^2$$</div></li>
+          <li><strong>Hypothesis.</strong> Assume the claim holds for graphs on
+          <div class="math">$$2(k-1)$$</div>
+          vertices, where
+          <div class="math">$$k\ge 2$$</div></li>
+          <li><strong>Step 1: find an edge with small degrees.</strong> Let G have
+          <div class="math">$$2k$$</div>
+          vertices and no triangle. If G has no edge, we are done. Otherwise pick an edge uv. No vertex is joined to both u and v, since that would make a triangle with uv. So the neighbours of u and the neighbours of v are disjoint sets of the 2k vertices. Therefore:</li>
+        </ul>
+        <div class="math">$$\deg(u)+\deg(v) \le 2k$$</div>
+        <ul class="points">
+          <li><strong>Step 2: delete u and v.</strong> The rest, H, has
+          <div class="math">$$2k-2$$</div>
+          vertices and no triangle. By the hypothesis, H has at most
+          <div class="math">$$(k-1)^2$$</div>
+          edges.</li>
+          <li><strong>Step 3: put them back.</strong> The edges of G are the edges of H, plus the edges at u or v. The edge uv is counted in both degrees, so it is subtracted once:</li>
+        </ul>
+        <div class="math">$$m \le (k-1)^2 + \deg(u)+\deg(v) - 1 \le (k-1)^2 + 2k - 1 = k^2$$</div>
+        <ul class="points">
+          <li><strong>Example.</strong> The complete bipartite graph K<sub>k,k</sub> has
+          <div class="math">$$2k$$</div>
+          vertices. Every edge joins the two sides, so there is no triangle. It has
+          <div class="math">$$k\times k = k^2$$</div>
+          edges, so the bound is reached.</li>
+        </ul>
+        <div class="viz" data-viz="ch2turan"></div>
+      </div></details>
+    </article>
+<article class="item" id="x245">
+      <div class="item-head"><h3>Exercise 2.45: walks and triangles in the adjacency matrix</h3><span class="ref">Wilson 2.45</span></div>
+      <div class="statement"><p><strong>Problem.</strong> G is a connected graph with vertices v<sub>1</sub>, ..., v<sub>n</sub>, m edges and t triangles. A is its adjacency matrix. A walk of length k uses k edges one after another. It may repeat vertices.</p><p><strong>Question.</strong> (i) Prove that the number of walks of length 2 from v<sub>i</sub> to v<sub>j</sub> is the (i,j) entry of A<sup>2</sup>. Deduce that 2m is the sum of the diagonal entries of A<sup>2</sup>. (ii) Do the same for walks of length 3, and deduce that 6t is the sum of the diagonal entries of A<sup>3</sup>.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>(i) Walks of length 2.</strong> A walk from v<sub>i</sub> to v<sub>j</sub> of length 2 is v<sub>i</sub>, v<sub>k</sub>, v<sub>j</sub>. It exists exactly when v<sub>k</sub> is adjacent to both. Counting over k gives the number of such walks:</li>
+        </ul>
+        <div class="math">$$\sum_{k} A_{ik}A_{kj} = (A^2)_{ij}$$</div>
+        <ul class="points">
+          <li><strong>Diagonal.</strong> The diagonal entry
+          <div class="math">$$(A^2)_{ii}$$</div>
+          counts walks v<sub>i</sub>, v<sub>k</sub>, v<sub>i</sub>. There is one for each neighbour of v<sub>i</sub>, so it equals
+          <div class="math">$$\deg(v_i)$$</div>
+          By the handshaking lemma:</li>
+        </ul>
+        <div class="math">$$\sum_i (A^2)_{ii} = \sum_i \deg(v_i) = 2m$$</div>
+        <ul class="points">
+          <li><strong>(ii) Walks of length 3.</strong> A walk v<sub>i</sub>, v<sub>a</sub>, v<sub>b</sub>, v<sub>j</sub> is counted by
+          <div class="math">$$A_{ia}A_{ab}A_{bj}$$</div>
+          Summing over a and b gives
+          <div class="math">$$(A^3)_{ij}$$</div>
+          the number of walks of length 3 from v<sub>i</sub> to v<sub>j</sub>.</li>
+          <li><strong>Diagonal.</strong> A closed walk v<sub>i</sub>, v<sub>a</sub>, v<sub>b</sub>, v<sub>i</sub> has three different vertices, because there are no loops. So it goes once round a triangle through v<sub>i</sub>. Each triangle through v<sub>i</sub> gives two such walks, one in each direction. So
+          <div class="math">$$(A^3)_{ii} = 2\times(\text{number of triangles through } v_i)$$</div></li>
+          <li><strong>Sum.</strong> Each triangle has 3 vertices, so it is counted 3 times in the sum, and each count is doubled:</li>
+        </ul>
+        <div class="math">$$\sum_i (A^3)_{ii} = 2 \cdot 3t = 6t$$</div>
+        <div class="viz" data-viz="ch2walks"></div>
+      </div></details>
+    </article>
+    <article class="item" id="x242">
+      <div class="item-head"><h3>Exercise 2.42: travelling salesman problem for Figure 2.46 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Solve the travelling salesman problem for the weighted graph of Figure 2.46.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-46.png" alt="Book Figure 2.46: weighted graph for Exercise 2.42" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.46: weighted graph for Exercise 2.42 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.46 is a complete graph on five vertices A, B, C, D, E, so there are</p>
+<div class="math">$$\frac{(5-1)!}{2} = 12$$</div>
+<p>Hamiltonian cycles. I read the weights from the screenshot: AB 4, AC 6, AD 3, AE 5, BC 3, BD 7, BE 8, CD 4, CE 2, DE 2. The total weight of each cycle is:</p>
+  <table class="grid"><thead><tr><th scope="col">Cycle</th><th scope="col">Weight</th></tr></thead><tbody>
+   <tr><td>A-B-C-E-D-A</td><td>14</td></tr>
+   <tr><td>A-B-C-D-E-A</td><td>18</td></tr>
+   <tr><td>A-D-B-C-E-A</td><td>20</td></tr>
+   <tr><td>A-B-D-E-C-A</td><td>21</td></tr>
+   <tr><td>A-B-E-C-D-A</td><td>21</td></tr>
+   <tr><td>A-B-D-C-E-A</td><td>22</td></tr>
+   <tr><td>A-C-B-E-D-A</td><td>22</td></tr>
+   <tr><td>A-C-B-D-E-A</td><td>23</td></tr>
+   <tr><td>A-D-C-B-E-A</td><td>23</td></tr>
+   <tr><td>A-B-E-D-C-A</td><td>24</td></tr>
+   <tr><td>A-C-E-B-D-A</td><td>26</td></tr>
+   <tr><td>A-C-D-B-E-A</td><td>30</td></tr>
+  </tbody></table>
+  <p><strong>Answer.</strong> The shortest tour is A-B-C-E-D-A, with total weight</p>
+<div class="math">$$4+3+2+2+3 = 14$$</div>
+<p>(The 12 totals were computed by computer and each cycle was checked against the weights above.)</p></div></details>
+    </article>
+    <article class="item" id="x243">
+      <div class="item-head"><h3>Exercise 2.43: Hamiltonian cycle of greatest weight <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Find the Hamiltonian cycle of greatest weight in the graph of Figure 2.41.</p></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-41.png" alt="Book Figure 2.41: weighted graph for Exercise 2.43" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.41: weighted graph for Exercise 2.43 (screenshot from Wilson).</figcaption></figure>
+      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.41 is a complete graph on A, B, C, D, E with weights AB 2, AC 8, AD 4, AE 6, BC 7, BD 3, BE 6, CD 9, CE 8, DE 5. Its 12 Hamiltonian cycles have these totals (computed by computer). The two cycles of total 32 are the greatest.</p>
+  <table class="grid"><thead><tr><th scope="col">Cycle</th><th scope="col">Weight</th></tr></thead><tbody>
+   <tr><td>A-C-D-B-E-A</td><td>32</td></tr>
+   <tr><td>A-D-C-B-E-A</td><td>32</td></tr>
+   <tr><td>A-B-D-C-E-A</td><td>28</td></tr>
+   <tr><td>A-D-B-C-E-A</td><td>28</td></tr>
+   <tr><td>A-B-C-D-E-A</td><td>29</td></tr>
+   <tr><td>A-B-E-C-D-A</td><td>29</td></tr>
+   <tr><td>A-C-B-D-E-A</td><td>29</td></tr>
+   <tr><td>A-C-E-B-D-A</td><td>29</td></tr>
+   <tr><td>A-B-C-E-D-A</td><td>26</td></tr>
+   <tr><td>A-B-D-E-C-A</td><td>26</td></tr>
+   <tr><td>A-B-E-D-C-A</td><td>30</td></tr>
+   <tr><td>A-C-B-E-D-A</td><td>30</td></tr>
+  </tbody></table>
+  <p><strong>Answer.</strong> The greatest weight is 32, attained by A-C-D-B-E-A and by A-D-C-B-E-A. Their weights are:</p>
+  <div class="math">$$8+9+3+6+6=32$$</div>
+  <div class="math">$$4+9+7+6+6=32$$</div></div></details>
+    </article>
+  </section>
+
+  <section class="part" id="pp" aria-labelledby="pp-h">
+    <h2 id="pp-h">Practice problems on these topics</h2>
+    <p class="lede">Only the PP problems on the topics above that are not already covered in Sections 1 or 2 (Parts A and B) of the study material.</p>
+    <article class="item" id="pp19">
+      <div class="item-head"><h3>PP 19: bipartite graphs have at most n^2/4 edges</h3><span class="ref">Practice problem</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that a bipartite graph with</p>
+<div class="math">$$n$$</div>
+<p>vertices has at most</p>
+<div class="math">$$\frac{n^2}{4}$$</div>
+<p>edges.</p></div>
+      
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+     <li>Let the two sides have a and b vertices, with
+     <div class="math">$$a+b=n$$</div></li>
+     <li>Every edge joins one vertex of one side to one vertex of the other. There are
+     <div class="math">$$ab$$</div>
+     such pairs, so
+     <div class="math">$$m \le ab$$</div></li>
+     <li>Since
+     <div class="math">$$(a-b)^2 \ge 0$$</div>
+     we have
+     <div class="math">$$4ab \le (a+b)^2 = n^2$$</div>
+     So
+     <div class="math">$$ab \le \frac{n^2}{4}$$</div></li>
+     <li>Hence
+     <div class="math">$$m \le \frac{n^2}{4}$$</div>
+     The bound is reached by
+     <div class="math">$$K\!\left(\tfrac n2,\tfrac n2\right)$$</div>
+     when
+     <div class="math">$$n$$</div>
+     is even.</li>
+    </ol></div></details>
+    </article>
+    <article class="item" id="pp20">
+      <div class="item-head"><h3>PP 20: Mantel's theorem (triangle-free graphs)</h3><span class="ref">Practice problem</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G be a graph on</p>
+<div class="math">$$n$$</div>
+<p>vertices with no triangle. (a) Prove that G has at most</p>
+<div class="math">$$\lfloor n^2/4 \rfloor$$</div>
+<p>edges, and that</p>
+<div class="math">$$K\!\left(\lfloor n/2\rfloor,\lceil n/2\rceil\right)$$</div>
+<p>shows this is best possible. (b) Give a second proof using</p>
+<div class="math">$$\deg(x)+\deg(y)\le n$$</div>
+<p>for every edge xy, and the Cauchy&ndash;Schwarz inequality.</p></div>
+      <div class="viz" data-viz="pp20" data-goto="pp20"></div>
+      <details class="solution" open><summary>Solution</summary><div><p><strong>(a) and (b).</strong></p>
+    <ol class="steps">
+     <li>Take an edge xy. A vertex adjacent to both x and y would form a triangle, so N(x) and N(y) share no vertex. Both lie in V(G), so
+     <div class="math">$$\deg(x)+\deg(y)\le n$$</div></li>
+     <li>Sum this over all edges. Each vertex v appears in
+     <div class="math">$$\deg(v)$$</div>
+     edges, so the sum is
+     <div class="math">$$\sum_v \deg(v)^2$$</div>
+     Hence
+     <div class="math">$$\sum_v \deg(v)^2 \le mn$$</div></li>
+     <li>By Cauchy&ndash;Schwarz,
+     <div class="math">$$\Big(\sum_v \deg(v)\Big)^2 \le n\sum_v \deg(v)^2$$</div>
+     The handshaking lemma gives
+     <div class="math">$$\sum_v \deg(v) = 2m$$</div>
+     so
+     <div class="math">$$4m^2 \le n\cdot mn$$</div></li>
+     <li>Dividing by m (if m > 0) gives
+     <div class="math">$$m \le \frac{n^2}{4}$$</div>
+     Since m is an integer,
+     <div class="math">$$m \le \lfloor n^2/4 \rfloor$$</div></li>
+     <li><strong>Sharpness.</strong> <div class="math">$$K\!\left(\lfloor n/2\rfloor,\lceil n/2\rceil\right)$$</div>
+     has no triangle, because it is bipartite (Theorem 2.1). It has
+     <div class="math">$$\lfloor n/2\rfloor \cdot \lceil n/2\rceil = \lfloor n^2/4\rfloor$$</div>
+     edges. The figure shows
+     <div class="math">$$n=5$$</div></li>
+    </ol></div></details>
+    </article>
+    <article class="item" id="pp21">
+      <div class="item-head"><h3>PP 21: odd cycles and bipartite graphs</h3><span class="ref">Practice problem</span></div>
+      <div class="statement"><p><strong>Problem.</strong> (a) Prove that a graph containing a triangle is not bipartite. (b) Extend (a) to cycles of length</p>
+<div class="math">$$l\ge 3$$</div>
+<p>: for which</p>
+<div class="math">$$l$$</div>
+<p>does a cycle of length</p>
+<div class="math">$$l$$</div>
+<p>prevent the graph from being bipartite? (c) Prove that a graph is bipartite if and only if it contains no odd cycle.</p></div>
+      
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+     <li><strong>(a)</strong> Let x, y, z be a triangle. In a bipartite graph neighbours lie on opposite sides, so x and y are on opposite sides, y and z are on opposite sides, and x and z are on opposite sides. Three vertices cannot each be on the opposite side from the other two, so there is no bipartition.</li>
+     <li><strong>(b)</strong> Walking around a cycle of length
+     <div class="math">$$l$$</div>
+     each step switches side in a bipartite graph. Returning to the start needs
+     <div class="math">$$l$$</div>
+     steps to be even. So an odd cycle
+     <div class="math">$$l \text{ odd}, \; l\ge 3$$</div>
+     prevents bipartiteness. An even cycle does not, on its own.</li>
+     <li><strong>(c)</strong> This is Theorem 2.1: bipartite if and only if every cycle is even, that is, if and only if there is no odd cycle.</li>
+    </ol></div></details>
+    </article>
+    <article class="item" id="pp49">
+      <div class="item-head"><h3>PP 49: every edge in exactly one cycle implies Eulerian <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G be a connected graph with at least two vertices in which every edge belongs to exactly one cycle. Prove that G is Eulerian.</p></div>
+      <div class="viz" data-viz="pp49" data-goto="pp49"></div>
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+     <li>By Theorem 2.9, it is enough to show every vertex v has even degree.</li>
+     <li>Each cycle through v uses exactly two edges at v.</li>
+     <li>Every edge at v lies in exactly one cycle, so no edge belongs to two of these cycles. The cycles through v therefore use disjoint pairs of edges at v.</li>
+     <li>So
+     <div class="math">$$\deg(v)=2\times(\text{number of cycles through } v)$$</div>
+     which is even.</li>
+     <li>G is connected and every degree is even, so G is Eulerian.</li>
+    </ol>
+    <p>In the figure, the vertex v lies on two triangles. Its degree is 4, and every other vertex has degree 2.</p></div></details>
+    </article>
+    <article class="item" id="pp50">
+      <div class="item-head"><h3>PP 50: deciding Eulerian from the adjacency matrix <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Suppose G is connected. Can you decide from its adjacency matrix whether G is Eulerian? What if you do not know in advance that G is connected?</p></div>
+      
+      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
+     <li>Let A be the adjacency matrix of G on n vertices. The row sum of row i is the degree of vertex i. So the degrees can be read from A, and G is Eulerian (for connected G) exactly when every row sum is even.</li>
+     <li>If connectivity is not known, let I be the identity matrix. The entry in row i, column j of (I + A)&#7507;&#8315;&#185; is positive exactly when there is a walk of length at most n - 1 from i to j. Such a walk exists between every pair of vertices exactly when G is connected.</li>
+     <li>So G is Eulerian if and only if every entry of (I + A)&#7507;&#8315;&#185; is positive and every row sum of A is even.</li>
+    </ol></div></details>
+    </article>
+    <article class="item" id="pp85">
+      <div class="item-head"><h3>PP 85: a large bipartite subgraph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G have</p>
+<div class="math">$$m$$</div>
+<p>edges. For a partition</p>
+<div class="math">$$V=A\cup B$$</div>
+<p>let</p>
+<div class="math">$$e(A,B)$$</div>
+<p>be the number of edges with one end in A and the other in B. (a) Put each vertex in A or B by an independent fair coin toss. Show that the expected value</p>
+<div class="math">$$\mathbb{E}[e(A,B)]=\tfrac m2$$</div>
+<p>and deduce that G has a bipartite subgraph with at least</p>
+<div class="math">$$\tfrac m2$$</div>
+<p>edges. (b) Give a second proof: take a partition with</p>
+<div class="math">$$e(A,B)$$</div>
+<p>as large as possible, and show every vertex has at least half of its neighbours on the other side. (c) Local search: move a vertex to the other side whenever it has more neighbours on its own side. Show this stops after at most</p>
+<div class="math">$$m$$</div>
+<p>moves, with</p>
+<div class="math">$$e(A,B)\ge \tfrac m2$$</div>
+<p>.</p></div>
+      
+      <details class="solution" open><summary>Solution</summary><div><p><strong>(a)</strong></p>
+    <ol class="steps">
+     <li>For an edge xy, it has one end in A and one in B with probability 1/2, since the two coin tosses are independent and fair.</li>
+     <li>Each edge adds 1 to <div class="math">$$e(A,B)$$</div> with probability <div class="math">$$\tfrac12$$</div> so the expected value is <div class="math">$$\mathbb{E}[e(A,B)]=m\times\tfrac12=\tfrac m2$$</div>.</li>
+     <li>The expected value is <div class="math">$$\tfrac m2$$</div> so some partition has <div class="math">$$e(A,B)\ge\tfrac m2$$</div> The edges between A and B form a bipartite subgraph with at least <div class="math">$$\tfrac m2$$</div> edges.</li>
+    </ol>
+    <p><strong>(b)</strong></p>
+    <ol class="steps" start="4">
+     <li>Take a partition with e(A,B) largest. If a vertex v had more neighbours on its own side than on the other side, moving v would increase <div class="math">$$e(A,B)$$</div> That contradicts maximality.</li>
+     <li>So each vertex has at least half of its neighbours on the other side. Summing over all vertices, <div class="math">$$2e(A,B)=\sum_v(\text{neighbours of } v \text{ across}) \ge \sum_v\tfrac{\deg(v)}2=\tfrac{2m}2=m$$</div> so <div class="math">$$e(A,B)\ge\tfrac m2$$</div>.</li>
+    </ol>
+    <p><strong>(c)</strong></p>
+    <ol class="steps" start="6">
+     <li>If v has s neighbours on its own side and t on the other, with <div class="math">$$s>t$$</div> moving v changes <div class="math">$$\Delta e(A,B)=s-t\ge 1$$</div> So <div class="math">$$e(A,B)$$</div> rises by at least 1 each move.</li>
+     <li><div class="math">$$e(A,B)\le m$$</div> so there are at most <div class="math">$$m$$</div> moves. When the process stops, every vertex has at least half its neighbours across, and (b) gives <div class="math">$$e(A,B)\ge\tfrac m2$$</div>.</li>
+    </ol></div></details>
+    </article>
+  </section>
+
+  <section class="part" id="pending" aria-labelledby="pending-h">
+    <h2 id="pending-h">Still open</h2>
+    <p class="lede">One part is not finished. Everything else in this chapter is worked out.</p>
+    <ul class="points">
+      <li><a class="goto" data-goto="x226">Exercises 2.25(i) and 2.26</a>: an explicit two-way Eulerian trail in the infinite square lattice and in the infinite triangular lattice. The conditions of Theorem 2.14 are verified and Theorem 2.15 gives existence, but I have not written an explicit trail.</li>
+    </ul>
+    <p class="muted">Removed from this page to the archive: Section 2.3 (Hamiltonian graphs), except Exercise 2.31(i) and 2.44, which the exam guideline lists; Exercise 2.31(ii); Exercises 2.6 and 2.8 (vertex connectivity, Theorem 2.5, not covered in class); the Chinese postman problem (Exercise 2.41); PP 20(c) (PP 57, not covered in class); and PP 85(d). The infinite-graph theorems 2.14 and 2.15 are kept.</p>
+  </section>
+
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions about this chapter are saved here, each with its answer.</p>
+    <p class="muted">No doubts yet.</p>
+  </section>
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>

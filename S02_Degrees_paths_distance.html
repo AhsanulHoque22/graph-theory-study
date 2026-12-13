@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2: Degrees, paths and distance</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="2">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <span class="crumb">Graph theory, section 2 of 14</span>
+</nav>
+
+<main class="sheet">
+
+  <header>
+    <h1>Section 2: Degrees, paths and distance</h1>
+    <p class="muted">Outline problems <a class="goto" data-goto="pp5">PP 5</a> to 16. Hints are on page 4 of the outline.</p>
+    <p>This page does not need the book. Every definition you need is written here.</p>
+    <p>Each idea has a background, then the theory, then a picture. Press Next step and Previous step to move through each picture.</p>
+  </header>
+<p class="gl-legend"><span class="gl-mark">Not in guideline</span> marks material outside the exam guideline. It is kept, marked, and not removed.</p>
+
+  <nav class="index" aria-label="Parts of this section">
+    <a href="#concepts">Concepts</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#outline">Outline problems</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="notation" aria-labelledby="notation-h">
+    <h2 id="notation-h">Notation used on this page</h2>
+    <p class="muted">These symbols come from Wilson, <a class="goto" href="Chapter0_Exercises.html">Chapter 0</a> and <a class="goto" href="Chapter1_Exercises.html">Chapter 1</a>. A symbol marked with * is added for this course.</p>
+    <table class="grid">
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>G, V(G), E(G)</td><td>A graph G. V(G) is its set of vertices. E(G) is its set of edges.</td></tr>
+        <tr><td>vw</td><td>The edge that joins vertex v and vertex w.</td></tr>
+        <tr><td>\(\deg(v)\)</td><td>The degree of v. It is the number of edges that end at v.</td></tr>
+        <tr><td>D, V(D), A(D)</td><td>A digraph D. V(D) is its vertices. A(D) is its arcs.</td></tr>
+        <tr><td>P → Q → R, walk, path, cycle</td><td>A walk is a list of vertices written with arrows, where each vertex is joined to the next: P → Q → R is a walk of length 2. A path has no repeated vertex. A cycle is a closed walk with no repeated vertex except its first and last.</td></tr>
+        <tr><td>G − e, G − v, G \ e</td><td>G − e is G with the edge e deleted. G − v is G with the vertex v deleted. G \ e is G with the edge e contracted.</td></tr>
+        <tr><td>\(K_n\), \(C_n\), complement</td><td>\(K_n\) is the complete graph on n vertices. \(C_n\) is the cycle on n vertices. The complement of G has the same vertices, and an edge exactly where G has none.</td></tr>
+        <tr><td>|S|, Ø</td><td>|S| is the number of elements in a set S. Ø is the empty set.</td></tr>
+        <tr><td>\(\mathrm{dist}(u,v)\)*</td><td>The distance from u to v. It is the number of edges in a shortest path from u to v.</td></tr>
+        <tr><td>δ(G)*, \(\operatorname{diam}(G)\)*</td><td>δ(G) is the smallest degree in G. \(\operatorname{diam}(G)\) is the diameter, the largest distance between two vertices.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== CONCEPTS ========== -->
+  <section class="part" id="concepts" aria-labelledby="concepts-h">
+    <h2 id="concepts-h">Concepts and theory</h2>
+    <p class="lede">For each concept, read the background first. Then read the theory and look at the picture.</p>
+
+    <article class="concept" id="c21">
+      <h3>2.1 Degree and the handshaking lemma</h3>
+      <details class="background"><summary>Background: counting the ends of edges</summary><div><p>The <b>degree</b> of a vertex is the number of edges that end at it.</p><ul class="points"><li>Each edge has two ends.</li><li>So when you add all the degrees, you count each edge twice.</li></ul><ul class="points"><li>Think of handshakes.</li><li>Each handshake uses two hands.</li><li>So the total number of hands is always even.</li></ul><p>An odd number of odd numbers cannot add up to an even total. That is why the number of odd-degree vertices is even.</p></div></details>
+      <ul class="points">
+        <li>The <strong>degree</strong> \(\deg(v)\) of a vertex v is the number of edges that end at v.</li>
+        <li>The <strong>neighbours</strong> of v are the vertices joined to v by an edge.</li>
+        <li>A vertex with degree 0 is <strong>isolated</strong>.</li>
+        <li>A vertex with degree 1 is an <strong>end vertex</strong>.</li>
+      </ul>
+      <ul class="points"><li><strong>Handshaking lemma.</strong> The sum of all degrees equals twice the number of edges:</p><div class="math">$$\sum_{v}\deg(v)=2m$$</div><p></li><li>Each edge adds 1 to each of its two ends.</li></ul>
+      <p><strong>Result.</strong> The number of vertices with odd degree is even. <a class="doubt-cite" href="#doubt-odd-even" data-tip="Why is the number of odd-degree vertices even?" aria-label="Doubt 1: why is the number of odd-degree vertices even">D1</a></p>
+      <div class="viz" data-viz="s2-hand" data-goto="c21"></div>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp6"></a>, <a data-goto="pp7"></a>, <a data-goto="pp9"></a>, <a data-goto="pp10"></a>, <a data-goto="q4"></a>, <a data-goto="q21"></a></p>
+    
+      <p class="example-intro">Example: neighbours, an end vertex and an isolated vertex.</p>
+      <div class="viz" data-viz="nbrs" data-goto="c21"></div>
+    </article>
+
+    <article class="concept" id="c22">
+      <h3>2.2 Density, complete graphs and complements <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: counting pairs and comparing growth</summary><div><p>A <b>complete graph</b> \(K_n\) has every pair of its n vertices joined.</p><p>The number of pairs is the number of ways to choose 2 vertices from n. That number is:</p><div class="math">$$\frac{n(n-1)}{2}$$</div><p></p><p>A sequence <b>tends to 0</b> when its terms get as close to 0 as you like. For example, 1/n tends to 0.</p><p>The <b>complement</b> of a graph has the same vertices. It has an edge exactly where the original graph has none.</p></div></details>
+      <ul class="points">
+        <li>The complete graph \(K_n\) has:</p><div class="math">$$\binom{n}{2}=\frac{n(n-1)}{2}$$</div><p>edges.</li>
+        <li>The <strong>density</strong> of a graph is its number of edges divided by the number of possible pairs. For a graph with n vertices and m edges, the density is:</p><div class="math">$$\frac{2m}{n(n-1)}$$</div><p></li>
+        <li>A family of graphs is <strong>sparse</strong> if its density tends to 0.</li>
+        <li>A family of graphs is <strong>dense</strong> if its density stays above some positive number.</li>
+        <li>The <strong>complement</strong> of G has the same vertices. Two vertices are adjacent in the complement exactly when they are not adjacent in G. The complement of the complement is G.</li>
+      </ul>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp5"></a>, <a data-goto="pp12"></a>, <a data-goto="pp16"></a></p>
+    
+      <p class="example-intro">Example: a graph and its complement.</p>
+      <div class="viz" data-viz="complement" data-goto="c22"></div>
+    </article>
+
+    <article class="concept" id="c23">
+      <h3>2.3 Walks, paths, cycles, distance and diameter <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: walks, paths and shortest distances</summary><div><ul class="points"><li>A <b>walk</b> is a list of vertices.</li><li>Each vertex is joined to the next one by an edge.</li><li>A walk may repeat vertices.</li></ul><p>A <b>path</b> is a walk with no repeated vertex. A <b>cycle</b> is a path that ends where it starts.</p><p>The <b>distance</b> from u to v is the fewest edges on any path from u to v. If no path exists, the distance is infinite.</p><p>The <b>eccentricity</b> of v is its largest distance to any other vertex. The <b>diameter</b> is the largest distance between any two vertices.</p></div></details>
+      <ul class="points">
+        <li>A <strong>walk</strong> is a sequence of vertices, each joined to the next by an edge.</li>
+        <li>A <strong>path</strong> is a walk with no repeated vertex.</li>
+        <li>A <strong>cycle</strong> is a closed path. It starts and ends at the same vertex.</li>
+        <li>The <strong>distance</strong> \(\mathrm{dist}(u,v)\) is the number of edges in a shortest path from u to v.</li>
+        <li>The <strong>eccentricity</strong> of v is the largest distance from v to any vertex.</li>
+        <li>The <strong>diameter</strong> \(\operatorname{diam}(G)\) is the largest distance between two vertices of G.</li>
+        <li><strong>Triangle inequality.</strong> \(\mathrm{dist}(u,w)\) is at most \(\mathrm{dist}(u,v)\) + \(\mathrm{dist}(v,w)\). Join a shortest u to v path with a shortest v to w path. This gives a walk from u to w. A shortest path is never longer than a walk.</li>
+      </ul>
+      <ul class="points"><li>The picture finds distances from A.</li><li>It works one layer at a time, like breadth-first search.</li><li>The largest distance reached is the eccentricity of A.</li></ul>
+      <div class="viz" data-viz="s2-dist" data-goto="c23"></div>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp13"></a>, <a data-goto="pp14"></a>, <a data-goto="pp15"></a>, <a data-goto="pp16"></a>, <a data-goto="q22"></a></p>
+    
+      <p class="example-intro">Example: a walk, a path and a cycle.</p>
+      <div class="viz" data-viz="walkdemo" data-goto="c23"></div>
+      <p class="example-intro">Example: the triangle inequality.</p>
+      <div class="viz" data-viz="tri" data-goto="c23"></div>
+    </article>
+
+    <article class="concept" id="c24">
+      <h3>2.4 Proof tools</h3>
+      <details class="background"><summary>Background: how these proofs work</summary><div><p>Most proofs in this section use one of four tools.</p><p><b>Pigeonhole:</b> count objects and boxes. If there are more objects than boxes, one box holds two objects.</p><p><b>Extremal choice:</b> pick the largest or smallest thing, such as a longest path. Then look at its neighbours.</p><p><b>Parity:</b> check whether a number is odd or even.</p><ul class="points"><li><b>Contradiction:</b> assume the claim is false.</li><li>Follow the steps.</li><li>If you reach something impossible, the claim is true.</li></ul></div></details>
+      <ul class="points">
+        <li><strong>Pigeonhole.</strong> If there are more objects than boxes, some box holds two. Used in <a class="goto" data-goto="pp8">PP 8</a>.</li>
+        <li><strong>Extremal choice.</strong> Choose the longest path, or the vertex of largest degree. Then look at its neighbours. Used in <a class="goto" data-goto="pp13">PP 13</a> and <a class="goto" data-goto="pp14">PP 14</a>.</li>
+        <li><strong>Parity.</strong> A sum that must be even can rule out some combinations. Used in <a class="goto" data-goto="pp7">PP 7</a>.</li>
+      </ul>
+      <p class="uses"><strong>Used in:</strong> <a data-goto="pp7"></a>, <a data-goto="pp8"></a>, <a data-goto="pp13"></a>, <a data-goto="pp14"></a></p>
+    
+      <p class="example-intro">Example: pigeonhole.</p>
+      <div class="viz" data-viz="pigeon" data-goto="c24"></div>
+    </article>
+  </section>
+
+  <!-- ========== BOOK EXERCISES (restated here) ========== -->
+  <section class="part" id="exercises" aria-labelledby="ex-h">
+    <h2 id="ex-h">Exercises for this section</h2>
+    <p class="lede">These are standard exercises on degrees and distance. Each one is written out in full here. You do not need the book.</p>
+
+    <article class="item" id="q4">
+      <div class="item-head"><h3>Exercise 2.1: the degree sum is even</h3><span class="ref">van Steen Q4</span></div>
+      <div class="statement"><p>Prove that for any graph, the sum of all vertex degrees is even.</p></div>
+      <details class="solution" open><summary>Solution</summary><div><p>Same proof as the handshaking lemma. See <a class="goto" data-goto="c21">Concept 2.1</a>.</p></div></details>
+    </article>
+
+    <article class="item" id="q5">
+      <div class="item-head"><h3>Exercise 2.2: two vertices of the same degree</h3><span class="ref">van Steen Q5</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Same problem as PP 8 and Wilson Exercise 1.15. The full pigeonhole solution is in <a href="Chapter1_Exercises.html#w15">Exercise 1.15</a>.</p></div>
+    </article>
+
+    <article class="item" id="q6">
+      <div class="item-head"><h3>Exercise 2.3: the party of handshakes</h3><span class="ref">van Steen Q6</span></div>
+      <div class="statement"><ul class="points"><li>At a party of n people, some pairs shake hands.</li><li>Nobody shakes their own hand.</li><li>Show that two people shook the same number of hands.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div><p>Same problem as Wilson Exercise 1.15 and PP 8 (people are vertices, handshakes are edges). See <a href="Chapter1_Exercises.html#w15">Exercise 1.15</a>.</p></div></details>
+    </article>
+
+    <article class="item" id="q21">
+      <div class="item-head"><h3>Exercise 2.4: an odd vertex has an odd partner</h3><span class="ref">van Steen Q21</span></div>
+      <div class="statement"><ul class="points"><li>Let u be a vertex of odd degree in a connected graph G.</li><li>Prove that there is a path from u to another vertex v.</li><li>Vertex v also has odd degree.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>The number of odd-degree vertices is even. <a class="doubt-cite" href="#doubt-odd-even" data-tip="Why is the number of odd-degree vertices even?" aria-label="Doubt 1: why is the number of odd-degree vertices even">D1</a> See <a class="goto" data-goto="c21">Concept 2.1</a>.</p>
+        <ul class="points"><li>u is one odd-degree vertex.</li><li>So there must be at least one more.</li><li>Call it v.</li></ul>
+        <p>G is connected. So there is a path from u to v.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="q22">
+      <div class="item-head"><h3>Exercise 2.5: the triangle inequality <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q22</span></div>
+      <div class="statement"><p>In a connected graph, \(\mathrm{dist}(u,v)\) is the length of a shortest path from u to v. Prove that:</p><div class="math">$$\mathrm{dist}(u,v)+\mathrm{dist}(v,w)\ge \mathrm{dist}(u,w)$$</div><p></p></div>
+      <details class="solution" open><summary>Solution</summary><div><p>Same proof as the triangle inequality. See <a class="goto" data-goto="c23">Concept 2.3</a>.</p></div></details>
+    </article>
+  </section>
+
+  <!-- ========== OUTLINE PROBLEMS ========== -->
+  <section class="part" id="outline" aria-labelledby="outline-h">
+    <h2 id="outline-h">Outline problems (PP 5 to 16)</h2>
+    <p class="lede">Try each problem before you read its solution. Problem 16 is a stretch problem. Its examples matter most. Its general proof is marked as a stretch.</p>
+
+    <article class="item" id="pp5">
+      <div class="item-head"><h3>PP 5: Density <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The density of a graph G is:</p>
+        <div class="math">$$\text{density}(G) = \frac{{2|E|}}{{|V|(|V|-1)}}$$</div>
+        <p><strong>Question.</strong></p>
+        <ul class="points">
+          <li>(a) Decide whether each family is sparse, dense or neither: \(K_{n}\), \(C_{n}\), \(K_{n,n}\), \(Q_{n}\), \(W_{n}\), \(K_{3,n}\).</li>
+          <li>(b) Decide whether each network is sparse or dense: the roads of a country, the friendships on a large social platform, and a round-robin league where every team plays every other team once.</li>
+        </ul>
+      </div>
+      <details class="solution" open><summary>(a) The families</summary><div>
+        <ul class="points">
+          <li><strong>Method.</strong> Count the vertices and edges of each family, put them into the density formula, and see what happens as the size grows.</li>
+        </ul>
+        <table class="grid">
+          <thead><tr><th scope="col">Family</th><th scope="col">Vertices</th><th scope="col">Edges</th><th scope="col">Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>\(K_{n}\)</td><td>n</td><td>\(\frac{n(n-1)}{2}\)</td><td>dense</td></tr>
+            <tr><td>\(C_{n}\)</td><td>n</td><td>n</td><td>sparse</td></tr>
+            <tr><td>\(K_{n,n}\)</td><td>\(2n\)</td><td>\(n^2\)</td><td>dense</td></tr>
+            <tr><td>\(Q_{n}\)</td><td>\(2^n\)</td><td>\(n\,2^{n-1}\)</td><td>sparse</td></tr>
+            <tr><td>\(W_{n}\)</td><td>\(n+1\)</td><td>\(2n\)</td><td>sparse</td></tr>
+            <tr><td>\(K_{3,n}\)</td><td>\(n+3\)</td><td>3n</td><td>sparse</td></tr>
+          </tbody>
+        </table>
+        <p><strong>\(K_{n}\).</strong> Substitute m = \(\frac{n(n-1)}{2}\) into the density:</p>
+        <div class="math">$$\text{density} = \frac{2 \cdot \frac{n(n-1)}{2}}{n(n-1)} = 1 \quad\text{for every } n$$</div>
+        <p><strong>\(C_{n}\).</strong> Here \(m = n\):</p>
+        <div class="math">$$\text{density} = \frac{2n}{n(n-1)} = \frac{2}{n-1} \to 0$$</div>
+        <p><strong>\(K_{n,n}\).</strong> Here \(|V|\) = \(2n\) and m = \(n^2\):</p>
+        <div class="math">$$\text{density} = \frac{2n^2}{2n(2n-1)} = \frac{n}{2n-1} \to \frac{1}{2}$$</div>
+        <p>The limit is a positive number, so \(K_{n,n}\) is dense.</p>
+        <p><strong>\(Q_{n}\).</strong> Here \(|V|\) = \(2^n\) and \(m = n\,2^{n-1}\):</p>
+        <div class="math">$$\text{density} = \frac{2 \cdot n\,2^{{n-1}}}{2^n(2^n-1)} = \frac{n}{2^n-1} \to 0$$</div>
+        <p><strong>\(W_{n}\).</strong> Here \(|V|\) = \(n+1\) and \(m = 2n\):</p>
+        <div class="math">$$\text{density} = \frac{4n}{(n+1)n} = \frac{4}{n+1} \to 0$$</div>
+        <p><strong>\(K_{3,n}\).</strong> Here \(|V|\) = \(n+3\) and \(m = 3n\):</p>
+        <div class="math">$$\text{density} = \frac{6n}{(n+3)(n+2)} \to 0$$</div>
+        <p>Sparse means the density tends to 0. Dense means it stays away from 0.</p>
+      </div></details>
+      <details class="solution" open><summary>(b) The three networks</summary><div>
+        <ul class="points">
+          <li><strong>Roads: sparse.</strong> An intersection joins only a few roads.</li>
+          <li><strong>Friendships on a large platform: sparse.</strong> Each person has a few hundred friends at most, out of billions of users.</li>
+          <li><strong>Round-robin league: dense.</strong> Every team plays every other team. The graph is complete, so its density is 1. <a class="doubt-cite" href="#doubt-round-robin" data-tip="What is a round-robin league?" aria-label="Doubt 2: what is a round-robin league">D2</a></li>
+        </ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp6">
+      <div class="item-head"><h3>PP 6: Twelve edges and six vertices of degree 3</h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph G has 12 edges. It has six vertices of degree 3, and every other vertex has degree less than 3.</p><p><strong>Question.</strong> What is the least number of vertices G can have?</p></div>
+      <details class="solution" open><summary>Solution: 9 vertices</summary><div>
+        <p><strong>Lower bound.</strong> The degree sum is twice the number of edges (<a class="goto" href="#c21">Concept 2.1</a>):</p>
+        <div class="math">$$\sum_v \deg(v) = 2 \cdot 12 = 24$$</div>
+        <p>The six vertices of degree 3 contribute:</p>
+        <div class="math">$$6 \cdot 3 = 18$$</div>
+        <p>So the other vertices must contribute:</p>
+        <div class="math">$$24 - 18 = 6$$</div>
+        <ul class="points">
+          <li>Each other vertex has degree at most 2, so it contributes at most 2.</li>
+          <li>So there must be at least three other vertices, since 6 divided by 2 is 3.</li>
+        </ul>
+        <p>The number of vertices is therefore at least:</p>
+        <div class="math">$$6 + 3 = 9$$</div>
+        <p><strong>Example with 9 vertices.</strong> The figure builds it step by step.</p>
+        <ul class="points">
+          <li>Draw a 6-cycle a1 to a6.</li>
+          <li>Add b1, joined to a1 and a2. Add b2, joined to a3 and a4. Add b3, joined to a5 and a6.</li>
+          <li>Each a vertex has degree 2 + 1 = 3. Each b vertex has degree 2.</li>
+          <li>The number of edges is 6 + 6 = 12, as required.</li>
+        </ul>
+        <div class="viz" data-viz="s2pp6" data-goto="pp6"></div>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp7">
+      <div class="item-head"><h3>PP 7: Degrees 5 or 6 on nine vertices</h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph has 9 vertices. Each vertex has degree 5 or 6.</p><p><strong>Question.</strong> Prove that at least 5 vertices have degree 6, or at least 6 vertices have degree 5.</p></div>
+      <details class="solution" open><summary>Solution (parity)</summary><div>
+        <ul class="points"><li>Let x be the number of vertices with degree 6.</li><li>Let y be the number with degree 5.</li><li>Then:</p><div class="math">$$x+y=9$$</div><p></li></ul>
+        <ul class="points"><li>The degree sum is:</p><div class="math">$$6x+5y$$</div><p></li><li>The degree sum is even.</li><li>So 5y is even, which means y is even.</li></ul>
+        <ul class="points"><li>Suppose the claim is false.</li><li>Then x is at most 4 and y is at most 5.</li><li>Since:</p><div class="math">$$x+y=9$$</div><p>we need:</p><div class="math">$$x=4 \text{ and } y=5$$</div><p></li></ul>
+        <ul class="points"><li>But:</p><div class="math">$$y=5$$</div><p>is odd.</li><li>That is a contradiction.</li><li>So either x is at least 5, or y is at least 6.</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp8">
+      <div class="item-head"><h3>PP 8: Two vertices of the same degree</h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Consider graphs with n at least 2 vertices.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Prove that every such graph has two vertices of the same degree.</li><li>(b) Show that (a) fails for multigraphs.</li><li>(c) For each n at least 2, find a graph with exactly one pair of vertices of equal degree.</li></ul></div>
+      <details class="solution" open><summary>(a) Proof</summary><div><ul class="points"><li>This is the same problem as <a href="Chapter1_Exercises.html#w15">Exercise 1.15</a> (Wilson). The full solution is there.</li></ul></div></details>
+      <details class="solution" open><summary>(b) A multigraph counterexample</summary><div><ul class="points"><li>Take three vertices 1, 2 and 3.</li><li>Draw one edge from 1 to 2.</li><li>Draw two edges from 2 to 3.</li></ul><p>The degrees are 1, 3 and 2. All three are different.</p></div></details>
+      <details class="solution" open><summary>(c) A graph with exactly one repeated pair</summary><div>
+        <p><strong>Construction.</strong> Label the vertices 1 to n. The graph G has these vertices and edges:</p>
+        <div class="math">$$V(G)=\{1,2,\ldots,n\}, \qquad E(G)=\{\,ij \;:\; i\neq j \text{ and } i+j>n\,\}$$</div>
+        <p>For n = 4, the example is:</p>
+        <div class="math">$$n = 4: \quad \text{edges } 14,\\ 23,\\ 24,\\ 34$$</div>
+        <ul class="points">
+          <li>The degrees are 1, 2, 2 and 3 for vertices 1, 2, 3 and 4.</li>
+          <li>Only the two vertices of degree 2 are equal.</li>
+        </ul>
+        <div class="viz" data-viz="s2pp8c" data-goto="pp8"></div>
+        <p><strong>Where the construction comes from.</strong> This is my own construction, not one from the outline or the book. I tried the rule "join i and j when i + j is greater than n", because it makes the degrees of the vertices almost all different. I then checked it by computer for n = 2 to 12. In each case the degrees contain exactly one repeated value, so exactly one pair of vertices has equal degree.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp9">
+      <div class="item-head"><h3>PP 9: n vertices, n edges, no degree 0 or 1</h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph has n vertices and n edges. No vertex has degree 0 or 1.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Prove that every vertex has degree 2.</li><li>(b) If the graph is also connected, prove that it is a cycle.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(a)</strong> The degree sum is \(2n\), because there are n edges.</li><li>Each of the n vertices has degree at least 2.</li><li>So the sum is at least \(2n\).</li></ul>
+        <p>The sum is exactly \(2n\). So every vertex has degree exactly 2.</p>
+        <ul class="points"><li><strong>(b)</strong> A connected graph where every vertex has degree 2 is a cycle.</li><li>Start at any vertex and follow the edges.</li><li>You visit every vertex and come back to the start.</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp10">
+      <div class="item-head"><h3>PP 10: Paths of length 2 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph has vertices v1, ..., vn, degrees \(\deg(v_1), \ldots, \deg(v_n)\), and m edges.</p>
+        <p><strong>Question.</strong></p>
+        <ul class="points">
+          <li>(a) Prove that the number of paths of length 2 is:</li>
+        </ul>
+        <div class="math">$$P = \sum_{{i=1}}^{{n}} \binom{{\deg(v_i)}}{{2}}$$</div>
+        <ul class="points">
+          <li>(b) Deduce that this number equals one half of the sum of the squared degrees, minus m:</li>
+        </ul>
+        <div class="math">$$P = \frac{{1}}{{2}}\sum_{{i=1}}^{{n}} \deg(v_i)^2 - m$$</div>
+      </div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>We need to prove both parts using the <strong>Handshaking Lemma</strong> and combinations.</p>
+
+        <h4>(a) Prove that</h4>
+        <div class="math">$$P=\sum_{i=1}^{n}\binom{\deg(v_i)}{2}$$</div>
+        <p><strong>Proof:</strong></p>
+        <ol class="steps">
+          <li>Consider any vertex \(v_i\) with degree \(\deg(v_i)\).</li>
+          <li>A path of length 2 consists of two edges connected through a middle vertex.</li>
+          <li>To form a path of length 2 through \(v_i\), we need to select <strong>any two distinct neighbours</strong> of \(v_i\).</li>
+          <li>If \(v_i\) has degree \(d\), the number of ways to select two neighbours is:
+            <div class="math">$$\binom{d}{2}=\frac{d(d-1)}{2}$$</div></li>
+          <li>Therefore, the number of paths of length 2 through vertex \(v_i\) is:
+            <div class="math">$$\binom{\deg(v_i)}{2}$$</div></li>
+          <li>Adding the paths through all vertices gives:
+            <div class="math">$$\boxed{P=\sum_{i=1}^{n}\binom{\deg(v_i)}{2}}$$</div></li>
+        </ol>
+        <p>Hence proved.</p>
+
+        <h4>(b) Deduce that</h4>
+        <div class="math">$$P=\frac{1}{2}\sum_{i=1}^{n}\deg(v_i)^2-m$$</div>
+        <p><strong>Proof:</strong></p>
+        <p>From part (a), we know:</p>
+        <div class="math">$$P=\sum_{i=1}^{n}\binom{\deg(v_i)}{2}$$</div>
+        <p>Using the combination formula:</p>
+        <div class="math">$$P=\sum_{i=1}^{n} \frac{\deg(v_i)(\deg(v_i)-1)}{2}$$</div>
+        <p>Expanding:</p>
+        <div class="math">$$P=\frac{1}{2}\sum_{i=1}^{n} \left(\deg(v_i)^2-\deg(v_i)\right)$$</div>
+        <p>Separating the terms:</p>
+        <div class="math">$$P=\frac{1}{2}\sum_{i=1}^{n}\deg(v_i)^2 -\frac{1}{2}\sum_{i=1}^{n}\deg(v_i)$$</div>
+        <p>Using the <strong>Handshaking Lemma</strong>:</p>
+        <div class="math">$$\sum_{i=1}^{n}\deg(v_i)=2m$$</div>
+        <p>Substituting:</p>
+        <div class="math">$$P=\frac{1}{2}\sum_{i=1}^{n}\deg(v_i)^2 -\frac{1}{2}(2m)$$</div>
+        <p>Therefore,</p>
+        <div class="math">$$\boxed{P=\frac{1}{2}\sum_{i=1}^{n}\deg(v_i)^2-m}$$</div>
+        <p>Hence proved. \(\square\)</p>
+
+        <h4>Remember these two concepts for the exam</h4>
+        <ul class="points">
+          <li><strong>Part (a):</strong> Use combinations because we select 2 neighbours from the neighbours of each vertex.</li>
+          <li><strong>Part (b):</strong> Expand the combination formula and apply the Handshaking Lemma.</li>
+        </ul>
+        <p>Key formula</p>
+        <div class="math">$$\boxed{\sum_{v\in V}\deg(v)=2m}$$</div>
+        <p>This is the main trick used in part (b).</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp11">
+      <div class="item-head"><h3>PP 11: Many edges force connectivity <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph has n vertices and m edges, where m is greater than \(\binom{n-1}{2}\).</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Show that no vertex has degree 0.</li><li>(b) Show that the graph is connected.</li><li>(c) Show that the bound is the best possible: for each n at least 2, find a disconnected graph with \(\binom{n-1}{2}\) edges.</li></ul></div></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>Given:</p>
+        <div class="math">$$m>\binom{n-1}{2}$$</div>
+        <p>We need to prove all three parts.</p>
+
+        <h4>(a) Show that no vertex has degree 0.</h4>
+        <p><strong>Proof:</strong></p>
+        <p>Assume that a vertex has degree 0 (isolated vertex).</p>
+        <ul class="points">
+          <li>Since it has no edges connected to it, only the remaining \(n-1\) vertices can have edges.</li>
+          <li>The maximum number of edges among \(n-1\) vertices occurs when all of them are connected to each other (complete graph).</li>
+        </ul>
+        <p>Therefore,</p>
+        <div class="math">$$m\leq\binom{n-1}{2}$$</div>
+        <p>But the given condition says:</p>
+        <div class="math">$$m>\binom{n-1}{2}$$</div>
+        <p>This is a contradiction.</p>
+        <p>Therefore, <strong>no vertex has degree 0.</strong> Hence proved.</p>
+
+        <h4>(b) Show that the graph is connected.</h4>
+        <p><strong>Proof:</strong></p>
+        <p>Assume that the graph is disconnected.</p>
+        <ul class="points">
+          <li>A disconnected graph has at least two separate components.</li>
+          <li>To maximize the number of edges, we put as many vertices as possible in one component and leave only one vertex in another component.</li>
+          <li>So, one component has \(n-1\) vertices and the other has 1 vertex.</li>
+        </ul>
+        <p>The maximum number of edges is therefore:</p>
+        <div class="math">$$m\leq\binom{n-1}{2}$$</div>
+        <p>But we are given:</p>
+        <div class="math">$$m>\binom{n-1}{2}$$</div>
+        <p>This is a contradiction.</p>
+        <p>Therefore, <strong>the graph must be connected.</strong> Hence proved.</p>
+
+        <h4>(c) Show that the bound is the best possible.</h4>
+        <p><strong>Proof:</strong></p>
+        <p>We need to construct a disconnected graph having exactly:</p>
+        <div class="math">$$m=\binom{n-1}{2}$$</div>
+        <p><strong>Construction:</strong></p>
+        <ol class="steps">
+          <li>Take a complete graph \(K_{n-1}\), where every vertex is connected to every other vertex.</li>
+          <li>Add one extra isolated vertex.</li>
+        </ol>
+        <p>The number of edges in \(K_{n-1}\) is:</p>
+        <div class="math">$$m=\frac{(n-1)(n-2)}{2}$$</div>
+        <p>The extra isolated vertex adds no edges.</p>
+        <p>Therefore, the graph has exactly:</p>
+        <div class="math">$$\boxed{m=\binom{n-1}{2}}$$</div>
+        <p>Since one vertex is isolated, the graph is disconnected.</p>
+        <p>Hence, the bound is the best possible. \(\square\)</p>
+
+        <h4>Important concept to remember</h4>
+        <p>Why do we use \(\binom{n-1}{2}\)?</p>
+        <p>Because the maximum number of edges in a simple graph with \(n-1\) vertices is:</p>
+        <div class="math">$$\boxed{\binom{n-1}{2}=\frac{(n-1)(n-2)}{2}}$$</div>
+        <p>This happens when every vertex is connected to every other vertex (complete graph).</p>
+        <p><strong>That's the main idea behind all three proofs.</strong></p>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp12">
+      <div class="item-head"><h3>PP 12: A triangle in a graph G or in \(\overline{G}\) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 5</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph has 6 vertices.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Show that G or \(\overline{G}\) contains three mutually adjacent vertices.</li><li>(b) Show that 6 cannot be replaced by 5.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(a) Proof.</strong></p>
+        <p><strong>Mutually adjacent vertices.</strong> Three vertices are mutually adjacent when every pair of them is joined by an edge. So three mutually adjacent vertices x, y, z have the edges xy, yz and xz, and they form a triangle.</p>
+        <ol class="steps">
+          <li><strong>Pick a vertex v.</strong> It has five other vertices.</li>
+          <li><strong>Split them.</strong> Each of the five is either a neighbour of v in G, or a neighbour of v in \(\overline{G}\). So one of these two groups has at least 3 vertices. Call three of them x, y and z.</li>
+          <li><strong>Case 1: two of x, y, z are joined in G.</strong> Then v with those two forms a triangle in G.</li>
+          <li><strong>Case 2: none of x, y, z are joined in G.</strong> Then all three pairs are joined in \(\overline{G}\), which gives a triangle in \(\overline{G}\).</li>
+        </ol>
+        <div class="viz" data-viz="pp12a" data-goto="pp12"></div>
+        <div class="viz" data-viz="pp12a2" data-goto="pp12"></div>
+        <p><strong>(b) Five vertices are not enough.</strong></p>
+        <ol class="steps">
+          <li><strong>Take the 5-cycle C(5).</strong> It has no triangle.</li>
+          <li><strong>\(\overline{C(5)}\) is another 5-cycle</strong> (the pentagram). It also has no triangle.</li>
+          <li><strong>So neither G nor \(\overline{G}\) has a triangle.</strong> The number 6 cannot be replaced by 5.</li>
+        </ol>
+        <div class="viz" data-viz="pp12b" data-goto="pp12"></div>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp13">
+      <div class="item-head"><h3>PP 13: Long paths and cycles <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 5</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph G has minimum degree δ at least 2.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) Prove that G contains a path of length at least δ, and a cycle of length at least δ + 1.</li><li>(b) Show that both bounds can be reached.</li><li>(c) Does the path result still hold without δ at least 2? Does the cycle result?</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(a) Proof: easy version</strong></p>
+        <p><strong>1. Take a longest path:</strong></p>
+        <p>Let \(P=x_0,x_1,\ldots,x_k\) be a longest path in the graph.</p>
+        <p><strong>2. All neighbours of \(x_0\) lie on P.</strong></p>
+        <p>If \(x_0\) had a neighbour outside the path, we could extend the path. But this is impossible because P is already the longest path.</p>
+        <p><strong>3. Prove the path length.</strong></p>
+        <ul class="points"><li>The minimum degree is \(\delta\), so \(x_0\) has at least \(\delta\) neighbours.</li><li>All these neighbours are on the path.</li><li>Let \(x_j\) be the farthest neighbour of \(x_0\) along the path.</li></ul>
+        <p>Therefore, \(j\ge\delta\). The path has length \(k\ge j\), so:</p>
+        <div class="math">$$\boxed{\text{Path length}\ge\delta}$$</div>
+        <p><strong>4. Prove the cycle length.</strong></p>
+        <p>Since \(x_0\) is connected to \(x_j\), we can form a cycle:</p>
+        <div class="math">$$x_0\rightarrow x_1\rightarrow\cdots\rightarrow x_j\rightarrow x_0$$</div>
+        <p>Its length is \(j+1\). Since \(j\ge\delta\),</p>
+        <div class="math">$$j+1\ge\delta+1$$</div>
+        <p>Therefore,</p>
+        <div class="math">$$\boxed{\text{Cycle length}\ge\delta+1}$$</div>
+        <p>Hence proved. \(\square\)</p>
+        <div class="viz" data-viz="pp13a" data-goto="pp13"></div>
+        <p><strong>Remember the logic:</strong></p>
+        <ul class="points"><li>At least \(\delta\) neighbours gives a path of length at least \(\delta\).</li><li>Connect the first vertex to its farthest neighbour, which creates a cycle.</li><li>Cycle length = path length + 1.</li></ul>
+        <p><strong>(b) Both bounds can be reached.</strong></p>
+        <p><strong>Proof:</strong></p>
+        <p>1. Take a complete graph \(K_{\delta+1}\), where every vertex is connected to every other vertex.</p>
+        <p>2. Every vertex has degree \(\delta\). Therefore, the minimum degree is \(\delta\).</p>
+        <p>3. <strong>Longest path:</strong> It contains all \(\delta+1\) vertices. Since path length = number of edges:</p>
+        <div class="math">$$(\delta+1)-1=\boxed{\delta}$$</div>
+        <p>4. <strong>Longest cycle:</strong> It also contains all \(\delta+1\) vertices. (This needs \(\delta+1\ge 3\), which holds because \(\delta\ge 2\).) Therefore, its length is:</p>
+        <div class="math">$$\boxed{\delta+1}$$</div>
+        <p>Hence, both bounds can be reached using \(K_{\delta+1}\). \(\square\)</p>
+        <div class="viz" data-viz="pp13b" data-goto="pp13"></div>
+        <p><strong>Remember:</strong> A complete graph \(K_{\delta+1}\) is the example where both inequalities become equalities.</p>
+        <p><strong>(c) Without the condition \(\delta\ge 2\)</strong></p>
+        <p><strong>1. Path result still holds (YES).</strong></p>
+        <p>The same proof works even when \(\delta=1\), because the longest path argument does not require \(\delta\ge 2\).</p>
+        <p>Therefore, the path result still holds.</p>
+        <p><strong>2. Cycle result fails (NO).</strong></p>
+        <p>Consider a path graph with 3 vertices (\(P_3\)).</p>
+        <ul class="points"><li>Minimum degree: \(\delta=1\).</li><li>The graph has no cycle.</li><li>But the theorem requires a cycle of length at least:</li></ul>
+        <div class="math">$$\delta+1=1+1=2$$</div>
+        <p>Since the graph has no cycle, the result fails.</p>
+        <p>Therefore, the cycle result does not hold without \(\delta\ge 2\). \(\square\)</p>
+        <div class="viz" data-viz="pp13c" data-goto="pp13"></div>
+        <p><strong>Exam conclusion:</strong></p>
+        <ul class="points"><li>Path result: YES, still holds.</li><li>Cycle result: NO, counterexample is \(P_3\).</li></ul>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp14">
+      <div class="item-head"><h3>PP 14: Longest paths share a vertex <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 5 (stretch)</span></div>
+      <div class="statement"><p><strong>Problem.</strong> In a connected graph, there are two paths of maximum length.</p><p><strong>Question.</strong> Prove that they have a common vertex.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps">
+          <li>Let P and Q be two longest paths. Each has length L. Suppose they share no vertex.</li>
+          <li>The graph is connected. So a shortest path R joins a vertex p on P to a vertex q on Q. R has at least one edge.</li>
+          <li>The vertex p splits P into two pieces. Their lengths add to L. The longer piece has length at least L/2. Do the same at q for Q.</li>
+          <li>Join the longer piece of P, then R, then the longer piece of Q. This path has length at least L/2 + 1 + L/2, which is L + 1.</li>
+          <li>That path is longer than L. This contradicts that P is a longest path.</li>
+        </ol>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp15">
+      <div class="item-head"><h3>PP 15: Large minimum degree gives diameter at most 2 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 5</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph G has n vertices.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) If the minimum degree is at least \(\frac{n-1}{2}\), prove that G is connected and has diameter at most 2.</li><li>(b) Show that the bound \(\frac{n-1}{2}\) cannot be lowered to \(\frac{n-2}{2}\).</li><li>(c) Prove the same conclusion if \(\deg(u)+\deg(v)\ge n-1\) for every pair of non-adjacent vertices u and v.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Key idea.</strong> If two vertices are not adjacent, they must have a common neighbour.</p>
+        <p><strong>(a) Proof.</strong></p>
+        <p><strong>1. Take any two vertices</strong> u and v.</p>
+        <p><strong>2. If they are adjacent,</strong> their distance is 1.</p>
+        <p><strong>3. If they are not adjacent,</strong> consider their neighbours.</p>
+        <ul class="points"><li>u has at least \(\frac{n-1}{2}\) neighbours.</li><li>v has at least \(\frac{n-1}{2}\) neighbours.</li></ul>
+        <p><strong>4. Their neighbours come from the other vertices.</strong> Since u and v are not adjacent, their neighbours must come from the remaining \(n-2\) vertices.</p>
+        <p><strong>5. Count the neighbours.</strong> The total number of neighbours is at least:</p>
+        <div class="math">$$\frac{n-1}{2}+\frac{n-1}{2}=n-1$$</div>
+        <p>But there are only \(n-2\) remaining vertices.</p>
+        <p>Therefore, u and v must share at least one common neighbour, say w. So we have:</p>
+        <div class="math">$$u\rightarrow w\rightarrow v$$</div>
+        <p>Thus, the distance between them is at most 2.</p>
+        <p>Since this is true for every pair of vertices, the graph is connected and:</p>
+        <div class="math">$$\boxed{\operatorname{diam}(G)\le 2}$$</div>
+        <p>Hence proved. \(\square\)</p>
+        <div class="viz" data-viz="s2-pp15" data-goto="pp15"></div>
+        <p><strong>(b) Proof.</strong></p>
+        <p>We construct a disconnected graph.</p>
+        <p>1. Divide the n vertices into two equal groups, each containing \(\frac{n}{2}\) vertices (take n even).</p>
+        <p>2. Connect every vertex within each group, but do not connect the two groups.</p>
+        <p>3. Each group forms a complete graph \(K_{n/2}\). The minimum degree is:</p>
+        <div class="math">$$\delta=\frac{n}{2}-1$$</div>
+        <div class="math">$$\boxed{\delta=\frac{n-2}{2}}$$</div>
+        <p>But the graph is disconnected, because there are no edges between the two groups.</p>
+        <p>Therefore, the bound cannot be lowered to \(\frac{n-2}{2}\). Hence proved.</p>
+        <p><em>Note:</em> This counterexample shows the bound is sharp for even n. For odd n, the integer degree condition makes the lowered bound equivalent to the original one.</p>
+        <p><strong>(c) Proof.</strong></p>
+        <p>1. Take any two non-adjacent vertices u and v.</p>
+        <p>2. Given:</p>
+        <div class="math">$$\deg(u)+\deg(v)\ge n-1$$</div>
+        <p>3. Since u and v are not adjacent, their neighbours must belong to the remaining \(n-2\) vertices.</p>
+        <p>4. The total number of neighbours is at least \(n-1\), but there are only \(n-2\) possible vertices. So u and v must have at least one common neighbour.</p>
+        <p>5. Therefore, there is a path:</p>
+        <div class="math">$$u\rightarrow w\rightarrow v$$</div>
+        <p>So the distance between any two vertices is at most 2. Therefore,</p>
+        <div class="math">$$\boxed{G \text{ is connected and } \operatorname{diam}(G)\le 2}$$</div>
+        <p>Hence proved. \(\square\)</p>
+        <p><strong>Quick exam revision</strong></p>
+        <table>
+          <thead><tr><th>Part</th><th>Main idea</th></tr></thead>
+          <tbody>
+            <tr><td>(a)</td><td>Minimum degree ensures two non-adjacent vertices share a neighbour.</td></tr>
+            <tr><td>(b)</td><td>Two disconnected complete graphs demonstrate the bound.</td></tr>
+            <tr><td>(c)</td><td>Degree sum of non-adjacent vertices is at least \(n-1\), so they share a neighbour.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>The most important concept:</strong> If two non-adjacent vertices have more neighbours in total than the number of available remaining vertices, they must share a common neighbour.</p>
+      </div></details>
+    </article>
+
+    <article class="item" id="pp16">
+      <div class="item-head"><h3>PP 16: Diameter of the complement (stretch) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline p. 5</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph G has at least two vertices. Its complement is written with a bar.</p><p><strong>Question.</strong></p><ul class="points"><li>(a) If \(\operatorname{diam}(G)\) is at least 3, show that diam of the complement is at most 3.</li><li>(b) If \(\operatorname{diam}(G)\) is at least 4, show that diam of the complement is at most 2.</li><li>(c) Show that the bound 3 in (a) can be reached.</li><li>(d) A graph is self-complementary if it is isomorphic to its complement. Show that such a graph has diameter 2 or 3, and give an example of each.</li></ul></div>
+      <details class="solution" open><summary>(c) and (d): the examples</summary><div>
+        <ul class="points">
+          <li><strong>Reaching 3 in (a):</strong> the path P4 has diameter 3. Its complement is also P4, which has diameter 3.</li>
+          <li><strong>Self-complementary with diameter 3:</strong> P4. It is isomorphic to its complement.</li>
+          <li><strong>Self-complementary with diameter 2:</strong> the 5-cycle C5. Its complement is another 5-cycle. Any two vertices of C5 are at distance at most 2.</li>
+        </ul>
+      </div></details>
+      <details class="solution" open><summary>(a) and (b): stretch</summary><div>
+        <p>The general proofs of (a) and (b) need a case check on the neighbours of a far-apart pair. Follow the hint on page 5 of the outline.</p>
+        <p>For the exam, know the examples above and the result for self-complementary graphs.</p>
+      </div></details>
+    </article>
+  </section>
+
+  <!-- ========== MY DOUBTS ========== -->
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions you ask about this section are saved here. Each question comes with its answer.</p>
+    <article class="entry" id="doubt-odd-even">
+      <h3>D1 · Why is the number of odd-degree vertices even?</h3>
+      <p><strong>Question:</strong> Why is the number of vertices with odd degree always even?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>The degree sum is even.</strong> Each edge has two ends, so it adds 1 to the degree of each end, 2 in total. So the sum of all degrees is twice the number of edges.</li>
+        <li><strong>Split the sum.</strong> Add the even degrees and the odd degrees separately. The even part is even.</li>
+        <li><strong>Odd degrees.</strong> If there were an odd number of odd-degree vertices, their degrees would add to an odd number, because an odd number of odd numbers sums to an odd number. Then the total would be odd: even plus odd.</li>
+        <li><strong>Numeric example.</strong> Suppose there are three odd-degree vertices, with degrees 3, 3 and 1. Their sum is 3 + 3 + 1 = 7, which is odd. Add two vertices of even degree, 2 and 4, with sum 2 + 4 = 6. The total is 7 + 6 = 13, which is odd. But the total must be twice the number of edges, which is even. So this situation cannot happen.</li>
+        <li><strong>Contradiction.</strong> The total is twice the number of edges, so it is even. So the number of odd-degree vertices must be even.</li>
+      </ul>
+      <p class="example-intro">Example: five people, with degrees 3, 3, 2, 1, 1. Four of them have odd degree, which is even.</p>
+      <div class="viz" data-viz="s2q6"></div>
+    </article>
+
+    <article class="entry" id="doubt-round-robin">
+      <h3>D2 · What is a round-robin league? <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <p><strong>Question:</strong> What is a round-robin league?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points">
+        <li><strong>Definition.</strong> In a round-robin league, every team plays every other team exactly once. Nobody plays themselves, and no pair plays twice.</li>
+        <li><strong>As a graph.</strong> Each team is a vertex. Each match is an edge joining the two teams. Since every pair plays once, every pair of vertices is joined: the graph is the complete graph \(K_{n}\).</li>
+        <li><strong>Number of matches.</strong> With n teams there are \(\frac{n(n-1)}{2}\) matches. For example, 4 teams play 6 matches, and 5 teams play 10 matches.</li>
+        <li><strong>Density.</strong> Here the number of edges is the maximum possible, so the density is 1. That is why the league is dense.</li>
+      </ul>
+      <p class="example-intro">Example: a round-robin league with 5 teams. Every pair is joined, so there are 10 matches.</p>
+      <div class="viz" data-viz="eul-k5"></div>
+    </article>
+
+    
+  </section>
+
+  <footer class="end">
+    <ul class="points"><li>Section 2 of 14.</li><li>Outline problems <a class="goto" data-goto="pp5">PP 5</a> to 16.</li><li>Exercises Q4, Q5, Q6, Q21 and Q22 are restated from van Steen's problem set.</li></ul>
+  </footer>
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>
