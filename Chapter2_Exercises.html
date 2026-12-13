@@ -1023,11 +1023,33 @@
       <div class="item-head"><h3>PP 50: deciding Eulerian from the adjacency matrix <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
       <div class="statement"><p><strong>Problem.</strong> Suppose G is connected. Can you decide from its adjacency matrix whether G is Eulerian? What if you do not know in advance that G is connected?</p></div>
       
-      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
-     <li>Let A be the adjacency matrix of G on n vertices. The row sum of row i is the degree of vertex i. So the degrees can be read from A, and G is Eulerian (for connected G) exactly when every row sum is even.</li>
-     <li>If connectivity is not known, let I be the identity matrix. The entry in row i, column j of (I + A)&#7507;&#8315;&#185; is positive exactly when there is a walk of length at most n - 1 from i to j. Such a walk exists between every pair of vertices exactly when G is connected.</li>
-     <li>So G is Eulerian if and only if every entry of (I + A)&#7507;&#8315;&#185; is positive and every row sum of A is even.</li>
-    </ol></div></details>
+      <details class="solution" open><summary>Solution</summary><div>
+        <h4 class="sub-h">Case 1: If G is connected</h4>
+        <p><strong>Answer: YES.</strong></p>
+        <p>A connected graph is Eulerian if and only if every vertex has an even degree.</p>
+        <p>We can find the degree of each vertex by calculating the sum of the entries in its corresponding row of the adjacency matrix.</p>
+        <ul class="points">
+          <li>If every row sum is even → Graph is Eulerian.</li>
+          <li>If any row sum is odd → Graph is not Eulerian.</li>
+        </ul>
+        <p>Therefore, we can determine whether \(G\) is Eulerian directly from its adjacency matrix.</p>
+        <h4 class="sub-h">Case 2: If we do not know whether G is connected</h4>
+        <p><strong>Answer: NO, not by checking only the row sums.</strong></p>
+        <p>Even if every vertex has an even degree, the graph might be disconnected.</p>
+        <p>For example:</p>
+        <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/pp50-two-triangles.png" alt="Two separate triangles: every vertex has degree 2, but the graph is disconnected" style="max-width:480px;width:100%;background:#fff"></figure>
+        <ul class="points">
+          <li>Every vertex has degree 2 (even).</li>
+          <li>But the graph has two disconnected components.</li>
+          <li>Therefore, it is not Eulerian because an Eulerian circuit must visit every edge in one closed walk.</li>
+        </ul>
+        <p>So, we must check two conditions:</p>
+        <ol class="steps">
+          <li>Every vertex has an even degree.</li>
+          <li>All vertices with nonzero degree belong to one connected component.</li>
+        </ol>
+        <p>If both conditions hold, the graph is Eulerian.</p>
+      </div></details>
     </article>
     <article class="item" id="pp85">
       <div class="item-head"><h3>PP 85: a large bipartite subgraph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
