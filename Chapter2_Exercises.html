@@ -30,7 +30,7 @@
     <a href="#theory">Theory</a>
     <a href="#solved">Exercises</a>
     <a href="#pp">Practice problems</a>
-    <a href="#pending">Still open</a>
+    <a href="#pending">Archive note</a>
     <a href="#doubts">My doubts</a>
   </nav>
 
@@ -593,18 +593,6 @@
         
       </div></details>
     </article>
-    <article class="item" id="x226">
-      <div class="item-head"><h3>Exercises 2.25 and 2.26: Eulerian trails in the infinite lattices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
-      <div class="statement"><p><strong>Problem.</strong> 2.25: (i) find an Eulerian trail in the infinite square lattice S; (ii) verify that S satisfies the conditions of Theorem 2.14. 2.26: repeat Exercise 2.25 for the infinite triangular lattice.</p></div>
-      
-      <details class="solution" open><summary>Solution</summary><div><p><strong>Part (ii) and 2.26 (conditions).</strong> Both lattices are connected and locally finite, so they are countable (Corollary 1.5). The conditions of Theorem 2.14 are checked as follows.</p>
-  <ol class="steps">
-   <li><strong>Condition (i).</strong> Every vertex of S has degree 4, and every vertex of the triangular lattice has degree 6. No vertex has odd degree.</li>
-   <li><strong>Conditions (ii) and (iii).</strong> Let H be any finite subgraph. Choose a large square box B that contains all of H. Outside B, no edge has been deleted, and the vertices outside B form one connected region (the outside of a box is connected in both lattices). Every infinite component of K must meet this region, so K has exactly one infinite component. This gives (ii), and also (iii), since K has exactly one infinite component whenever H's vertices have even degree.</li>
-  </ol>
-  <p>By Theorem 2.15 (Ore), a countable connected graph satisfying (i) to (iii) is Eulerian. So both lattices are Eulerian.</p>
-  <p><strong>Still open.</strong> An explicit two-way Eulerian trail for S (2.25(i)) and for the triangular lattice (2.26). Theorem 2.15 gives existence only, and I have not yet written a trail that is provably complete for the whole infinite lattice.</p></div></details>
-    </article>
     <article class="item" id="x2_20">
       <div class="item-head"><h3>Exercise 2.20: Fleury's algorithm on the graph of Figure 2.21 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Use Fleury's algorithm to produce an Eulerian trail for the graph in Figure 2.21.</p></div>
@@ -1065,12 +1053,7 @@
     </article>
   </section>
 
-  <section class="part" id="pending" aria-labelledby="pending-h">
-    <h2 id="pending-h">Still open</h2>
-    <p class="lede">One part is not finished. Everything else in this chapter is worked out.</p>
-    <ul class="points">
-      <li><a class="goto" data-goto="x226">Exercises 2.25(i) and 2.26</a>: an explicit two-way Eulerian trail in the infinite square lattice and in the infinite triangular lattice. The conditions of Theorem 2.14 are verified and Theorem 2.15 gives existence, but I have not written an explicit trail.</li>
-    </ul>
+  <section class="part" id="pending">
     <p class="muted">Removed from this page to the archive: Section 2.3 (Hamiltonian graphs), except Exercise 2.31(i) and 2.44, which the exam guideline lists; Exercise 2.31(ii); Exercises 2.6 and 2.8 (vertex connectivity, Theorem 2.5, not covered in class); the Chinese postman problem (Exercise 2.41); PP 20(c) (PP 57, not covered in class); and PP 85(d). The infinite-graph theorems 2.14 and 2.15 are kept.</p>
   </section>
 
