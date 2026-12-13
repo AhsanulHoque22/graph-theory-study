@@ -591,7 +591,7 @@
       <div class="item-head"><h3>Exercise 2.31 (i): bipartite graphs with an odd number of vertices are non-Hamiltonian</h3><span class="ref">Wilson 2.31</span></div>
       <div class="statement"><p><strong>Problem.</strong> Consider a bipartite graph G with sides A and B. Prove that, if G has an odd number of vertices, then G is non-Hamiltonian.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>Proof.</strong> A Hamiltonian cycle alternates between A and B, because each edge joins A to B. Going round the cycle, the vertices alternate A, B, A, B, and so on, so the cycle has the same number of vertices in A as in B. Then the total number of vertices is even, which contradicts the assumption. So G is non-Hamiltonian.</p>
+        <p><strong>Proof.</strong> Suppose G has a Hamiltonian cycle. Since G is bipartite, every edge joins a vertex of A to a vertex of B. So the cycle alternates between A and B. Going round the cycle, the vertices alternate A, B, A, B, and so on, so the cycle has the same number of vertices in A as in B. Then the total number of vertices is even, which contradicts the assumption. So G is non-Hamiltonian.</p>
         <div class="viz" data-viz="ch231" data-goto="x231"></div>
       </div></details>
     </article>
