@@ -71,7 +71,6 @@
     pp19: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 19' },
     pp20: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 20' },
     pp21: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 21' },
-    pp85: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 85' },
     c2bip: { s: 3, file: 'Chapter2_Exercises.html', label: 'Theorem 2.1' },
     x231: { s: 3, file: 'Chapter2_Exercises.html', label: 'Exercise 2.31(i)' },
     x244: { s: 3, file: 'Chapter2_Exercises.html', label: 'Exercise 2.44' },

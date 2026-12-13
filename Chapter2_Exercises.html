@@ -1051,47 +1051,10 @@
         <p>If both conditions hold, the graph is Eulerian.</p>
       </div></details>
     </article>
-    <article class="item" id="pp85">
-      <div class="item-head"><h3>PP 85: a large bipartite subgraph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Let G have</p>
-<div class="math">$$m$$</div>
-<p>edges. For a partition</p>
-<div class="math">$$V=A\cup B$$</div>
-<p>let</p>
-<div class="math">$$e(A,B)$$</div>
-<p>be the number of edges with one end in A and the other in B. (a) Put each vertex in A or B by an independent fair coin toss. Show that the expected value</p>
-<div class="math">$$\mathbb{E}[e(A,B)]=\tfrac m2$$</div>
-<p>and deduce that G has a bipartite subgraph with at least</p>
-<div class="math">$$\tfrac m2$$</div>
-<p>edges. (b) Give a second proof: take a partition with</p>
-<div class="math">$$e(A,B)$$</div>
-<p>as large as possible, and show every vertex has at least half of its neighbours on the other side. (c) Local search: move a vertex to the other side whenever it has more neighbours on its own side. Show this stops after at most</p>
-<div class="math">$$m$$</div>
-<p>moves, with</p>
-<div class="math">$$e(A,B)\ge \tfrac m2$$</div>
-<p>.</p></div>
-      
-      <details class="solution" open><summary>Solution</summary><div><p><strong>(a)</strong></p>
-    <ol class="steps">
-     <li>For an edge xy, it has one end in A and one in B with probability 1/2, since the two coin tosses are independent and fair.</li>
-     <li>Each edge adds 1 to <div class="math">$$e(A,B)$$</div> with probability <div class="math">$$\tfrac12$$</div> so the expected value is <div class="math">$$\mathbb{E}[e(A,B)]=m\times\tfrac12=\tfrac m2$$</div>.</li>
-     <li>The expected value is <div class="math">$$\tfrac m2$$</div> so some partition has <div class="math">$$e(A,B)\ge\tfrac m2$$</div> The edges between A and B form a bipartite subgraph with at least <div class="math">$$\tfrac m2$$</div> edges.</li>
-    </ol>
-    <p><strong>(b)</strong></p>
-    <ol class="steps" start="4">
-     <li>Take a partition with e(A,B) largest. If a vertex v had more neighbours on its own side than on the other side, moving v would increase <div class="math">$$e(A,B)$$</div> That contradicts maximality.</li>
-     <li>So each vertex has at least half of its neighbours on the other side. Summing over all vertices, <div class="math">$$2e(A,B)=\sum_v(\text{neighbours of } v \text{ across}) \ge \sum_v\tfrac{\deg(v)}2=\tfrac{2m}2=m$$</div> so <div class="math">$$e(A,B)\ge\tfrac m2$$</div>.</li>
-    </ol>
-    <p><strong>(c)</strong></p>
-    <ol class="steps" start="6">
-     <li>If v has s neighbours on its own side and t on the other, with <div class="math">$$s>t$$</div> moving v changes <div class="math">$$\Delta e(A,B)=s-t\ge 1$$</div> So <div class="math">$$e(A,B)$$</div> rises by at least 1 each move.</li>
-     <li><div class="math">$$e(A,B)\le m$$</div> so there are at most <div class="math">$$m$$</div> moves. When the process stops, every vertex has at least half its neighbours across, and (b) gives <div class="math">$$e(A,B)\ge\tfrac m2$$</div>.</li>
-    </ol></div></details>
-    </article>
   </section>
 
   <section class="part" id="pending">
-    <p class="muted">Removed from this page to the archive: Section 2.3 (Hamiltonian graphs), except Exercise 2.31(i) and 2.44, which the exam guideline lists; Exercise 2.31(ii); Exercises 2.6 and 2.8 (vertex connectivity, Theorem 2.5, not covered in class); the Chinese postman problem (Exercise 2.41); PP 20(c) (PP 57, not covered in class); and PP 85(d). The infinite-graph theorems 2.14 and 2.15 are kept.</p>
+    <p class="muted">Removed from this page to the archive: Section 2.3 (Hamiltonian graphs), except Exercise 2.31(i) and 2.44, which the exam guideline lists; Exercise 2.31(ii); Exercises 2.6 and 2.8 (vertex connectivity, Theorem 2.5, not covered in class); the Chinese postman problem (Exercise 2.41); PP 20(c) (PP 57, not covered in class); and PP 85. The infinite-graph theorems 2.14 and 2.15 are kept.</p>
   </section>
 
   <section class="doubts" id="doubts" aria-labelledby="doubts-h">
