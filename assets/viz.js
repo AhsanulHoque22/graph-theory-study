@@ -55,9 +55,9 @@
     return p;
   }
 
-  function drawNode(g, n) {
+  function drawNode(g, n, size) {
     var grp = el('g', {}, g);
-    var c = el('circle', { cx: n.x, cy: n.y, r: 20, class: 'node' }, grp);
+    var c = el('circle', { cx: n.x, cy: n.y, r: size || 20, class: 'node' }, grp);
     var t = el('text', { x: n.x, y: n.y, class: 'lbl', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, grp);
     t.textContent = n.label;
     var s = el('text', { x: n.x, y: n.y + (n.subDy || 40), class: 'sub', 'text-anchor': 'middle' }, grp);
@@ -86,7 +86,7 @@
       return t;
     });
     var NE = {};
-    cfg.nodes.forEach(function (n) { NE[n.id] = drawNode(gN, n); });
+    cfg.nodes.forEach(function (n) { NE[n.id] = drawNode(gN, n, cfg.nr); });
 
     return function render(step) {
       cfg.edges.forEach(function (e, k) {
