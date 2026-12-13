@@ -91,7 +91,16 @@
     <article class="concept" id="c3matrix">
       <h3>Theorem 3.5: the matrix-tree theorem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <details class="background"><summary>Background: a determinant counts trees</summary><div><p>You do not have to draw every spanning tree. A small determinant gives the number.</p></div></details>
-      <div class="book-def"><p><strong>Theorem 3.5.</strong> Let G be a connected simple graph with vertices v1, …, vn. Let M have deg(vi) on the diagonal, −1 where vi and vj are adjacent, and 0 elsewhere. Then the number of spanning trees of G equals any cofactor of M.</p></div><ul class="points"><li><strong>Cofactor</strong>: delete one row and one column with the same number, then take the determinant.</li><li>Wilson gives no proof. Know how to use it.</li></ul><p>For K<sub>4</sub> − e, with vertices in the order a, b, c, d (cd missing), delete row and column a:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix}=8$$</div><div class="viz" data-viz="c3-k4e" data-goto="c3matrix"></div>
+      <div class="book-def"><p><strong>Theorem 3.5.</strong> Let G be a connected simple graph with vertices v1, …, vn. Let M have deg(vi) on the diagonal, −1 where vi and vj are adjacent, and 0 elsewhere. Then the number of spanning trees of G equals any cofactor of M.</p></div><ul class="points"><li><strong>What it does:</strong> it counts the spanning trees without drawing any of them.</li><li><strong>Cofactor:</strong> delete one row and one column with the same number, then take the determinant of what is left.</li><li>Wilson gives no proof. You only need to use it.</li></ul>
+      <h4 class="sub-h">The recipe</h4>
+      <ol class="steps"><li>Make a table with one row and one column for each vertex.</li><li>On the diagonal, write the degree of the vertex.</li><li>Write −1 where the two vertices are adjacent, and 0 where they are not. Each row now adds up to 0.</li><li>Delete the row and column of any one vertex.</li><li>The determinant of what is left is the number of spanning trees.</li></ol>
+      <p>A 3 × 3 determinant, expanded along the first row:</p>
+      <div class="math">$$\det\begin{pmatrix}p&q&r\\s&t&u\\v&w&x\end{pmatrix}=p(tx-uw)-q(sx-uv)+r(sw-tv)$$</div>
+      <h4 class="sub-h">Worked example: K<sub>4</sub> − e</h4>
+      <div class="viz" data-viz="c3-mt" data-goto="c3matrix"></div>
+      <h4 class="sub-h">Check by drawing all the trees</h4>
+      <p>The determinant says 8. Step through the 8 spanning trees.</p>
+      <div class="viz" data-viz="c3-k4e" data-goto="c3matrix"></div>
     </article>
     <article class="concept" id="c3search">
       <h3>Searching trees: BFS and DFS <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>

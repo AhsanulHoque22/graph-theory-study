@@ -88,7 +88,9 @@
     var NE = {};
     cfg.nodes.forEach(function (n) { NE[n.id] = drawNode(gN, n, cfg.nr); });
 
+    var panel = cfg.panel ? node('div', { class: 'viz-panel' }, stage.parentNode) : null;
     return function render(step) {
+      if (panel) panel.innerHTML = step.panel || '';
       cfg.edges.forEach(function (e, k) {
         var shown = step.show.indexOf(e.id) >= 0;
         var hl = step.hl.indexOf(e.id) >= 0;
