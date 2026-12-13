@@ -780,34 +780,20 @@
       <div class="math">$$k^2 \text{ edges.}$$</div>
       <p>Give an example where this bound is reached.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points">
-          <li><strong>Base case, k = 1.</strong> Two vertices have at most one edge, and
-          <div class="math">$$1 = 1^2$$</div></li>
-          <li><strong>Hypothesis.</strong> Assume the claim holds for graphs on
-          <div class="math">$$2(k-1)$$</div>
-          vertices, where
-          <div class="math">$$k\ge 2$$</div></li>
-          <li><strong>Step 1: find an edge with small degrees.</strong> Let G have
-          <div class="math">$$2k$$</div>
-          vertices and no triangle. If G has no edge, we are done. Otherwise pick an edge uv. No vertex is joined to both u and v, since that would make a triangle with uv. So the neighbours of u and the neighbours of v are disjoint sets of the 2k vertices. Therefore:</li>
-        </ul>
-        <div class="math">$$\deg(u)+\deg(v) \le 2k$$</div>
-        <ul class="points">
-          <li><strong>Step 2: delete u and v.</strong> The rest, H, has
-          <div class="math">$$2k-2$$</div>
-          vertices and no triangle. By the hypothesis, H has at most
-          <div class="math">$$(k-1)^2$$</div>
-          edges.</li>
-          <li><strong>Step 3: put them back.</strong> The edges of G are the edges of H, plus the edges at u or v. The edge uv is counted in both degrees, so it is subtracted once:</li>
-        </ul>
-        <div class="math">$$m \le (k-1)^2 + \deg(u)+\deg(v) - 1 \le (k-1)^2 + 2k - 1 = k^2$$</div>
-        <ul class="points">
-          <li><strong>Example.</strong> The complete bipartite graph K<sub>k,k</sub> has
-          <div class="math">$$2k$$</div>
-          vertices. Every edge joins the two sides, so there is no triangle. It has
-          <div class="math">$$k\times k = k^2$$</div>
-          edges, so the bound is reached.</li>
-        </ul>
+        <p><strong>The idea.</strong> Take one edge. Remove its two end vertices. Count how many edges disappear. The smaller graph that is left is handled by induction.</p>
+        <ol class="steps">
+          <li><strong>Smallest case (k = 1).</strong> Two vertices can have at most 1 edge. And \(1^2 = 1\). So it is true.</li>
+          <li><strong>Assume it for the smaller size.</strong> A triangle-free graph on \(2k-2\) vertices has at most \((k-1)^2\) edges.</li>
+          <li><strong>Now take G with 2k vertices and no triangle.</strong> If G has no edge, we are done. Otherwise pick one edge and call its ends u and v.</li>
+          <li><strong>Look at any other vertex w.</strong> w cannot be joined to both u and v. That would make a triangle u, v, w. So w has at most <em>one</em> edge to u or v.</li>
+          <li><strong>Count the edges we lose.</strong> There are \(2k-2\) other vertices, and each gives at most 1 edge. Add 1 for the edge uv itself.
+          <div class="math">$$\text{edges lost} \le (2k-2) + 1 = 2k-1$$</div></li>
+          <li><strong>Count the edges left.</strong> Delete u and v. What is left has \(2k-2\) vertices and no triangle. So it has at most \((k-1)^2\) edges.</li>
+          <li><strong>Add the two counts.</strong>
+          <div class="math">$$\text{edges of } G \le (k-1)^2 + (2k-1) = k^2$$</div></li>
+        </ol>
+        <p><strong>With numbers (k = 3).</strong> Six vertices. Left after removing u and v: at most 4 edges. Lost: at most 5 edges. Total: \(4 + 5 = 9 = 3^2\).</p>
+        <p><strong>Graph that reaches the bound.</strong> Split 2k vertices into two groups of k. Join every vertex of one group to every vertex of the other. This is K(k,k). It has no triangle and it has \(k \times k = k^2\) edges.</p>
         <div class="viz" data-viz="ch2turan"></div>
       </div></details>
     </article>

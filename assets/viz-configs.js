@@ -2644,10 +2644,11 @@ window.VIZ_CONFIGS["ex132_8"] = {"kind": "graph", "label": "Cubic graph 8: an 8-
   var restK = ['a2b2','a2b3','a3b2','a3b3'];
   C['ch2turan'] = { kind: 'graph', label: 'K(3,3): triangle-free, 9 edges', w: 380, h: 240, r: 16, nodes: ln, edges: le,
     steps: [
-      { show: allK, hl: [], hn: {}, text: 'K(3,3): six vertices split into sides A1, A2, A3 and B1, B2, B3. Every edge joins a left vertex to a right vertex, so there is no triangle. It has 3 x 3 = 9 edges.' },
-      { show: allK, hl: ['a1b1'], hn: { a1: 'c1', b1: 'c2' }, text: 'Induction step: take the edge uv = A1B1. No vertex is joined to both u and v. So deg(u) + deg(v) <= 2k = 6. Here 3 + 3 = 6.' },
-      { show: restK, hl: [], hn: {}, text: 'Delete u and v. The four vertices left are A2, A3, B2 and B3. They have no triangle, so by induction they have at most (k-1)^2 = 4 edges. They have exactly 4.' },
-      { show: allK, hl: ['a1b1'], hn: { a1: 'c1', b1: 'c2' }, text: 'Put back u and v: 4 + deg(u) + deg(v) - 1 = 4 + 6 - 1 = 9 = 3^2. The bound k^2 holds, and K(3,3) reaches it.' }
+      { show: allK, hl: [], hn: {}, text: 'Six vertices in two groups of three. Every edge goes from one group to the other, so there is no triangle. It has 9 edges.' },
+      { show: allK, hl: ['a1b1'], hn: { a1: 'c1', b1: 'c2' }, text: 'Pick one edge. Call its ends u (A1) and v (B1).' },
+      { show: allK, hl: ['a1b1', 'a1b2', 'a1b3', 'a2b1', 'a3b1'], hn: { a1: 'c1', b1: 'c2' }, text: 'Each of the other 4 vertices has one edge to u or v. With the edge uv, we lose 4 + 1 = 5 edges.' },
+      { show: restK, hl: [], hn: {}, text: 'Delete u and v. The 4 vertices left have 4 edges, and that is the most they can have: 2 x 2 = 4.' },
+      { show: allK, hl: [], hn: {}, text: 'Add them: 4 left + 5 lost = 9 = 3 x 3. So 9 is the most for 6 vertices.' }
     ] };
 
 })();
