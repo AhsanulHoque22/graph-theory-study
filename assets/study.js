@@ -14,8 +14,8 @@
     { n: 4, title: 'Graphs and matrices', file: null },
     { n: 5, title: 'Directed graphs and tournaments', file: null },
     { n: 6, title: 'Scheduling: paths in directed networks', file: null },
-    { n: 7, title: 'Trees', file: null },
-    { n: 8, title: 'Rooted trees and decision trees', file: null },
+    { n: 7, title: 'Trees', file: 'S07_Trees.html' },
+    { n: 8, title: 'Rooted trees and decision trees', file: 'S08_Rooted_trees.html' },
     { n: 9, title: 'Eulerian and Hamiltonian graphs', file: 'S09_Eulerian_and_Hamiltonian_graphs.html' },
     { n: 10, title: 'Planar graphs', file: null },
     { n: 11, title: 'Colouring', file: null },
@@ -26,6 +26,20 @@
 
   /* key -> label and the section number that holds it */
   var REGISTRY = {
+    c2sp: { s: 3, file: 'Chapter2_Exercises.html', label: 'Shortest path problem' },
+    c2sp: { s: 3, file: 'Chapter2_Exercises.html', label: 'Shortest path problem' },
+    vq125: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q125' },
+    vq130: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q130' },
+    vq131: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q131' },
+    vq145: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q145' },
+    c81: { s: 8, file: 'S08_Rooted_trees.html', label: 'Rooted trees' },
+    c82: { s: 8, file: 'S08_Rooted_trees.html', label: 'Sink trees' },
+    a1b: { s: 8, file: 'S08_Rooted_trees.html', label: '2018 A-1(b)' },
+    vq128: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q128' },
+    vq129: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q129' },
+    vq134: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q134' },
+    vq136: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q136' },
+    vq137: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q137' },
     /* Wilson chapter 3 page */
     c3tree: { s: 7, file: 'Chapter3_Exercises.html', label: 'Theorem 3.1' },
     c3forest: { s: 7, file: 'Chapter3_Exercises.html', label: 'Forests' },
