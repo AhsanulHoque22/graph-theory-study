@@ -858,7 +858,10 @@
       <div class="item-head"><h3>Exercise 2.42: travelling salesman problem for Figure 2.46 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Solve the travelling salesman problem for the weighted graph of Figure 2.46.</p></div>
       <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-46.png" alt="Book Figure 2.46: weighted graph for Exercise 2.42" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.46: weighted graph for Exercise 2.42 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.46 is a complete graph on five vertices A, B, C, D, E, so there are</p>
+      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.46 is a complete graph on five vertices A, B, C, D, E, so \(n=5\).</p>
+<p>The number of Hamiltonian cycles in a complete graph on \(n\) vertices is</p>
+<div class="math">$$\boxed{\text{Number of Hamiltonian cycles}=\frac{(n-1)!}{2}}$$</div>
+<p>We fix the starting vertex, so the other vertices can be ordered in \((n-1)!\) ways. A cycle and its reverse are the same cycle, so we divide by 2. For \(n=5\) there are</p>
 <div class="math">$$\frac{(5-1)!}{2} = 12$$</div>
 <p>Hamiltonian cycles. I read the weights from the screenshot: AB 4, AC 6, AD 3, AE 5, BC 3, BD 7, BE 8, CD 4, CE 2, DE 2. The total weight of each cycle is:</p>
   <table class="grid"><thead><tr><th scope="col">Cycle</th><th scope="col">Weight</th></tr></thead><tbody>
