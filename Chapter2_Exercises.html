@@ -573,26 +573,6 @@
         
       </div></details>
     </article>
-<article class="item" id="x224">
-      <div class="item-head"><h3>Exercise 2.24: a circular arrangement of nine 1s, nine 2s and nine 3s <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.24</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Let D have the vertices 11, 12, 13, 21, 22, 23, 31, 32, 33. An arc joins ij to kl exactly when</p>
-<div class="math">$$j=k$$</div><p><strong>Question.</strong> Find an Eulerian trail in D, and use it to get a circular arrangement of 27 symbols in which each triple (111, 233, ...) occurs exactly once.</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points">
-          <li><strong>Step 1: check the degrees.</strong> Each vertex ij has out-arcs ij to jk for
-          <div class="math">$$k=1,2,3$$</div>
-          So out-degree 3. Each vertex kl has in-arcs ij to kl for
-          <div class="math">$$i=1,2,3$$</div>
-          So in-degree 3. The digraph is strongly connected, so Theorem 2.13 gives an Eulerian trail.</li>
-          <li><strong>Step 2: find the trail</strong> by following arcs, never reusing an arc (Hierholzer's method). It uses all 27 arcs.</li>
-          <li><strong>Step 3: read the symbols.</strong> Each vertex ij gives the first symbol i. Going round the trail gives a circular list of 27 symbols.</li>
-          <li><strong>Result:</strong> 111211312212313213322232333.</li>
-          <li><strong>Check.</strong> Each arc of the trail is a triple ijk, read as three consecutive symbols. The 27 arcs give 27 different triples, so every triple from 111 to 333 occurs exactly once.</li>
-        </ul>
-        <div class="viz" data-viz="ch224" data-goto="x224"></div>
-        
-      </div></details>
-    </article>
     <article class="item" id="x2_20">
       <div class="item-head"><h3>Exercise 2.20: Fleury's algorithm on the graph of Figure 2.21 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Use Fleury's algorithm to produce an Eulerian trail for the graph in Figure 2.21.</p></div>
