@@ -272,6 +272,21 @@
       <ul class="points"><li><strong>Step 3: check each case.</strong> In every case, cubes 1 and 2 must finish H1 without giving some colour too many edges.</li><li>The picture shows which colour gets degree 3 in each case.</li><li>Every case fails.</li></ul>
       <div class="check"><p><strong>Cross-check.</strong> A computer search tries every choice of pairs for the four cubes. It also finds no stacking.</p></div>
     </article>
+    <article class="item" id="r13">
+      <div class="item-head"><h3>Rahman 1.3: the conflict graph of a dinner</h3><span class="ref">Rahman Ch. 1, Exercise 3</span></div>
+      <div class="statement"><p><strong>Problem.</strong> At a party each of six food categories has two options. Table 1.1 gives the choices of eight people. Two people <strong>conflict</strong> if they choose differently in at least one category.</p><table><tr><th>Person</th><th>Rice</th><th>Curry</th><th>Naan</th><th>Kebab</th><th>Fruit</th><th>Drink</th></tr><tr><td>Abir</td><td>Plain</td><td>Fish</td><td>Plain</td><td>Chicken</td><td>Mango</td><td>Tea</td></tr><tr><td>Bony</td><td>Plain</td><td>Chicken</td><td>Butter</td><td>Mutton</td><td>Banana</td><td>Coffee</td></tr><tr><td>Dristy</td><td>Plain</td><td>Fish</td><td>Plain</td><td>Chicken</td><td>Mango</td><td>Tea</td></tr><tr><td>Elis</td><td>Plain</td><td>Chicken</td><td>Butter</td><td>Mutton</td><td>Banana</td><td>Coffee</td></tr><tr><td>Faria</td><td>Plain</td><td>Fish</td><td>Plain</td><td>Chicken</td><td>Mango</td><td>Tea</td></tr><tr><td>Snigdha</td><td>Yellow</td><td>Fish</td><td>Butter</td><td>Chicken</td><td>Mango</td><td>Coffee</td></tr><tr><td>Subir</td><td>Yellow</td><td>Chicken</td><td>Butter</td><td>Mutton</td><td>Banana</td><td>Tea</td></tr><tr><td>Jony</td><td>Plain</td><td>Fish</td><td>Plain</td><td>Chicken</td><td>Mango</td><td>Tea</td></tr></table><p><strong>Question.</strong> Draw the conflict graph. What is the smallest number of people who must be absent so that the rest split into two groups with no conflict inside a group?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Model.</strong> Each person is a vertex. Two vertices are joined when the two people conflict.</li>
+          <li><strong>Who does not conflict.</strong> Only people with identical rows. Abir, Dristy, Faria and Jony are identical. Bony and Elis are identical. Snigdha and Subir match nobody.</li>
+          <li><strong>The graph.</strong> It has four classes of sizes 4, 2, 1 and 1. There is no edge inside a class, and every edge between two classes. That gives 28 - 6 - 1 = 21 edges.</li>
+          <li><strong>A conflict-free group</strong> has no edge inside it, so it lies inside one class.</li>
+          <li><strong>Two groups</strong> can use only two classes. The largest two hold 4 + 2 = 6 people.</li>
+          <li><strong>Answer.</strong> 8 - 6 = <strong>2 people</strong> must be absent: Snigdha and Subir.</li>
+        </ul>
+        <div class="viz" data-viz="r13" data-goto="r13"></div>
+      </div></details>
+    </article>
   </section>
 
   <!-- ========== OUTLINE PROBLEMS ========== -->

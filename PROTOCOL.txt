@@ -77,6 +77,10 @@ N31. No repeated textbook problems: if a section page covers a Wilson textbook p
 N32. Order: theory first, then problems and examples. In every note, the theory (background, definitions,
     principles, theorems) comes before the problems, exercises and examples. Inside a concept, the
     problem statement goes after its theory, and the picture examples come after the principles.
+N33. Cover the whole guideline: before a topic is called built, list every reference the exam
+     guideline (../exam-guideline.pdf) gives for it, including footnotes: PP problems, Wilson,
+     van Steen, Rahman, NX and reading. Each one is on a study page or linked from it. Do this
+     for each section as we reach it, and say which references were checked.
 N12. Plain language: short sentences (about 20 words or fewer), one idea per sentence, common words, no nested clauses. Define a term in the same sentence it first appears.
 N11. Section status: the plan links only built sections. Update the plan when a section is
     built, and keep "Next section" in the nav correct (study.js SECTIONS list).

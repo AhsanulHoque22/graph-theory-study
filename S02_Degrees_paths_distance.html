@@ -168,6 +168,39 @@
       <div class="statement"><p>In a connected graph, \(\mathrm{dist}(u,v)\) is the length of a shortest path from u to v. Prove that:</p><div class="math">$$\mathrm{dist}(u,v)+\mathrm{dist}(v,w)\ge \mathrm{dist}(u,w)$$</div><p></p></div>
       <details class="solution" open><summary>Solution</summary><div><p>Same proof as the triangle inequality. See <a class="goto" data-goto="c23">Concept 2.3</a>.</p></div></details>
     </article>
+    <article class="item" id="r21">
+      <div class="item-head"><h3>Rahman 2.1: regular graphs of odd degree</h3><span class="ref">Rahman Ch. 2, Exercise 1</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A graph is <strong>regular of degree r</strong> if every vertex has degree r. Show that a regular graph of odd degree has an even number of vertices.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>Setup.</strong> Let G have n vertices and m edges. Every vertex has degree r, and r is odd.</li>
+          <li><strong>Handshaking lemma.</strong> The sum of the degrees is twice the number of edges. So:</li>
+        </ul>
+        <div class="math">$$nr = 2m$$</div>
+        <ul class="points">
+          <li>The right side is even, so nr is even.</li>
+          <li>r is odd. An odd number times an odd number is odd. So n cannot be odd.</li>
+          <li><strong>Hence n is even.</strong></li>
+          <li>Example: K(4) is regular of degree 3 and has 4 vertices. Its 6 edges give 4 times 3 = 12.</li>
+        </ul>
+        <div class="viz" data-viz="r21" data-goto="r21"></div>
+      </div></details>
+    </article>
+    <article class="item" id="r26">
+      <div class="item-head"><h3>Rahman 2.6: can all degrees be distinct?</h3><span class="ref">Rahman Ch. 2, Exercise 6</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Is there a simple graph on n vertices in which all vertices have different degrees? Prove your answer.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points">
+          <li><strong>n = 1:</strong> yes. There is only one degree, so there is nothing to repeat.</li>
+          <li><strong>n at least 2:</strong> no.</li>
+          <li><strong>Proof.</strong> In a simple graph each degree is one of 0, 1, ..., n - 1. These are n values.</li>
+          <li>If all n degrees are different, every value is used. So one vertex u has degree 0 and another vertex v has degree n - 1.</li>
+          <li>v is joined to every other vertex, so v is joined to u. But u has degree 0. This is a contradiction.</li>
+          <li>This is the same fact as <a class="goto" data-goto="pp8">PP 8(a)</a>.</li>
+        </ul>
+        <div class="viz" data-viz="r26" data-goto="r26"></div>
+      </div></details>
+    </article>
   </section>
 
   <!-- ========== OUTLINE PROBLEMS ========== -->

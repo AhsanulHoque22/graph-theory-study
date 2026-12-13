@@ -53,6 +53,8 @@
     ex149: { s: 1, label: 'Exercise 1.49' }, ex150: { s: 1, label: 'Exercise 1.50' },
     pp1: { s: 1, label: 'PP 1: wolf, goat and cabbage' }, pp2: { s: 1, label: 'PP 2: jealous husbands' },
     pp3: { s: 1, label: 'PP 3: three jealous wives' }, pp4: { s: 1, label: 'PP 4: water jugs' },
+    r13: { s: 1, label: 'Rahman 1.3: conflict graph' },
+    r21: { s: 2, label: 'Rahman 2.1: regular graph of odd degree' }, r26: { s: 2, label: 'Rahman 2.6: distinct degrees' },
     c21: { s: 2, label: 'Concept 2.1: degree and the handshaking lemma' },
     c22: { s: 2, label: 'Concept 2.2: density, complete graphs, complements' },
     c23: { s: 2, label: 'Concept 2.3: walks, paths, distance, diameter' },

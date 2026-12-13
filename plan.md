@@ -61,13 +61,13 @@ Day 7 is the heaviest. If you slip, cut the stars first: problems marked with th
 
 ### Section 1: Modelling with graphs (PP 1 to 4)
 - **Concept:** W 1.1 (definitions), W 1.4 (three puzzles). Idea: state graphs and BFS for shortest paths (PP background).
-- **Book exercises:** W 1.47s (eight circles), 1.48s (gathering of five), 1.49s (four cubes).
+- **Book exercises:** W 1.47s (eight circles), 1.48s (gathering of five), 1.49s (four cubes). Rahman 1.3 (conflict graph).
 - **Outline + notes:** PP 1 to 4. For PP 1, draw the allowable state graph and find both 7-crossing solutions. PP 4 is a directed state graph (water jugs).
 - **Done when:** you can draw the PP 1 state graph and explain why a path solves it.
 
 ### Section 2: Degrees, paths and distance (PP 5 to 16), part A: PP 5 to 10
 - **Concept:** W 1.1 (degree, handshake lemma), VS 2.1 (formalities), VS 2.3 (connectivity).
-- **Book exercises:** W 1.11s (degree sequences), W 1.16s (subgraphs), VS-Q 4, 5, 6 (handshake, same-degree pigeonhole, party handshakes).
+- **Book exercises:** W 1.11s (degree sequences), W 1.16s (subgraphs), VS-Q 4, 5, 6 (handshake, same-degree pigeonhole, party handshakes). Rahman 2.1 and 2.6.
 - **Outline + notes:** PP 5 (density), 6, 7, 8 (same-degree pigeonhole), 9 (n vertices, n edges), 10 (paths of length 2 and degree sum).
 - **Done when:** you can prove PP 8(a) and PP 10(b) without hints.
 
