@@ -85,14 +85,6 @@
         <ol class="steps"><li>Take a Hamiltonian cycle C of G.</li><li>Removing the vertices of S from a cycle cuts it into at most |S| pieces.</li><li>G − S has all the edges of C − S, and maybe more. Extra edges can only join pieces.</li><li>So G − S has at most |S| components.</li></ol><p>Use it the other way: if G − S has more than |S| components, G is not Hamiltonian.</p><div class="viz" data-viz="s9-q106" data-goto="q106"></div>
       </div></details>
     </article>
-    <article class="item" id="q112">
-      <div class="item-head"><h3>van Steen Q112: k-regular on 2k − 1 vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q112</span></div>
-      <div class="statement"><p>Show that a k-regular simple graph with 2k − 1 vertices is Hamiltonian. <strong>k-regular</strong> means every degree is k.</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>Dirac’s theorem</strong> (used here): a simple graph with n ≥ 3 vertices, in which every degree is at least n/2, is Hamiltonian.</p>
-        <ul class="points"><li>Here n = 2k − 1.</li><li>Every degree is k, and:</li></ul><div class="math">$$k \ge k-\tfrac12=\frac{n}{2}$$</div><ul class="points"><li>So Dirac’s theorem applies, and the graph is Hamiltonian.</li><li>This needs n ≥ 3. Such graphs exist only for even k, because k(2k − 1) must be even.</li></ul><div class="viz" data-viz="s9-q112" data-goto="q112"></div>
-      </div></details>
-    </article>
   </section>
 
   <section class="part" id="outline" aria-labelledby="outline-h">
