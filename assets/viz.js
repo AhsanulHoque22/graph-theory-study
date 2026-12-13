@@ -78,7 +78,7 @@
     var EL = cfg.edges.map(function (e) {
       if (!e.label) return null;
       var A = N[e.a], B = N[e.b];
-      var x = (A.x + B.x) / 2, y = (A.y + B.y) / 2 - 8;
+      var t0 = e.lt || 0.5, x = A.x + (B.x - A.x) * t0, y = A.y + (B.y - A.y) * t0 - 8;
       if (e.loop) { x = A.x; y = A.y - 80; }
       if (e.off) { var dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy); x += (-dy / L) * e.off * 1.5; y += (dx / L) * e.off * 1.5; }
       var t = el('text', { x: x, y: y, class: 'edge-label', 'text-anchor': 'middle' }, gLab);

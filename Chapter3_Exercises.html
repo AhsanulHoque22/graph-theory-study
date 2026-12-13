@@ -75,7 +75,13 @@
     <article class="concept" id="c3fund">
       <h3>Fundamental cycles and cutsets <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <details class="background"><summary>Background: one edge, one cycle</summary><div><p>A spanning tree is a frame. Each edge left out closes exactly one cycle with the frame. Each edge of the frame, removed, splits it in two.</p></div></details>
-      <ul class="points"><li><strong>Fundamental cycles</strong> of T: add each edge not in T, one at a time. Each gives one cycle. There are γ(G) of them.</li><li><strong>Fundamental cutsets</strong> of T: remove each edge of T, one at a time. It splits the vertices into two sets. All edges of G between the sets form a cutset. There are ξ(G) of them.</li></ul><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-2.png" alt="Book Figure 3.2: a graph and one spanning tree" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 3.2: a graph and one spanning tree (screenshot from Wilson).</figcaption></figure><p>For this tree the fundamental cutsets are {e1, e5}, {e2, e5, e7, e8}, {e3, e6, e7, e8} and {e4, e6, e8}.</p><div class="viz" data-viz="c3-fund" data-goto="c3fund"></div>
+      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-2.png" alt="Book Figure 3.2: a graph and one spanning tree" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 3.2: a graph and one spanning tree (screenshot from Wilson).</figcaption></figure>
+      <h4 class="sub-h">Fundamental cycles: add one edge to T</h4>
+      <ul class="points"><li>Take the edges not in T, one at a time, and add each to T.</li><li>By Theorem 3.1 this creates exactly one cycle.</li><li>Each such cycle has exactly one edge outside T.</li><li>There are γ(G) of them: here {e1, e2, e5}, {e3, e4, e6}, {e2, e3, e7} and {e2, e3, e4, e8}.</li></ul>
+      <div class="viz" data-viz="c3-fcyc" data-goto="c3fund"></div>
+      <h4 class="sub-h">Fundamental cutsets: remove one edge from T</h4>
+      <ul class="points"><li>Take the edges of T, one at a time, and remove each.</li><li>T splits into two parts, with vertex sets V1 and V2.</li><li>All edges of G between V1 and V2 form a cutset.</li><li>Each such cutset has exactly one edge of T.</li><li>There are ξ(G) of them: here {e1, e5}, {e2, e5, e7, e8}, {e3, e6, e7, e8} and {e4, e6, e8}.</li></ul>
+      <div class="viz" data-viz="c3-fcut" data-goto="c3fund"></div>
     </article>
     <article class="concept" id="c3count">
       <h3>Counting labelled trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>

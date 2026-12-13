@@ -334,3 +334,4 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 .viz-svg .edge.set { stroke: var(--rust); stroke-width: 5; }
 .viz-svg .edge.common { stroke: var(--rust); stroke-width: 11; }
 .viz-svg .edge.faint { opacity: 0.18; }
+.viz-svg .edge-label { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
