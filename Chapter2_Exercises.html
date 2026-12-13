@@ -577,7 +577,8 @@
       <div class="item-head"><h3>Exercise 2.20: Fleury's algorithm on the graph of Figure 2.21 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Use Fleury's algorithm to produce an Eulerian trail for the graph in Figure 2.21.</p></div>
       <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-21.png" alt="Book Figure 2.21: graph for Exercise 2.20" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.21: graph for Exercise 2.20 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div>        <p>The labels other than u are not in the screenshot, so the vertices are named in this table.</p>
+      <details class="solution" open><summary>Solution</summary><div>        <p><strong>Method: Fleury's algorithm.</strong> Start at a vertex. At each step take an edge that is not a bridge of the remaining graph, unless it is the only edge left at the current vertex. Delete each edge once it is used, and repeat until no edges are left.</p>
+        <p>The labels other than u are not in the screenshot, so the vertices are named in this table.</p>
   <table>
     <tr><th>Vertex</th><th>Position in Figure 2.21</th><th>Neighbours</th><th>Degree</th></tr>
     <tr><td>a</td><td>top left</td><td>u, c</td><td>2</td></tr>
