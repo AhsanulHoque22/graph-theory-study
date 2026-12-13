@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 exercises (Wilson)</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="3c">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="plan.html"><span aria-hidden="true">&larr;</span> Back to the study plan</a>
+  <span class="crumb">Wilson Chapter 3 notes</span>
+</nav>
+
+<main class="sheet">
+  <header>
+    <h1>Wilson, Chapter 3: trees</h1>
+    <p class="muted">Covered in class: Section 3.1, Section 3.2 except counting chemical molecules and Theorem 3.3, and from Section 3.3 only searching trees.</p>
+    <p>Theory first, then Wilson's exercises, then problems from the other books, then the practice problems.</p>
+  </header>
+<p class="gl-legend"><span class="gl-mark">Not in guideline</span> marks material outside the exam guideline. It is kept and marked.</p>
+
+  <nav class="index" aria-label="Parts of this chapter">
+    <a href="#theory">Theory</a>
+    <a href="#solved">Exercises</a>
+    <a href="#other">Other books</a>
+    <a href="#pp">Practice problems</a>
+    <a href="#pending">Left out</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="part" id="theory" aria-labelledby="theory-h">
+    <h2 id="theory-h">Theory from Wilson, Chapter 3</h2>
+    <p class="lede">Read in order: Section 3.1 (trees and spanning trees), Section 3.2 (counting), Section 3.3 (searching).</p>
+
+    <section class="notation" id="ch3-notation" aria-labelledby="ch3-notation-h">
+      <h3 id="ch3-notation-h">Notation used on this page</h3>
+      <table class="grid"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody>
+        <tr><td>n, m, k</td><td>Numbers of vertices, edges and components.</td></tr>
+        <tr><td>G − e, G \ e</td><td>G with the edge e deleted, and with e contracted.</td></tr>
+        <tr><td>K(n), K(r,s), W(n), N(n), C(n)</td><td>Complete, complete bipartite, wheel, null and cycle graphs.</td></tr>
+        <tr><td>γ(G), ξ(G)</td><td>Cycle rank and cutset rank.</td></tr>
+        <tr><td>t(G), τ(G)</td><td>Number of spanning trees of G.</td></tr>
+      </tbody></table>
+    </section>
+    <article class="concept" id="c3tree">
+      <h3>Theorem 3.1: six ways to say "tree"</h3>
+      <details class="background"><summary>Background: a graph with no spare edge</summary><div><p>A tree is like a road map where you can reach every town, and there is only one way to get there.</p></div></details>
+      <ul class="points"><li>A <strong>tree</strong> is a connected graph with no cycles.</li><li>A <strong>bridge</strong> is an edge whose removal disconnects the graph.</li><li>A tree is a simple graph.</li></ul><div class="book-def"><p><strong>Theorem 3.1.</strong> Let T be a graph with n vertices. These statements are equivalent:</p></div><ol class="steps"><li>T is a tree.</li><li>T has no cycles and has n − 1 edges.</li><li>T is connected and has n − 1 edges.</li><li>T is connected, and each edge is a bridge.</li><li>Any two vertices of T are joined by exactly one path.</li><li>T has no cycles, but adding any new edge creates exactly one cycle.</li></ol><p><strong>Proof.</strong> If n = 1 all six are clear. Take n ≥ 2 and go round the circle 1 → 2 → 3 → 4 → 5 → 6 → 1.</p><ul class="points"><li><strong>1 → 2.</strong> T has no cycle, so removing any edge disconnects it into two trees. By induction each has one edge fewer than vertices. Put the edge back: T has n − 1 edges.</li><li><strong>2 → 3.</strong> Suppose T is disconnected. Each component is a tree, so it has one more vertex than edges. Then T has at least 2 more vertices than edges. That contradicts n − 1 edges.</li><li><strong>3 → 4.</strong> Removing an edge leaves n vertices and n − 2 edges. Such a graph is disconnected (<a class="goto" data-goto="c2conn">Theorem 2.2</a>).</li><li><strong>4 → 5.</strong> T is connected, so there is a path. Two different paths would form a cycle, and an edge on a cycle is not a bridge.</li><li><strong>5 → 6.</strong> A cycle would give two paths between two of its vertices. So there is none. A new edge uv closes the path from u to v into a cycle. Two such cycles would give two u to v paths.</li><li><strong>6 → 1.</strong> Suppose T is disconnected. An edge joining two components creates no cycle. That contradicts 6. So T is connected.</li></ul><div class="viz" data-viz="c3-eq" data-goto="c3tree"></div>
+    </article>
+    <article class="concept" id="c3forest">
+      <h3>Forests and graphs that grow</h3>
+      <details class="background"><summary>Background: many trees side by side</summary><div><p>A forest is a graph with no cycles. Each connected piece of it is a tree.</p></div></details>
+      <div class="book-def"><p>A forest with n vertices and c components has n − c edges.</p></div><ul class="points"><li><strong>Proof.</strong> A component with nᵢ vertices is a tree, so it has nᵢ − 1 edges. Adding over the c components gives n − c.</li><li><strong>Induction on growth.</strong> To prove a property of a graph built step by step: check the first graph, then show that adding one vertex or one edge keeps the property. See <a class="goto" data-goto="nxc3">Problem C3</a>.</li><li><strong>Say what a function tests in one sentence.</strong> Example: "it returns True exactly when deleting edge e increases the number of components, so e is a bridge."</li></ul><div class="viz" data-viz="c3-forest" data-goto="c3forest"></div>
+    </article>
+    <article class="concept" id="c3span">
+      <h3>Spanning trees, ranks and Theorem 3.2 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: keeping only what is needed</summary><div><p>Take a connected graph. Remove edges from cycles one by one until no cycle is left. What remains still reaches every vertex.</p></div></details>
+      <ul class="points"><li>A <strong>spanning tree</strong> of a connected graph G is a tree in G that contains all its vertices.</li><li>A tree with n ≥ 2 vertices has at least two <strong>end vertices</strong> (degree 1), because the degrees add up to 2n − 2.</li><li>The <strong>cycle rank</strong> γ(G) is the number of edges removed. The <strong>cutset rank</strong> ξ(G) is the number of edges in a spanning tree.</li></ul><div class="math">$$\gamma(G)=m-n+1,\qquad \xi(G)=n-1$$</div><div class="book-def"><p><strong>Theorem 3.2.</strong> If T is a spanning tree of a connected graph G, then (i) each cutset of G has an edge in common with T, and (ii) each cycle of G has an edge in common with the complement of T.</p></div><p>The <strong>complement of T</strong> here means G with the edges of T removed. A <strong>cutset</strong> is a smallest set of edges whose removal disconnects G.</p><ul class="points"><li><strong>Proof (i).</strong> Removing a cutset splits G into two parts H and K. T reaches both, so T has an edge from H to K. That edge is in the cutset.</li><li><strong>Proof (ii).</strong> A cycle with no edge in the complement would lie inside T. A tree has no cycle.</li></ul>
+    </article>
+    <article class="concept" id="c3fund">
+      <h3>Fundamental cycles and cutsets <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: one edge, one cycle</summary><div><p>A spanning tree is a frame. Each edge left out closes exactly one cycle with the frame. Each edge of the frame, removed, splits it in two.</p></div></details>
+      <ul class="points"><li><strong>Fundamental cycles</strong> of T: add each edge not in T, one at a time. Each gives one cycle. There are γ(G) of them.</li><li><strong>Fundamental cutsets</strong> of T: remove each edge of T, one at a time. It splits the vertices into two sets. All edges of G between the sets form a cutset. There are ξ(G) of them.</li></ul><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-2.png" alt="Book Figure 3.2: a graph and one spanning tree" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 3.2: a graph and one spanning tree (screenshot from Wilson).</figcaption></figure><p>For this tree the fundamental cutsets are {e1, e5}, {e2, e5, e7, e8}, {e3, e6, e7, e8} and {e4, e6, e8}.</p><div class="viz" data-viz="c3-fund" data-goto="c3fund"></div>
+    </article>
+    <article class="concept" id="c3count">
+      <h3>Counting labelled trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: same shape, different names</summary><div><p>Give the vertices the names 1, 2, …, n. Two trees are different if some pair of names is joined in one and not in the other.</p></div></details>
+      <ul class="points"><li>With 4 vertices there are two shapes: a path and a star.</li><li>Path: 4!/2 = 12 labellings, since reading it backwards gives the same tree.</li><li>Star: 4 labellings, one for each choice of centre.</li><li>Total: 16 labelled trees.</li></ul><div class="book-def"><p><strong>Corollary 3.4.</strong> The number of spanning trees of K(n) is nⁿ⁻².</p></div><p>Reason: each labelled tree on n vertices is one spanning tree of K(n). The formula nⁿ⁻² itself is Theorem 3.3, which your class left out, so learn only the statement.</p><div class="viz" data-viz="c3-count" data-goto="c3count"></div>
+    </article>
+    <article class="concept" id="c3matrix">
+      <h3>Theorem 3.5: the matrix-tree theorem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: a determinant counts trees</summary><div><p>You do not have to draw every spanning tree. A small determinant gives the number.</p></div></details>
+      <div class="book-def"><p><strong>Theorem 3.5.</strong> Let G be a connected simple graph with vertices v1, …, vn. Let M have deg(vi) on the diagonal, −1 where vi and vj are adjacent, and 0 elsewhere. Then the number of spanning trees of G equals any cofactor of M.</p></div><ul class="points"><li><strong>Cofactor</strong>: delete one row and one column with the same number, then take the determinant.</li><li>Wilson gives no proof. Know how to use it.</li></ul><p>For K4 − e, with vertices in the order a, b, c, d (cd missing), delete row and column a:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix}=8$$</div><div class="viz" data-viz="c3-k4e" data-goto="c3matrix"></div>
+    </article>
+    <article class="concept" id="c3search">
+      <h3>Searching trees: BFS and DFS <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: two ways to visit every room</summary><div><p>Breadth-first: visit all rooms on this floor before going down. Depth-first: walk down as far as you can, then step back.</p></div></details>
+      <ul class="points"><li>The <strong>root</strong> is the top vertex of the tree.</li><li><strong>Breadth-first search (BFS):</strong> visit all neighbours of the current vertex before moving on. Used in the shortest path algorithm.</li><li><strong>Depth-first search (DFS):</strong> go as deep as possible, then backtrack. Used for network flows.</li><li>Both visit every vertex.</li></ul><div class="viz" data-viz="c3-search" data-goto="c3search"></div>
+    </article>
+  </section>
+
+  <section class="part" id="solved" aria-labelledby="solved-h">
+    <h2 id="solved-h">Exercises from Wilson, Chapter 3</h2>
+    <article class="item" id="y31">
+      <div class="item-head"><h3>Exercise 3.1: trees in the table of Figure 1.9 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.1</span></div>
+      <div class="statement"><p><strong>Problem.</strong> In the table of Figure 1.9, locate all the trees.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: connected graphs with at most five vertices" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 1.9: connected graphs with at most five vertices (screenshot from Wilson).</figcaption></figure><p><strong>Answer:</strong> graphs 1, 2, 3, 5, 6, 11, 12 and 13.</p><ul class="points"><li>A tree is connected with n − 1 edges. All graphs in the table are connected, so count the edges.</li></ul>
+      </div></details>
+    </article>
+    <article class="item" id="y32">
+      <div class="item-head"><h3>Exercise 3.2: the six trees on six vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> There are six trees on six vertices: draw them.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Sort by the largest degree, then by where the branches sit.</li><li>Degree lists: (5,1,1,1,1,1), (4,2,1,1,1,1), (3,3,1,1,1,1), two trees with (3,2,2,1,1,1), and the path (2,2,2,2,1,1).</li></ul><div class="viz" data-viz="c3-t6" data-goto="y32"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y33">
+      <div class="item-head"><h3>Exercise 3.3: the eleven trees on seven vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.3</span></div>
+      <div class="statement"><p><strong>Problem.</strong> There are 11 trees on seven vertices: draw them.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>Step through the figure to see each one with its degree list. (Found by computer: there are exactly 11.)</p><div class="viz" data-viz="c3-t7" data-goto="y33"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y34">
+      <div class="item-head"><h3>Exercise 3.4: trees as bipartite graphs</h3><span class="ref">Wilson 3.4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> (i) Prove that every tree is a bipartite graph. (ii) Which trees are complete bipartite graphs?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(i)</strong> A tree has no cycles, so it has no odd cycle. Full answer: <a class="goto" data-goto="ex34">Exercise 3.4(i) in Section 3</a>.</li><li><strong>(ii)</strong> K(r,s) has r + s vertices and rs edges. A tree needs one edge fewer than vertices.</li></ul><div class="math">$$rs=r+s-1 \iff (r-1)(s-1)=0$$</div><p>So r = 1 or s = 1: the trees that are complete bipartite are the <strong>stars</strong> K(1,s).</p><div class="viz" data-viz="c3-star" data-goto="y34"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y35">
+      <div class="item-head"><h3>Exercise 3.5: spanning trees of Figure 3.4 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.5</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Draw all the spanning trees in the graph of Figure 3.4.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-4to6.png" alt="Book Figures 3.4, 3.5 and 3.6" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figures 3.4, 3.5 and 3.6 (screenshot from Wilson).</figcaption></figure></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>A spanning tree has 3 of the 5 edges and no cycle.</li><li>There are 10 choices of 3 edges. The two triangles are not trees.</li><li>So there are <strong>8</strong> spanning trees.</li></ul><div class="viz" data-viz="c3-f34" data-goto="y35"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y36">
+      <div class="item-head"><h3>Exercise 3.6: spanning trees of Figure 3.5 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.6</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Draw all the spanning trees in the graph of Figure 3.5 (shown above with Exercise 3.5).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>The graph is two triangles that share the vertex e.</li><li>A spanning tree drops exactly one edge from each triangle.</li><li>So there are 3 × 3 = <strong>9</strong> spanning trees.</li></ul><div class="viz" data-viz="c3-f35" data-goto="y36"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y37">
+      <div class="item-head"><h3>Exercise 3.7: fundamental sets for Figure 3.6 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Find the fundamental sets of cycles and cutsets of the graph in Figure 3.6 associated with the spanning tree shown.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-4to6.png" alt="Book Figure 3.6 is the right-hand graph" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 3.6 is the right-hand graph (screenshot from Wilson).</figcaption></figure></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>The tree is ab, bc, cd, de. Call the curved edge from d to c <strong>f</strong>. The other edges are ea, ad, ac and f.</p><ul class="points"><li><strong>Cycles:</strong> {ea, ab, bc, cd, de}, {ad, ab, bc, cd}, {ac, ab, bc}, {f, cd}.</li><li><strong>Cutsets:</strong> ab gives {ab, ea, ad, ac}; bc gives {bc, ea, ad, ac}; cd gives {cd, f, ad, ea}; de gives {de, ea}.</li></ul><div class="viz" data-viz="c3-f36" data-goto="y37"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y38">
+      <div class="item-head"><h3>Exercise 3.8: cycle and cutset ranks <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.8</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Find the cycle and cutset ranks of (i) K5; (ii) K(3,3); (iii) W5; (iv) N5; (v) the Petersen graph.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <div class="math">$$\gamma=m-n+k,\qquad \xi=n-k \quad(k=\text{number of components})$$</div><table class="grid"><thead><tr><th scope="col">Graph</th><th scope="col">n</th><th scope="col">m</th><th scope="col">γ (cycle)</th><th scope="col">ξ (cutset)</th></tr></thead><tbody><tr><td>K5</td><td>5</td><td>10</td><td>6</td><td>4</td></tr><tr><td>K(3,3)</td><td>6</td><td>9</td><td>4</td><td>5</td></tr><tr><td>W5</td><td>5</td><td>8</td><td>4</td><td>4</td></tr><tr><td>N5 (5 vertices, no edges)</td><td>5</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Petersen</td><td>10</td><td>15</td><td>6</td><td>9</td></tr></tbody></table><p>N5 has 5 components, so both ranks are 0.</p>
+      </div></details>
+    </article>
+    <article class="item" id="y39">
+      <div class="item-head"><h3>Exercise 3.9: edges in every or no spanning tree</h3><span class="ref">Wilson 3.9</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G be a connected graph. What can you say about (i) an edge of G that appears in every spanning tree? (ii) an edge of G that appears in no spanning tree?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(i)</strong> It is a <strong>bridge</strong>. If it were not, G − e would be connected and would have a spanning tree without e.</li><li>Conversely a bridge is in every spanning tree, since without it the two sides cannot be joined.</li><li><strong>(ii)</strong> It is a <strong>loop</strong>. Any other edge can start a spanning tree: add further edges without making a cycle. A loop is itself a cycle. So in a simple graph every edge is in some spanning tree.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="y39"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y310">
+      <div class="item-head"><h3>Exercise 3.10: the centre of a tree <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.10</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A <strong>centre</strong> of G is a vertex whose largest distance to the other vertices is as small as possible. By removing all end vertices again and again, prove that every tree has one centre or two adjacent centres. Give an example of each with seven vertices.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>The farthest vertex from any vertex v is always an end vertex.</li><li>Removing all end vertices therefore lowers every largest distance by exactly 1.</li><li>So the centres do not change.</li><li>Repeat. The tree shrinks until one vertex or one edge is left.</li><li>So there is one centre, or two adjacent centres.</li></ol><div class="viz" data-viz="c3-c1" data-goto="y310"></div><div class="viz" data-viz="c3-c2" data-goto="y310"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y311">
+      <div class="item-head"><h3>Exercise 3.11: swapping edges between spanning trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.11</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let T1 and T2 be spanning trees of a connected graph G. (i) For any edge e of T1, show there is an edge f of T2 such that (T1 − {e}) ∪ {f} is a spanning tree. (ii) Deduce that T1 can be changed into T2 one edge at a time, with a spanning tree at every stage.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(i)</strong> Removing e splits T1 into two parts. T2 is connected, so some edge f of T2 joins the two parts. Then T1 − e + f is connected with n − 1 edges, so it is a spanning tree. (If e is in T2 we may take f = e.)</li><li><strong>(ii)</strong> While T1 ≠ T2, pick e in T1 but not in T2 and swap it for f as above. f is in T2 and was not in T1. So the two trees now share one more edge. After at most n − 1 swaps they are equal.</li></ul><div class="viz" data-viz="c3-swap" data-goto="y311"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y312">
+      <div class="item-head"><h3>Exercise 3.12: the 125 labelled trees on five vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.12</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Verify directly that there are exactly 125 labelled trees on five vertices.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>There are three shapes.</li><li><strong>Star</strong>, degrees (4,1,1,1,1): choose the centre: 5.</li><li><strong>Path</strong>, degrees (2,2,2,1,1): 5!/2 = 60.</li><li><strong>Fork</strong>, degrees (3,2,1,1,1): choose the degree-3 vertex (5), the degree-2 vertex (4), and the leaf beyond it (3): 60.</li></ul><div class="math">$$5+60+60=125=5^{3}$$</div>
+      </div></details>
+    </article>
+    <article class="item" id="y318">
+      <div class="item-head"><h3>Exercise 3.18: spanning trees of K(2,s) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.18</span></div>
+      <div class="statement"><p><strong>Problem.</strong> How many spanning trees has K(2,s)?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>Let the two vertices be x and y. The other s vertices are each joined to both.</li><li>A spanning tree has s + 1 edges, so exactly one of the s vertices is joined to both x and y. It links them.</li><li>Choose that vertex: s ways.</li><li>Each other vertex keeps one of its two edges: 2ˢ⁻¹ ways.</li></ol><div class="math">$$t(K_{2,s})=s\cdot 2^{s-1}$$</div><div class="viz" data-viz="c3-k2s" data-goto="y318"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y319">
+      <div class="item-head"><h3>Exercise 3.19: deletion and contraction <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.19</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let t(G) be the number of spanning trees of a connected graph G. (i) Prove that, for any edge e, t(G) = t(G − e) + t(G \ e). (ii) Use this to calculate t(K(2,3)).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(i)</strong> Every spanning tree either uses e or does not. (Take e not a loop.)</li><li>Trees without e are exactly the spanning trees of G − e.</li><li>Trees with e match the spanning trees of G \ e, by contracting e.</li><li><strong>(ii)</strong> G − xp: p hangs on one edge py. The rest is K(2,2) = C4, with 4 spanning trees. So t = 4.</li><li>G \ xp: the merged vertex w is joined to q, r and y, giving two triangles wqy and wry that share the edge wy. There are 8 spanning trees.</li></ul><div class="math">$$t(K_{2,3})=4+8=12$$</div><div class="viz" data-viz="c3-dc" data-goto="y319"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y325">
+      <div class="item-head"><h3>Exercise 3.25: BFS and DFS on Figure 3.30 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.25</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Perform a breadth-first search and a depth-first search on the tree in Figure 3.30.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-30to31.png" alt="Book Figures 3.30 and 3.31" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figures 3.30 and 3.31 (screenshot from Wilson).</figcaption></figure></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>BFS:</strong> a, b, c, d, e, f, g, h, i, j, k.</li><li><strong>DFS:</strong> a, b, e, f, c, g, d, h, i, j, k.</li><li>Both start at the root a and take children from left to right.</li></ul><div class="viz" data-viz="c3-f30" data-goto="y325"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y326">
+      <div class="item-head"><h3>Exercise 3.26: BFS and DFS on Figure 3.31 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.26</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Perform a breadth-first search and a depth-first search on the tree in Figure 3.31 (shown above with Exercise 3.25).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>BFS:</strong> l, j, k, g, h, i, a, b, c, d, e, f.</li><li><strong>DFS:</strong> l, j, g, a, h, b, c, d, k, i, e, f.</li><li>Both start at the root l and take children from left to right.</li></ul><div class="viz" data-viz="c3-f31" data-goto="y326"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y332">
+      <div class="item-head"><h3>Exercise 3.32: sets that meet every spanning tree <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.32 (challenge)</span></div>
+      <div class="statement"><p><strong>Problem.</strong> (i) Let C* be a set of edges of a connected graph G. Show that if C* has an edge in common with each spanning tree, then C* contains a cutset. (ii) Obtain a corresponding result for cycles.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(i)</strong> If G − C* were connected, it would have a spanning tree. That is a spanning tree of G with no edge in C*. So G − C* is disconnected.</li><li>A smallest part of C* that still disconnects G is a cutset.</li><li><strong>(ii)</strong> If a set D of edges has an edge in common with the complement of every spanning tree, then D contains a cycle.</li><li>Proof: if D had no cycle, D could be extended to a spanning tree T. Then D has no edge outside T.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="y332"></div>
+      </div></details>
+    </article>
+    <article class="item" id="y333">
+      <div class="item-head"><h3>Exercise 3.33: properties of the cutset rank <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.33 (challenge)</span></div>
+      <div class="statement"><p><strong>Problem.</strong> For subgraphs H and K of a connected graph G, show that (i) 0 ≤ ξ(H) ≤ |E(H)|; (ii) if H is a subgraph of K then ξ(H) ≤ ξ(K); (iii) ξ(H ∪ K) + ξ(H ∩ K) ≤ ξ(H) + ξ(K).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>ξ(H) is the number of edges in a largest forest inside H.</p><ul class="points"><li><strong>(i)</strong> That forest is made of edges of H.</li><li><strong>(ii)</strong> A forest in H is also a forest in K.</li><li><strong>(iii)</strong> Take a largest forest F in H ∩ K. Extend it to a largest forest F′ in H ∪ K.</li><li>The edges of F′ that lie in H form a forest in H, and those in K form a forest in K.</li><li>F′ has only the edges of F inside H ∩ K, because F is already largest there. Counting the edges of F′ in H and in K counts those twice:</li></ul><div class="math">$$\xi(H\cup K)+\xi(H\cap K)=|F^\prime\cap E(H)|+|F^\prime\cap E(K)|\le \xi(H)+\xi(K)$$</div>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="part" id="other" aria-labelledby="other-h">
+    <h2 id="other-h">Problems from the other books</h2>
+    <article class="item" id="vq117">
+      <div class="item-head"><h3>van Steen Q117: a tree has n − 1 edges</h3><span class="ref">van Steen Q117</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show by induction that a tree with n vertices has exactly n − 1 edges.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>n = 1: no edges. True.</li><li>Take a tree T with n ≥ 2 vertices. A longest path ends at a vertex v of degree 1, or there would be a cycle or a longer path.</li><li>T − v is a tree with n − 1 vertices. By induction it has n − 2 edges.</li><li>Put v and its edge back: n − 1 edges.</li></ol><div class="viz" data-viz="c3-eq" data-goto="vq117"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq119">
+      <div class="item-head"><h3>van Steen Q119: exactly one path</h3><span class="ref">van Steen Q119</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that G is a tree if and only if there is exactly one path between every two vertices.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>This is statements 1 and 5 of <a class="goto" data-goto="c3tree">Theorem 3.1</a>.</li><li><strong>Tree → one path:</strong> connected gives a path; two paths would give a cycle.</li><li><strong>One path → tree:</strong> a path between every pair gives connectivity; a cycle would give two paths.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq119"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq124">
+      <div class="item-head"><h3>van Steen Q124: connected means having a spanning tree</h3><span class="ref">van Steen Q124</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that a graph is connected if and only if it has a spanning tree.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>Connected → spanning tree:</strong> while there is a cycle, delete one of its edges. The graph stays connected. What is left has no cycle and all the vertices.</li><li><strong>Spanning tree → connected:</strong> the tree already gives a path between any two vertices.</li></ul><div class="viz" data-viz="c3-f34" data-goto="vq124"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq126">
+      <div class="item-head"><h3>van Steen Q126: at least two leaves</h3><span class="ref">van Steen Q126</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that every tree with n ≥ 2 vertices has at least two vertices of degree 1.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>The degrees add up to 2(n − 1). No degree is 0.</li><li>If at most one vertex had degree 1, the sum would be at least:</li></ul><div class="math">$$1+2(n-1)=2n-1>2n-2$$</div><p>That is impossible. Van Steen Q122 (trees are bipartite) is <a class="goto" data-goto="y34">Exercise 3.4(i)</a>.</p><div class="viz" data-viz="c3-leaves" data-goto="vq126"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq116">
+      <div class="item-head"><h3>van Steen Q116: a connected graph has n ≤ m + 1</h3><span class="ref">van Steen Q116</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that for any connected graph G with n vertices and m edges, n ≤ m + 1.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>G has a spanning tree (<a class="goto" data-goto="vq124"></a>).</li><li>That tree uses n − 1 of the m edges.</li><li>So n − 1 ≤ m, that is, n ≤ m + 1.</li></ul><div class="viz" data-viz="c3-f34" data-goto="vq116"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq118">
+      <div class="item-head"><h3>van Steen Q118: connected with n = m + 1 is a tree</h3><span class="ref">van Steen Q118</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that a connected graph with n vertices and m edges for which n = m + 1 is a tree.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Suppose it has a cycle. Delete an edge of the cycle. The graph stays connected.</li><li>Now it has n vertices and n − 2 edges, so n > (number of edges) + 1.</li><li>That contradicts <a class="goto" data-goto="vq116"></a>. So there is no cycle, and G is a tree.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq118"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq120">
+      <div class="item-head"><h3>van Steen Q120: cut edges and cycles</h3><span class="ref">van Steen Q120</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that an edge e of a graph G is a cut edge (bridge) if and only if e is not part of any cycle of G.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>On a cycle → not a bridge.</strong> Any walk that used e = uv can go the other way round the cycle. So G − e is as connected as G.</li><li><strong>Not a bridge → on a cycle.</strong> u and v are still joined by a path in G − e. That path plus e is a cycle.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="vq120"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq121">
+      <div class="item-head"><h3>van Steen Q121: a tree is a connected graph of cut edges</h3><span class="ref">van Steen Q121</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that a connected graph G is a tree if and only if every edge is a cut edge.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>By <a class="goto" data-goto="vq120"></a>, every edge is a cut edge exactly when no edge lies on a cycle.</li><li>That means G has no cycle. G is connected, so it is a tree.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq121"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq123">
+      <div class="item-head"><h3>van Steen Q123: a new edge creates exactly one cycle</h3><span class="ref">van Steen Q123</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that G is a tree if and only if it is acyclic and, whenever two non-adjacent vertices u and v are joined by a new edge, the new graph has exactly one cycle.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>This is statements 1 and 6 of <a class="goto" data-goto="c3tree"></a>.</li><li><strong>Tree → one cycle:</strong> there is exactly one u to v path, so the new edge closes exactly one cycle.</li><li><strong>Converse:</strong> if G were disconnected, joining two components would create no cycle. So G is connected and acyclic.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq123"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq127">
+      <div class="item-head"><h3>van Steen Q127: degree sequences of trees</h3><span class="ref">van Steen Q127</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that positive integers d1 ≤ d2 ≤ … ≤ dn (n ≥ 2) are the degrees of a tree if and only if their sum is 2(n − 1).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>Necessary:</strong> a tree has n − 1 edges, so the degrees add up to 2(n − 1).</li><li><strong>Sufficient, n = 2:</strong> the degrees are 1, 1: a single edge.</li><li><strong>n ≥ 3:</strong> the sum 2n − 2 is less than 2n, so d1 = 1. The sum is more than n, so dn ≥ 2.</li><li>Remove d1 and lower dn by 1. We get n − 1 positive numbers with sum 2(n − 2).</li><li>By induction they are the degrees of a tree. Join a new leaf to the vertex of degree dn − 1.</li></ul><div class="viz" data-viz="c3-leaves" data-goto="vq127"></div>
+      </div></details>
+    </article>
+    <article class="item" id="vq132">
+      <div class="item-head"><h3>van Steen Q132: a tree whose complement is a tree</h3><span class="ref">van Steen Q132</span></div>
+      <div class="statement"><p><strong>Problem.</strong> If both G and its complement are trees, how many edges does G have?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>The two trees have n − 1 edges each, and together they form K(n).</li><li>So 2(n − 1) = n(n − 1)/2, which gives n = 4 (or the trivial case n = 1).</li><li><strong>G has 3 edges.</strong> The path on 4 vertices works: its complement is again a path.</li><li>Van Steen Q133 (edges of a forest) is <a class="goto" data-goto="r41"></a>. Van Steen Q144 (the centre of a tree) is <a class="goto" data-goto="y310"></a>.</li></ul><div class="viz" data-viz="c3-p4" data-goto="vq132"></div>
+      </div></details>
+    </article>
+    <article class="item" id="r41">
+      <div class="item-head"><h3>Rahman 4.1: edges of a forest</h3><span class="ref">Rahman Ch. 4, Ex. 1</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that a forest with n vertices and k components has n − k edges.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Each component is a tree. A tree with nᵢ vertices has nᵢ − 1 edges.</li></ul><div class="math">$$\sum_{i=1}^{k}(n_i-1)=n-k$$</div><div class="viz" data-viz="c3-forest" data-goto="r41"></div>
+      </div></details>
+    </article>
+    <article class="item" id="r42">
+      <div class="item-head"><h3>Rahman 4.2: components of a forest</h3><span class="ref">Rahman Ch. 4, Ex. 2</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that a forest with n vertices and m edges contains n − m components.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>If it has k components, then m = n − k by Exercise 1.</li><li>So k = n − m.</li></ul><div class="viz" data-viz="c3-forest" data-goto="r42"></div>
+      </div></details>
+    </article>
+    <article class="item" id="r43">
+      <div class="item-head"><h3>Rahman 4.3: n − m components means acyclic</h3><span class="ref">Rahman Ch. 4, Ex. 3</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that a graph with n vertices, m edges and n − m components is acyclic.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>Suppose it has a cycle. Delete an edge of the cycle.</li><li>The number of components stays n − m, and there are now m − 1 edges.</li><li>But each edge can reduce the number of components by at most 1. So a graph with m − 1 edges has at least n − m + 1 components.</li><li>Contradiction. So there is no cycle.</li></ol><div class="viz" data-viz="c3-forest" data-goto="r43"></div>
+      </div></details>
+    </article>
+    <article class="item" id="r415">
+      <div class="item-head"><h3>Rahman 4.15: a vertex of degree k gives k leaves</h3><span class="ref">Rahman Ch. 4, Ex. 15</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Show that every tree containing a vertex of degree k contains at least k leaves.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>Let v have degree k. Removing v leaves k separate subtrees.</li><li>In each subtree, follow a path from the neighbour of v as far as possible. It ends at a leaf of T.</li><li>If the subtree is one vertex, that vertex is itself a leaf.</li><li>The k subtrees are disjoint, so there are at least k leaves.</li></ol><div class="viz" data-viz="c3-leaves" data-goto="r415"></div>
+      </div></details>
+    </article>
+    <article class="item" id="nx4">
+      <div class="item-head"><h3>NX Section 4: trees and connectivity, "Try it yourself"</h3><span class="ref">NX, Section 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> (a) Sort the 1296 labelled trees on six vertices by degree sequence. How many are paths? (b) Compute τ(K(3,3)) and τ(K(3,4)) and compare with rˢ⁻¹sʳ⁻¹. (c) Compute τ(K(n) − e) for n = 4, …, 7 and compare with (n − 2)nⁿ⁻³. What fraction of the spanning trees of K(n) contain a given edge? (d) Delete the edge 01 from the Petersen graph. Is there a bridge? What is the edge connectivity? How many edge-disjoint paths join 0 and 1 in the Petersen graph itself?</p><p>τ(G) is the number of spanning trees of G.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(a)</strong></p><table class="grid"><thead><tr><th scope="col">Degrees</th><th scope="col">Trees</th></tr></thead><tbody><tr><td>5,1,1,1,1,1 (star)</td><td>6</td></tr><tr><td>4,2,1,1,1,1</td><td>120</td></tr><tr><td>3,3,1,1,1,1</td><td>90</td></tr><tr><td>3,2,2,1,1,1</td><td>720</td></tr><tr><td>2,2,2,2,1,1 (path)</td><td>360</td></tr></tbody></table><p>The total is 1296. There are 6!/2 = 360 paths.</p><p><strong>(b)</strong></p><div class="math">$$\tau(K_{3,3})=81=3^2\cdot 3^2,\qquad \tau(K_{3,4})=432=3^3\cdot 4^2$$</div><p><strong>(c)</strong> The values for n = 4 to 7 are 8, 75, 864 and 12005, matching the formula. So the fraction of trees that contain a given edge is:</p><div class="math">$$1-\frac{(n-2)n^{n-3}}{n^{n-2}}=\frac{2}{n}$$</div><ul class="points"><li><strong>(d)</strong> No bridge appears.</li><li>The edge connectivity drops from 3 to 2: vertices 0 and 1 now have degree 2.</li><li>In the Petersen graph itself there are 3 edge-disjoint paths from 0 to 1.</li></ul>
+      </div></details>
+    </article>
+    <article class="item" id="nxmcq">
+      <div class="item-head"><h3>NX Section 4: MCQ 5 and MCQ 6</h3><span class="ref">NX, Section 4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> MCQ 5. tau(cycle on 6 vertices) returns (a) 1 (b) 5 (c) 6 (d) 36. MCQ 6. G is two triangles sharing one vertex. The numbers of bridges and cut vertices are (a) 0 and 0 (b) 0 and 1 (c) 1 and 1 (d) 2 and 1.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>MCQ 5: (c) 6.</strong> Deleting any one of the 6 edges of the cycle leaves a path, which is a spanning tree.</li><li><strong>MCQ 6: (b) 0 and 1.</strong> Every edge lies on a triangle. Only the shared vertex disconnects the graph.</li></ul><div class="viz" data-viz="c3-bow" data-goto="nxmcq"></div>
+      </div></details>
+    </article>
+    <article class="item" id="nxc1">
+      <div class="item-head"><h3>NX Problem C1: a cut vertex</h3><span class="ref">NX, Problem C1</span></div>
+      <div class="statement"><p><strong>Problem.</strong> A function g(G, v) deletes v from a copy of G and returns True when the number of components goes up. (a) Name the property of v that g tests, define it, and compare with a bridge. (b) Let G be a tree with n ≥ 3 vertices. Prove that deleting a vertex of degree d leaves exactly d components, and say for which v g returns True. (c) Give a connected graph with 7 vertices for which g is False everywhere.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(a)</strong> g returns True exactly when v is a <strong>cut vertex</strong>: G − v has more components than G. A bridge is the same idea for an edge.</li><li><strong>(b)</strong> Each of the d neighbours lies in its own component: two in one component would give a second path between them, avoiding v, and a cycle. Every other vertex reaches v through one of the neighbours. So there are exactly d components. g is True when d ≥ 2, that is, for every vertex that is not a leaf.</li><li><strong>(c)</strong> The cycle C7.</li></ul><div class="viz" data-viz="c3-c7" data-goto="nxc1"></div>
+      </div></details>
+    </article>
+    <article class="item" id="nxc3">
+      <div class="item-head"><h3>NX Problem C3: a growing graph</h3><span class="ref">NX, Problem C3</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Start with the edge 01. For v = 2, …, n − 1, pick a random edge uw and join v to u and to w. (a) Prove that G is always connected with 2n − 3 edges. (b) Prove that χ(G) = 3 when n ≥ 3. (χ is the least number of colours so that neighbours differ.)</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(a)</strong> Induction on v. Start: 2 vertices, 1 = 2·2 − 3 edge, connected.</li><li>Each step adds 1 vertex and 2 edges, so 2n − 3 stays true. The new vertex is joined to the old graph, so it stays connected.</li><li><strong>(b)</strong> Vertex 2 makes a triangle with 0 and 1, so at least 3 colours are needed.</li><li>Three are enough: a new vertex has two neighbours u and w, which have different colours. Give it the third colour.</li></ul><div class="viz" data-viz="c3-grow" data-goto="nxc3"></div>
+      </div></details>
+    </article>
+    <article class="item" id="nxc4">
+      <div class="item-head"><h3>NX Problem C4: building a forest</h3><span class="ref">NX, Problem C4</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Start with n vertices and no edges. For each pair uv in a list, add the edge uv only if u and v are not yet connected. (a) Prove the result F has no cycle. (b) Deduce that F has n − c edges, where c is the number of components. (c) If the list is the edges of a connected graph G, prove that F is a spanning tree of G.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(a)</strong> An edge is added only between two different components. Such an edge lies on no cycle. So F never gets a cycle.</li><li><strong>(b)</strong> Start: n components, 0 edges. Each added edge joins two components into one. After m edges there are c = n − m components, so m = n − c.</li><li><strong>(c)</strong> Suppose F is not connected at the end. G is connected, so some edge uv of G joins two components of F. When uv was read, u and v were in different components (components only merge), so it was added. Contradiction. So F is connected, has no cycle, and uses edges of G.</li></ul><div class="viz" data-viz="c3-forest" data-goto="nxc4"></div>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="part" id="pp" aria-labelledby="pp-h">
+    <h2 id="pp-h">Practice problems on these topics</h2>
+    <article class="item" id="pp35">
+      <div class="item-head"><h3>PP 35: tree and degree sum</h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Prove that a connected graph with n vertices is a tree if and only if the sum of the degrees is 2(n − 1).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>By the handshaking lemma the degree sum is 2m.</li><li>So the sum is 2(n − 1) exactly when m = n − 1.</li><li>A connected graph with n vertices is a tree exactly when m = n − 1 (<a class="goto" data-goto="c3tree">Theorem 3.1</a>, statements 1 and 3).</li></ul><div class="viz" data-viz="c3-eq" data-goto="pp35"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp36">
+      <div class="item-head"><h3>PP 36: one path between any two vertices</h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Let G have precisely one path between any two vertices. Prove that G is a tree.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>There is a path between any two vertices, so G is connected.</li><li>Suppose G has a cycle. Two vertices on it are joined by two paths, one each way round.</li><li>That contradicts "precisely one". So G has no cycle.</li><li>Connected and no cycle: G is a tree.</li></ol><div class="viz" data-viz="c3-eq" data-goto="pp36"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp37">
+      <div class="item-head"><h3>PP 37: a faulty induction</h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> What is wrong with this "proof" that every tree with n vertices has a path of length n − 1? Basis: one vertex, path of length 0. Step: a tree with n vertices has such a path ending at u; add a new vertex v and the edge uv; the new tree has n + 1 vertices and a path of length n.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>The statement is <strong>false</strong>: the star K(1,3) has 4 vertices but its longest path has length 2.</li><li>The step builds only some trees: it attaches v to the end u of the long path.</li><li>An induction must start with <strong>any</strong> tree on n + 1 vertices. Remove a leaf, use the hypothesis, and put it back. The leaf need not be next to an end of the path.</li></ul><div class="viz" data-viz="c3-k13" data-goto="pp37"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp38">
+      <div class="item-head"><h3>PP 38: bridges and paths</h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> An edge e of a connected graph G is a bridge if G − e is disconnected. Prove that e is a bridge if and only if there are vertices u and v such that every u–v path uses e.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>Bridge → such u and v.</strong> G − e is disconnected. Take u and v in different components. G is connected, so u–v paths exist. None of them lies in G − e, so all use e.</li><li><strong>Such u and v → bridge.</strong> If every u–v path uses e, then G − e has no u–v path. So G − e is disconnected.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="pp38"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp39">
+      <div class="item-head"><h3>PP 39: complete bipartite trees</h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Find a necessary and sufficient condition for a tree to be a complete bipartite graph. Prove your answer.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Answer:</strong> the tree is a star K(1,n−1), with n ≥ 2. The proof is <a class="goto" data-goto="y34">Exercise 3.4</a>, part (ii).</p><div class="viz" data-viz="c3-star" data-goto="pp39"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp40">
+      <div class="item-head"><h3>PP 40: counting labelled trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Cayley's formula says there are \(n^{n-2}\) labelled trees on {1, 2, …, n}. (a) Check it for n = 4 by sorting the trees by shape. (b) Do the same for n = 5. (c) How many spanning trees does K6 have? How many of them are paths?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(a)</strong> Path: 4!/2 = 12. Star: 4. Total \(16=4^{2}\).</li><li><strong>(b)</strong> Path 60, fork 60, star 5. Total \(125=5^{3}\). The counting is shown in <a class="goto" data-goto="y312"></a>.</li><li><strong>(c)</strong> A spanning tree of K6 is a labelled tree on 6 vertices: \(6^{4}=1296\). The paths number 6!/2 = 360.</li></ul><div class="viz" data-viz="c3-count" data-goto="pp40"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp41">
+      <div class="item-head"><h3>PP 41: counting spanning trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Use the matrix-tree theorem to count the spanning trees of (a) K4, (b) K4 − e, (c) K(2,3). L = D − A is the matrix of <a class="goto" data-goto="c3matrix">Theorem 3.5</a>.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(a)</strong> Delete one row and column of L:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&3&-1\\-1&-1&3\end{pmatrix}=16=4^{2}$$</div><p><strong>(b)</strong> Order a, b, c, d with cd missing. Delete row and column a:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix}=8$$</div><p>Check by hand: 10 triples of the 5 edges, minus the 2 triangles, gives 8.</p><p><strong>(c)</strong> Delete the row and column of x. The order is y, p, q, r:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1&-1\\-1&2&0&0\\-1&0&2&0\\-1&0&0&2\end{pmatrix}=12$$</div><div class="viz" data-viz="c3-k4e" data-goto="pp41"></div>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="part" id="pending">
+    <p class="muted">Left out because your class did not cover the topic: counting chemical molecules (Exercises 3.13, 3.14); Theorem 3.3 and its proofs (Exercises 3.15, 3.16, 3.17, 3.35, 3.36); the minimum connector problem (Exercises 3.20 to 3.24); bracing rectangular frameworks (Exercises 3.27 to 3.29); electrical networks (Exercises 3.30, 3.31, 3.37). Exercise 3.34 needs the vector space of a graph, which is also not covered.</p>
+  </section>
+
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions you ask about this chapter are saved here. Each question comes with its answer.</p>
+    <p class="muted">No doubts yet.</p>
+  </section>
+</main>
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>
