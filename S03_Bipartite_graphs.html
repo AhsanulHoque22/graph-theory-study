@@ -199,7 +199,55 @@
       <div class="item-head"><h3>PP 17: a bipartite graph where every vertex has degree d <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 3</span></div>
       <div class="statement"><p><strong>Problem.</strong> We want a bipartite graph with a vertices, every vertex having degree d.</p><p><strong>Question.</strong> For which a and d does such a graph exist? Justify your answer.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>Answer.</strong> Exactly when:</p><div class="math">$$d=0, \quad \text{or} \quad a \text{ is even and } 1\le d\le \tfrac a2$$</div><p><strong>Why it must hold (d at least 1).</strong></p><ol class="steps"><li>Call the sides X and Y. Count the edges from X: there are d|X|. Count them from Y: there are d|Y|.</li><li>So d|X| = d|Y|, which gives |X| = |Y|. Then a is even and each side has a/2 vertices.</li><li>A vertex of X has d different neighbours in Y. So d is at most a/2.</li></ol><p><strong>Why it is enough.</strong></p><ol class="steps"><li>If d = 0, take a vertices and no edges.</li><li>Otherwise let a = 2k and d at most k. Name the sides \(x_0,\dots,x_{k-1}\) and \(y_0,\dots,y_{k-1}\).</li><li>Join \(x_i\) to \(y_i, y_{i+1}, \dots, y_{i+d-1}\). Count the numbers around a circle: after k−1 comes 0.</li><li>Each x has d neighbours. Each y is reached by exactly d of the x. So every degree is d.</li></ol><div class="viz" data-viz="s3-pp17" data-goto="pp17"></div>
+        <p>We want a bipartite graph with:</p>
+        <ul class="points"><li>\(a\) vertices.</li><li>Every vertex has degree \(d\).</li></ul>
+        <p>We need to find the conditions for \(a\) and \(d\).</p>
+        <p><strong>Step 1: Divide vertices into two sets</strong></p>
+<div style="padding-left:1.6em">
+<p>Since the graph is bipartite, divide its vertices into two sets \(A\) and \(B\).</p>
+<p>Let:</p>
+<div class="math">$$|A|=p,\qquad |B|=q$$</div>
+<p>Therefore:</p>
+<div class="math">$$p+q=a$$</div>
+</div>
+        <p><strong>Step 2: Use the Handshaking Lemma</strong></p>
+<div style="padding-left:1.6em">
+<p>Every vertex has degree \(d\).</p>
+<p>So, the total degree of vertices in \(A\) is:</p>
+<div class="math">$$pd$$</div>
+<p>Similarly, the total degree of vertices in \(B\) is:</p>
+<div class="math">$$qd$$</div>
+<p>Since every edge connects a vertex from \(A\) to \(B\), both sides must have the same number of edges.</p>
+<p>Therefore:</p>
+<div class="math">$$pd=qd$$</div>
+<p>If \(d>0\), then:</p>
+<div class="math">$$p=q$$</div>
+<p>Since \(p+q=a\):</p>
+<div class="math">$$2p=a$$</div>
+<p>Thus:</p>
+<div class="math">$$\boxed{a\text{ must be even}}$$</div>
+</div>
+        <p><strong>Step 3: Find the condition for d</strong></p>
+<div style="padding-left:1.6em">
+<p>Each vertex in \(A\) can connect to at most all vertices in \(B\).</p>
+<p>Since both sets contain \(a/2\) vertices:</p>
+<div class="math">$$\boxed{d\leq\frac a2}$$</div>
+<p>Also, degree cannot be negative.</p>
+<p>Therefore:</p>
+<div class="math">$$\boxed{0\leq d\leq\frac a2}$$</div>
+</div>
+        <p><strong>Step 4: Show that such a graph exists</strong></p>
+<div style="padding-left:1.6em">
+<p>For any even \(a\), divide the vertices into two equal sets of \(a/2\) vertices.</p>
+<p>Connect each vertex to exactly \(d\) vertices in the opposite set, arranging the connections so every vertex has degree \(d\).</p>
+<p>This constructs a simple \(d\)-regular bipartite graph whenever \(0\leq d\leq a/2\).</p>
+<div class="viz" data-viz="s3-pp17" data-goto="pp17"></div>
+</div>
+        <h4 class="sub-h">Final Answer</h4>
+        <p>For a positive degree \(d\), the required conditions are:</p>
+        <div class="math">$$\boxed{a\text{ is even and }1\leq d\leq\frac a2}$$</div>
+        <p>If \(d=0\), an edgeless graph exists for any \(a\).</p>
+        <p><strong>Remember:</strong> Both partitions must have equal sizes because every vertex has the same degree and all edges go between the two partitions.</p>
       </div></details>
     </article>
     <article class="item" id="pp18">
