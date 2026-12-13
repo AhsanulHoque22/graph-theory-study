@@ -232,8 +232,25 @@
       <h3>D2 · Why is across(v) at least half of deg(v)?</h3>
       <p><strong>Question:</strong> When the moving stops, why is across(v) at least half of deg(v) for every vertex v?</p>
       <p><strong>Answer:</strong></p>
-      <ul class="points"><li>Every neighbour of v is in its own team or across.</li><li>v is not unhappy, so own is not more than across.</li><li>The bigger part of a total is at least half of it.</li></ul>
-      <div class="math">$$\deg(v)=\text{own}(v)+\text{across}(v)\le 2\,\text{across}(v)$$</div>
+      <p>Every neighbour of v is either in v's own team or across, so:</p>
+      <div class="math">$$\text{own}(v)+\text{across}(v)=\deg(v)$$</div>
+      <p>"v is not unhappy" means it does not have more neighbours in its own team than across:</p>
+      <div class="math">$$\text{own}(v)\le\text{across}(v)$$</div>
+      <p>So "across" is the bigger (or equal) of two parts that add up to deg(v). The bigger part of a total is always at least half of it.</p>
+      <p>In symbols, replace own(v) with something at least as big:</p>
+      <div class="math">$$\deg(v)=\text{own}(v)+\text{across}(v)\le\text{across}(v)+\text{across}(v)=2\cdot\text{across}(v)$$</div>
+      <p>Divide by 2, and you get</p>
+      <div class="math">$$\text{across}(v)\ge\tfrac12\deg(v)$$</div>
+      <p>For example, take deg(v) = 5:</p>
+      <table class="grid"><thead><tr><th scope="col">own</th><th scope="col">across</th><th scope="col">Unhappy?</th></tr></thead><tbody>
+          <tr><td>5</td><td>0</td><td>yes, so it moves</td></tr>
+          <tr><td>4</td><td>1</td><td>yes, so it moves</td></tr>
+          <tr><td>3</td><td>2</td><td>yes, so it moves</td></tr>
+          <tr><td>2</td><td>3</td><td>no</td></tr>
+          <tr><td>1</td><td>4</td><td>no</td></tr>
+          <tr><td>0</td><td>5</td><td>no</td></tr>
+      </tbody></table>
+      <p>In every "no" row, across is at least 2.5, which is half of 5.</p>
       <div class="viz" data-viz="s3-across" data-goto="c34"></div>
     </article>
   </section>
