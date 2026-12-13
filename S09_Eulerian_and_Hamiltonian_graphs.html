@@ -71,11 +71,6 @@
       <details class="background"><summary>Background: visit every vertex once</summary><div><p>An Eulerian trail uses every <strong>edge</strong> once. A Hamiltonian cycle visits every <strong>vertex</strong> once. There is no easy test for Hamiltonian graphs.</p></div></details>
       <ul class="points"><li>A <strong>Hamiltonian cycle</strong> passes exactly once through each vertex.</li><li>A graph with a Hamiltonian cycle is <strong>Hamiltonian</strong>.</li><li>A graph is <strong>semi-Hamiltonian</strong> if it has a path through every vertex but no Hamiltonian cycle.</li></ul><div class="book-def"><p><strong>Theorem (Ore).</strong> Let G be a simple graph with n ≥ 3 vertices. Suppose \(\deg(v)+\deg(w)\ge n\) for every pair of non-adjacent vertices v and w. Then G is Hamiltonian.</p></div><p><strong>Proof.</strong></p><ol class="steps"><li>Suppose G is not Hamiltonian. Keep adding edges while it stays non-Hamiltonian. Degrees only grow, so the condition still holds.</li><li>Now one more edge would make a Hamiltonian cycle. So G has a path \(v_1 \to v_2 \to \dots \to v_n\) through all vertices, with \(v_1\) and \(v_n\) not joined.</li><li>By the condition:<div class="math">$$\deg(v_1)+\deg(v_n)\ge n$$</div></li><li>Look at the positions i from 2 to n. There are only n − 1 of them. Mark i if \(v_1\) is joined to \(v_i\). Mark i again if \(v_n\) is joined to \(v_{i-1}\).</li><li>There are at least n marks on n − 1 positions. So some i gets both marks.</li><li>Then this is a Hamiltonian cycle, which is a contradiction:<div class="math">$$v_1\to\dots\to v_{i-1}\to v_n\to v_{n-1}\to\dots\to v_i\to v_1$$</div></li></ol><div class="viz" data-viz="s9-ore" data-goto="c91"></div><div class="book-def"><p><strong>Corollary (Dirac).</strong> Let G be a simple graph with n ≥ 3 vertices. If \(\deg(v)\ge n/2\) for every vertex v, then G is Hamiltonian.</p></div><p><strong>Proof.</strong> Any two degrees then add up to at least n. Apply Ore.</p>
     </article>
-    <article class="concept" id="c92">
-      <h3>9.2 The Chinese postman problem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
-      <details class="background"><summary>Background: a postman who must walk every street</summary><div><p>A postman must walk along every street at least once and return to the post office. He wants the shortest total distance.</p></div></details>
-      <ul class="points"><li>Find a closed walk that uses every edge at least once, with the least total weight.</li><li>If every degree is even, an Euler tour is the answer. Its weight is the sum of all weights.</li><li>If exactly two vertices u and v are odd, walk a shortest u to v path twice. The proof is <a class="goto" data-goto="q93">van Steen Q93</a>.</li></ul><div class="viz" data-viz="s9-post" data-goto="c92"></div>
-    </article>
   </section>
 
   <section class="part" id="exercises" aria-labelledby="exercises-h">
@@ -99,13 +94,6 @@
       <div class="statement"><p>Give an example to show that the condition \(\deg(v)\ge \frac12 n\) in Dirac’s theorem cannot be replaced by \(\deg(v)\ge \frac12(n-1)\).</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points"><li>Take n = 5 and the graph K(2,3).</li><li>Every degree is at least 2, and \(\frac12(5-1)=2\).</li><li>But K(2,3) is not Hamiltonian, because its sides have different sizes.</li><li>The same works for every odd n: take K((n − 1)/2, (n + 1)/2).</li></ul><div class="viz" data-viz="s9-k23" data-goto="w233"></div>
-      </div></details>
-    </article>
-    <article class="item" id="q93">
-      <div class="item-head"><h3>van Steen Q93: the postman with two odd vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q93</span></div>
-      <div class="statement"><p>A connected weighted graph has exactly two vertices u and v of odd degree. All weights are positive. Prove that doubling every edge on a minimum-weight u to v path gives a minimum-weight Eulerian graph.</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <ol class="steps"><li>Doubling a u to v path adds 1 to the degrees of u and v, and 2 to each vertex in between. So all degrees become even. The new graph is Eulerian.</li><li>Now take any set of extra edge copies that makes all degrees even. In the graph of extra copies, only u and v have odd degree.</li><li>Every connected part of a graph has an even number of odd vertices. So u and v are in the same part, and the extra copies contain a u to v path.</li><li>So their total weight is at least the weight of a shortest u to v path.</li><li>Doubling a shortest path costs exactly that. So it is the best.</li></ol><div class="viz" data-viz="s9-post" data-goto="q93"></div>
       </div></details>
     </article>
     <article class="item" id="q98">

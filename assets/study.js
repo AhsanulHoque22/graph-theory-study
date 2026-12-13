@@ -29,11 +29,9 @@
     w33: { s: 3, file: 'Chapter1_Exercises.html', label: 'Exercise 1.33' },
     /* section 9, and the earlier items it links to */
     c91: { s: 9, label: 'Concept 9.1: Ore and Dirac' },
-    c92: { s: 9, label: 'Concept 9.2: Chinese postman' },
     w227: { s: 9, label: 'Wilson Exercise 2.27' },
     w228: { s: 9, label: 'Wilson Exercise 2.28' },
     w233: { s: 9, label: 'Wilson Exercise 2.33' },
-    q93: { s: 9, label: 'van Steen Q93' },
     q98: { s: 9, label: 'van Steen Q98' },
     q106: { s: 9, label: 'van Steen Q106' },
     q107: { s: 9, label: 'van Steen Q107' },
