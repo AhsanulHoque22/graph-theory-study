@@ -10,7 +10,7 @@
   var SECTIONS = [
     { n: 1, title: 'Modelling with graphs', file: 'S01_Modelling_with_graphs.html' },
     { n: 2, title: 'Degrees, paths and distance', file: 'S02_Degrees_paths_distance.html' },
-    { n: 3, title: 'Bipartite graphs', file: null },
+    { n: 3, title: 'Bipartite graphs', file: 'S03_Bipartite_graphs.html' },
     { n: 4, title: 'Graphs and matrices', file: null },
     { n: 5, title: 'Directed graphs and tournaments', file: null },
     { n: 6, title: 'Scheduling: paths in directed networks', file: null },
@@ -26,6 +26,28 @@
 
   /* key -> label and the section number that holds it */
   var REGISTRY = {
+    /* section 3, and the chapter-page items it links to */
+    c31: { s: 3, label: 'Concept 3.1: bipartite graphs' },
+    c32: { s: 3, label: 'Concept 3.2: colouring and odd cycles' },
+    c33: { s: 3, label: 'Concept 3.3: the most edges' },
+    c34: { s: 3, label: 'Concept 3.4: a large bipartite part' },
+    q7: { s: 3, label: 'van Steen Q7' },
+    q8: { s: 3, label: 'van Steen Q8' },
+    q40: { s: 3, label: 'van Steen Q40' },
+    q42: { s: 3, label: 'van Steen Q42' },
+    q49: { s: 3, label: 'van Steen Q49' },
+    ex34: { s: 3, label: 'Wilson Exercise 3.4(i)' },
+    pp17: { s: 3, label: 'PP 17: every degree d' },
+    pp18: { s: 3, label: 'PP 18: complete and bipartite subgraphs' },
+    pp19: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 19' },
+    pp20: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 20' },
+    pp21: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 21' },
+    pp85: { s: 3, file: 'Chapter2_Exercises.html', label: 'PP 85' },
+    c2bip: { s: 3, file: 'Chapter2_Exercises.html', label: 'Theorem 2.1' },
+    x231: { s: 3, file: 'Chapter2_Exercises.html', label: 'Exercise 2.31(i)' },
+    x244: { s: 3, file: 'Chapter2_Exercises.html', label: 'Exercise 2.44' },
+    w26: { s: 3, file: 'Chapter1_Exercises.html', label: 'Exercise 1.26' },
+    w27: { s: 3, file: 'Chapter1_Exercises.html', label: 'Exercise 1.27' },
     c11: { s: 1, label: 'Concept 1.1: what a graph is' },
     c12: { s: 1, label: 'Concept 1.2: the state graph' },
     c13: { s: 1, label: 'Concept 1.3: directed graphs' },
