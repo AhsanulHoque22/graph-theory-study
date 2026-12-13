@@ -95,7 +95,7 @@
         var cand = (step.cand || []).indexOf(e.id) >= 0;
         var dotted = (e.dash || (step.dotted || []).indexOf(e.id) >= 0);
         var cls = 'edge' + (dotted ? ' dashed' : '') + (e.group ? ' ' + e.group : '') +
-                  (hl ? ' hl' : '') + (cand ? ' cand' : '') + (shown || cand ? '' : ' hidden');
+                  (hl ? ' hl' : '') + (step.cls && step.cls[e.id] ? ' ' + step.cls[e.id] : '') + (cand ? ' cand' : '') + (shown || cand ? '' : ' hidden');
         E[k].setAttribute('class', cls);
         if (EL[k]) EL[k].setAttribute('class', 'edge-label' + (shown || cand ? '' : ' hidden'));
       });
