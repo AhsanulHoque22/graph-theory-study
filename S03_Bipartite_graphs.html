@@ -77,8 +77,61 @@
     <article class="concept" id="c34">
       <h3>3.4 Every graph has a large bipartite part</h3>
       <details class="background"><summary>Background: moving to the other side</summary><div><p>Put people into two teams at random. If someone has more friends in their own team than in the other, move that person. Repeat until nobody wants to move.</p></div></details>
-      <ul class="points"><li><strong>Theorem.</strong> A graph with m edges has a bipartite subgraph with at least m/2 edges.</li><li>A <strong>subgraph</strong> keeps some vertices and some edges of the graph.</li><li>Each move adds at least one edge between the teams. So the moving stops.</li><li>When it stops, every vertex has at least half of its edges going across.</li><li>Add this up over all vertices. At least half of all edges go across, so there are at least m/2.</li></ul><div class="viz" data-viz="s3-half" data-goto="c34"></div>
+      <div class="book-def"><p><strong>Theorem.</strong> Every graph with m edges has a bipartite subgraph with at least m/2 edges.<a class="doubt-cite" href="#doubt-half" data-tip="Why does every graph have a bipartite part with half of its edges?" aria-label="Doubt 1: why is at least half of the edges guaranteed">D1</a></p></div>
+      <h4 class="sub-h">What it says</h4>
+      <ul class="points">
+        <li>A <strong>subgraph</strong> keeps some vertices and some edges of the graph.</li>
+        <li>Most graphs are not bipartite. A triangle is one example.</li>
+        <li>But you can always delete at most half of the edges and be left with a bipartite graph.</li>
+        <li>Split the vertices into two teams, A and B. A <strong>crossing edge</strong> joins A to B.</li>
+        <li>The crossing edges alone form a bipartite subgraph. So we need a split with at least m/2 crossing edges.</li>
+      </ul>
+      <h4 class="sub-h">The method: move unhappy vertices</h4>
+      <ol class="steps">
+        <li>Split the vertices into two teams in any way.</li>
+        <li>For a vertex v, count its neighbours in its own team and across.</li>
+        <li>If it has more in its own team, v is unhappy. Move v to the other team.</li>
+        <li>Repeat until no vertex is unhappy.</li>
+      </ol>
+      <h4 class="sub-h">Proof, step 1: the moving stops</h4>
+      <ul class="points">
+        <li>Moving v turns its own-team edges into crossing edges, and its crossing edges into own-team edges.</li>
+        <li>So the number of crossing edges changes by:</li>
+      </ul>
+      <div class="math">$$\text{own}(v) - \text{across}(v) \ge 1$$</div>
+      <ul class="points">
+        <li>Every move adds at least one crossing edge.</li>
+        <li>There are only m edges. So there are at most m moves.</li>
+      </ul>
+      <h4 class="sub-h">Proof, step 2: at least half the edges now cross</h4>
+      <p>When the moving stops, no vertex is unhappy. So for every vertex v:</p>
+      <div class="math">$$\text{across}(v) \ge \tfrac12 \deg(v)$$</div>
+      <p>Add this over all vertices:</p>
+      <div class="math">$$\sum_v \text{across}(v) \ge \tfrac12 \sum_v \deg(v)$$</div>
+      <p>Each crossing edge is counted twice on the left, once at each end. The degrees add up to 2m (handshaking lemma). So, if c is the number of crossing edges:</p>
+      <div class="math">$$2c \ge \tfrac12 (2m) = m$$</div>
+      <div class="math">$$c \ge \frac{m}{2}$$</div>
+      <p>So the crossing edges form a bipartite subgraph with at least m/2 edges. &#9633;</p>
+      <h4 class="sub-h">Example: K5</h4>
+      <ul class="points">
+        <li>K5 has 10 edges. Start with all five vertices in one team: 0 crossing edges.</li>
+        <li>Move v1. It had 4 own and 0 across, so 4 edges cross.</li>
+        <li>Move v2. It had 3 own and 1 across, so 6 edges cross.</li>
+        <li>Nobody is unhappy now. 6 is at least 10/2 = 5.</li>
+      </ul>
+      <div class="viz" data-viz="s3-half" data-goto="c34"></div>
       
+          <h4 class="sub-h">A second proof: toss a coin</h4>
+      <ul class="points">
+        <li>Put each vertex in A or B by a fair coin toss.</li>
+        <li>An edge crosses when its two ends get different results. The chance of that is 1/2.</li>
+        <li>So on average m/2 edges cross. Some split must reach the average.</li>
+      </ul>
+      <h4 class="sub-h">Can we promise more than half?</h4>
+      <ul class="points">
+        <li>Not as a fixed fraction. In K(n) the most crossing edges is ⌊n²/4⌋, out of n(n − 1)/2 edges.</li>
+        <li>That fraction gets closer and closer to 1/2 as n grows.</li>
+      </ul>
     </article>
   </section>
 
@@ -168,7 +221,12 @@
   <section class="doubts" id="doubts" aria-labelledby="doubts-h">
     <h2 id="doubts-h">My doubts</h2>
     <p>Questions you ask about this section are saved here. Each question comes with its answer.</p>
-    <p class="muted">No doubts yet.</p>
+    <article class="entry" id="doubt-half">
+      <h3>D1 · Why does every graph have a bipartite part with half of its edges?</h3>
+      <p><strong>Question:</strong> Elaborate on “Every graph has a large bipartite part”.</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points"><li>Split the vertices into two teams and keep only the edges between them.</li><li>Move any vertex that has more neighbours in its own team. Each move adds a crossing edge, so this stops.</li><li>Then every vertex has at least half of its edges across, so at least m/2 edges cross.</li><li>The full proof is in <a class="goto" data-goto="c34">Concept 3.4</a>.</li></ul>
+    </article>
   </section>
 
   <footer class="end">

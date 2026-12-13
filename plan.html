@@ -241,6 +241,9 @@
 
   .section-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .section-cards li { list-style: none; }
+  /* battery-style fill: a green copy of the card, cut off at the percentage */
+  .section-card { position: relative; }
+  .section-card .card-fill { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--accent); color: #ffffff; clip-path: inset(0 calc(100% - var(--pct, 0%)) 0 0); transition: clip-path 320ms ease-out; pointer-events: none; }
 
 /* plan top bar (rule N30) */
 .plan-topbar { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--bg); padding: 14px var(--margin); }
@@ -653,7 +656,18 @@
         if (el) {
           el.textContent = Math.round(frac * 100);
           var card = el.closest('.section-card');
-          if (card) card.classList.toggle('is-complete', !!v.total && v.done === v.total);
+          if (card) {
+            card.classList.toggle('is-complete', !!v.total && v.done === v.total);
+            var fill = card.querySelector('.card-fill');
+            if (!fill) {
+              fill = document.createElement('div');
+              fill.className = 'card-fill';
+              fill.setAttribute('aria-hidden', 'true');
+              card.appendChild(fill);
+            }
+            fill.innerHTML = '<span>' + card.querySelector('.card-title').innerHTML + '</span><span class="card-pct">' + el.textContent + '%</span>';
+            card.style.setProperty('--pct', el.textContent + '%');
+          }
         }
       });
       var percent = Math.round(fracSum / TOTAL * 100);
