@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 9: Eulerian and Hamiltonian graphs</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="9">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <span class="crumb">Graph theory, section 9 of 14</span>
+</nav>
+
+<main class="sheet">
+
+  <header>
+    <h1>Section 9: Eulerian and Hamiltonian graphs</h1>
+    <p class="muted">Outline problems <a class="goto" data-goto="pp51">PP 51</a> to 53. PP 49 and 50 are on the Chapter 2 page.</p>
+    <p>This page holds only what Section 2 and the Chapter 2 page do not already cover. The list of covered items comes first.</p>
+  </header>
+<p class="gl-legend"><span class="gl-mark">Not in guideline</span> marks material outside the exam guideline. The guideline has no Eulerian or Hamiltonian topic, so this whole section is marked.</p>
+
+  <nav class="index" aria-label="Parts of this section">
+    <a href="#concepts">Concepts</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#outline">Outline problems</a>
+    <a href="#past">2018 paper</a>
+    <a href="#doubts">My doubts</a>
+  </nav>
+
+  <section class="notation" aria-labelledby="notation-h">
+    <h2 id="notation-h">Notation used on this page</h2>
+    <p class="muted">These symbols come from Wilson, <a class="goto" href="Chapter0_Exercises.html">Chapter 0</a> and <a class="goto" href="Chapter1_Exercises.html">Chapter 1</a>.</p>
+    <table class="grid">
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>G, V(G), E(G)</td><td>A graph G, its vertices and its edges.</td></tr>
+        <tr><td>n, m</td><td>The number of vertices and the number of edges.</td></tr>
+        <tr><td>\(\deg(v)\)</td><td>The degree of v. It is the number of edges that end at v.</td></tr>
+        <tr><td>\(K_n\), \(C_n\)</td><td>The complete graph and the cycle on n vertices.</td></tr>
+        <tr><td>\(K_{r,s}\)</td><td>The complete bipartite graph with sides of r and s vertices.</td></tr>
+        <tr><td>|S|</td><td>The number of elements in a set S.</td></tr>
+        <tr><td>\(\lfloor x \rfloor\)</td><td>x rounded down to a whole number.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="part" id="concepts" aria-labelledby="concepts-h">
+    <h2 id="concepts-h">Concepts and theory</h2>
+    <article class="concept" id="s9-links">
+      <h3>Already covered: study these on the earlier pages</h3>
+      <ul class="points">
+        <li><a class="goto" data-goto="c2euler">Eulerian graphs</a>: the even-degree theorem and the cycle decomposition. This also answers van Steen Q95.</li>
+        <li><a class="goto" data-goto="c2digraph">Eulerian digraphs</a>, <a class="goto" data-goto="c2infinite">infinite Eulerian graphs</a> and the <a class="goto" data-goto="c2tsp">travelling salesman problem</a></li>
+        <li><a class="goto" data-goto="x215">Exercise 2.15</a>, <a class="goto" data-goto="x216">Exercise 2.16</a>, <a class="goto" data-goto="x219">Exercise 2.19</a></li>
+        <li><a class="goto" data-goto="x217">Exercise 2.17</a>: when is K(n) Eulerian. This is van Steen Q103.</li>
+        <li><a class="goto" data-goto="x2_20">Exercise 2.20</a>: Fleury's algorithm</li>
+        <li><a class="goto" data-goto="x231">Exercise 2.31(i)</a>, <a class="goto" data-goto="x242">Exercise 2.42</a>, <a class="goto" data-goto="x243">Exercise 2.43</a></li>
+        <li><a class="goto" data-goto="pp49">PP 49</a> and <a class="goto" data-goto="pp50">PP 50</a></li>
+      </ul>
+    </article>
+    <article class="concept" id="c91">
+      <h3>9.1 Hamiltonian graphs: the theorems of Ore and Dirac <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: visit every vertex once</summary><div><p>An Eulerian trail uses every <strong>edge</strong> once. A Hamiltonian cycle visits every <strong>vertex</strong> once. There is no easy test for Hamiltonian graphs.</p></div></details>
+      <ul class="points"><li>A <strong>Hamiltonian cycle</strong> passes exactly once through each vertex.</li><li>A graph with a Hamiltonian cycle is <strong>Hamiltonian</strong>.</li><li>A graph is <strong>semi-Hamiltonian</strong> if it has a path through every vertex but no Hamiltonian cycle.</li></ul><div class="book-def"><p><strong>Theorem (Ore).</strong> Let G be a simple graph with n ≥ 3 vertices. Suppose \(\deg(v)+\deg(w)\ge n\) for every pair of non-adjacent vertices v and w. Then G is Hamiltonian.</p></div><p><strong>Proof.</strong></p><ol class="steps"><li>Suppose G is not Hamiltonian. Keep adding edges while it stays non-Hamiltonian. Degrees only grow, so the condition still holds.</li><li>Now one more edge would make a Hamiltonian cycle. So G has a path \(v_1 \to v_2 \to \dots \to v_n\) through all vertices, with \(v_1\) and \(v_n\) not joined.</li><li>By the condition:<div class="math">$$\deg(v_1)+\deg(v_n)\ge n$$</div></li><li>Look at the positions i from 2 to n. There are only n − 1 of them. Mark i if \(v_1\) is joined to \(v_i\). Mark i again if \(v_n\) is joined to \(v_{i-1}\).</li><li>There are at least n marks on n − 1 positions. So some i gets both marks.</li><li>Then this is a Hamiltonian cycle, which is a contradiction:<div class="math">$$v_1\to\dots\to v_{i-1}\to v_n\to v_{n-1}\to\dots\to v_i\to v_1$$</div></li></ol><div class="viz" data-viz="s9-ore" data-goto="c91"></div><div class="book-def"><p><strong>Corollary (Dirac).</strong> Let G be a simple graph with n ≥ 3 vertices. If \(\deg(v)\ge n/2\) for every vertex v, then G is Hamiltonian.</p></div><p><strong>Proof.</strong> Any two degrees then add up to at least n. Apply Ore.</p>
+    </article>
+    <article class="concept" id="c92">
+      <h3>9.2 The Chinese postman problem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
+      <details class="background"><summary>Background: a postman who must walk every street</summary><div><p>A postman must walk along every street at least once and return to the post office. He wants the shortest total distance.</p></div></details>
+      <ul class="points"><li>Find a closed walk that uses every edge at least once, with the least total weight.</li><li>If every degree is even, an Euler tour is the answer. Its weight is the sum of all weights.</li><li>If exactly two vertices u and v are odd, walk a shortest u to v path twice. The proof is <a class="goto" data-goto="q93">van Steen Q93</a>.</li></ul><div class="viz" data-viz="s9-post" data-goto="c92"></div>
+    </article>
+  </section>
+
+  <section class="part" id="exercises" aria-labelledby="exercises-h">
+    <h2 id="exercises-h">Exercises</h2>
+    <article class="item" id="w227">
+      <div class="item-head"><h3>Wilson Exercise 2.27: Hamiltonian or semi-Hamiltonian? <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.27</span></div>
+      <div class="statement"><p>Which of these graphs are Hamiltonian or semi-Hamiltonian?</p><ul class="points"><li>(i) K5</li><li>(ii) K(2,3)</li><li>(iii) the octahedron</li><li>(iv) the wheel W6</li><li>(v) the 4-cube Q4</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i) K5: Hamiltonian.</strong> Any order of the five vertices is a cycle.</p><div class="viz" data-viz="s9-k5" data-goto="w227"></div><p><strong>(ii) K(2,3): semi-Hamiltonian.</strong> The two sides have different sizes.</p><div class="viz" data-viz="s9-k23" data-goto="w227"></div><p><strong>(iii) Octahedron: Hamiltonian.</strong> Every degree is 4, which is at least 6/2 (Dirac).</p><div class="viz" data-viz="s9-oct" data-goto="w227"></div><p><strong>(iv) W6: Hamiltonian.</strong> Enter the rim from the hub and go round.</p><div class="viz" data-viz="s9-w6" data-goto="w227"></div><p><strong>(v) Q4: Hamiltonian.</strong> A Gray code lists all 16 labels, changing one digit each time.</p><div class="viz" data-viz="s9-q4" data-goto="w227"></div>
+      </div></details>
+    </article>
+    <article class="item" id="w228">
+      <div class="item-head"><h3>Wilson Exercise 2.28: the graphs of Figure 1.9 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.28</span></div>
+      <div class="statement"><p>In the table of Figure 1.9, locate all the Hamiltonian and semi-Hamiltonian graphs.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: the connected graphs with at most five vertices" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 1.9: the connected graphs with at most five vertices (screenshot from the book).</figcaption></figure></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>Hamiltonian:</strong> 1, 4, 8, 9, 10, 18, 22, 26, 27, 28, 29, 30, 31.</li><li><strong>Semi-Hamiltonian:</strong> 2, 3, 6, 7, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25.</li><li><strong>Neither:</strong> 5, 11, 12, 14. Each has three end vertices or a vertex whose removal leaves three pieces.</li></ul><p>Graph 1 (one vertex) is counted as Hamiltonian by the book’s convention.</p>
+      </div></details>
+    </article>
+    <article class="item" id="w233">
+      <div class="item-head"><h3>Wilson Exercise 2.33: Dirac’s bound cannot be lowered <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.33</span></div>
+      <div class="statement"><p>Give an example to show that the condition \(\deg(v)\ge \frac12 n\) in Dirac’s theorem cannot be replaced by \(\deg(v)\ge \frac12(n-1)\).</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Take n = 5 and the graph K(2,3).</li><li>Every degree is at least 2, and \(\frac12(5-1)=2\).</li><li>But K(2,3) is not Hamiltonian, because its sides have different sizes.</li><li>The same works for every odd n: take K((n − 1)/2, (n + 1)/2).</li></ul><div class="viz" data-viz="s9-k23" data-goto="w233"></div>
+      </div></details>
+    </article>
+    <article class="item" id="q93">
+      <div class="item-head"><h3>van Steen Q93: the postman with two odd vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q93</span></div>
+      <div class="statement"><p>A connected weighted graph has exactly two vertices u and v of odd degree. All weights are positive. Prove that doubling every edge on a minimum-weight u to v path gives a minimum-weight Eulerian graph.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>Doubling a u to v path adds 1 to the degrees of u and v, and 2 to each vertex in between. So all degrees become even. The new graph is Eulerian.</li><li>Now take any set of extra edge copies that makes all degrees even. In the graph of extra copies, only u and v have odd degree.</li><li>Every connected part of a graph has an even number of odd vertices. So u and v are in the same part, and the extra copies contain a u to v path.</li><li>So their total weight is at least the weight of a shortest u to v path.</li><li>Doubling a shortest path costs exactly that. So it is the best.</li></ol><div class="viz" data-viz="s9-post" data-goto="q93"></div>
+      </div></details>
+    </article>
+    <article class="item" id="q98">
+      <div class="item-head"><h3>van Steen Q98: an Euler tour by Fleury’s algorithm <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q98</span></div>
+      <div class="statement"><p>Using Fleury’s algorithm, obtain an Euler tour for the following graph.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/vs-q98.png" alt="van Steen Q98: the graph" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">van Steen Q98: the graph (screenshot from the book).</figcaption></figure></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Fleury’s rule: from the current vertex, take any edge, but take a bridge only if there is no other choice. Delete each edge after using it.</li><li><strong>Euler tour:</strong> 1, 2, 3, 4, 7, 3, 8, 7, 6, 2, 5, 6, 1.</li></ul><div class="viz" data-viz="s9-q98" data-goto="q98"></div>
+      </div></details>
+    </article>
+    <article class="item" id="q106">
+      <div class="item-head"><h3>van Steen Q106: a test that rules a graph out <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q106</span></div>
+      <div class="statement"><p>Show that if G is Hamiltonian, then for every proper non-empty set S of vertices, G − S has at most |S| components.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>Take a Hamiltonian cycle C of G.</li><li>Removing the vertices of S from a cycle cuts it into at most |S| pieces.</li><li>G − S has all the edges of C − S, and maybe more. Extra edges can only join pieces.</li><li>So G − S has at most |S| components.</li></ol><p>Use it the other way: if G − S has more than |S| components, G is not Hamiltonian.</p><div class="viz" data-viz="s9-q106" data-goto="q106"></div>
+      </div></details>
+    </article>
+    <article class="item" id="q107">
+      <div class="item-head"><h3>van Steen Q107: Dirac’s theorem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q107</span></div>
+      <div class="statement"><p>Prove that a simple graph with n ≥ 3 vertices, in which every degree is at least n/2, is Hamiltonian.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p>This is the corollary in <a class="goto" data-goto="c91">Concept 9.1</a>. Write it in the exam like this.</p><ul class="points"><li>For any two non-adjacent vertices, the degrees add up to at least n/2 + n/2 = n.</li><li>So Ore’s condition holds. Prove Ore’s theorem as in Concept 9.1.</li></ul><div class="viz" data-viz="s9-ore" data-goto="q107"></div>
+      </div></details>
+    </article>
+    <article class="item" id="q112">
+      <div class="item-head"><h3>van Steen Q112: k-regular on 2k − 1 vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q112</span></div>
+      <div class="statement"><p>Show that a k-regular simple graph with 2k − 1 vertices is Hamiltonian. <strong>k-regular</strong> means every degree is k.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li>Here n = 2k − 1.</li><li>Every degree is k, and:</li></ul><div class="math">$$k \ge k-\tfrac12=\frac{n}{2}$$</div><ul class="points"><li>So Dirac’s theorem applies, and the graph is Hamiltonian.</li><li>This needs n ≥ 3. Such graphs exist only for even k, because k(2k − 1) must be even.</li></ul><div class="viz" data-viz="s9-q112" data-goto="q112"></div>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="part" id="outline" aria-labelledby="outline-h">
+    <h2 id="outline-h">Outline problems</h2>
+    <article class="item" id="pp51">
+      <div class="item-head"><h3>PP 51: Hamiltonian cycles in K(n) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
+      <div class="statement"><p>Let n ≥ 3.</p><ul class="points"><li>(a) How many Hamiltonian cycles does K(n) have?</li><li>(b) Show that K(n) has at most ⌊(n − 1)/2⌋ edge-disjoint Hamiltonian cycles.</li><li>(c) Show that this number is attained.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(a)</strong> Fix a start. Order the other vertices in (n − 1)! ways. Each cycle appears twice, once in each direction.</p><div class="math">$$\frac{(n-1)!}{2}$$</div><p><strong>(b)</strong> Each cycle uses 2 edges at a vertex v. The cycles share no edge, and v has n − 1 edges. So there are at most ⌊(n − 1)/2⌋ cycles.</p><p><strong>(c) n odd, n = 2m + 1.</strong></p><ol class="steps"><li>Put 2m vertices 0, 1, …, 2m − 1 on a circle and one vertex ∞ in the centre.</li><li>Cycle 1: ∞, 0, 1, −1, 2, −2, …, m, ∞. Numbers are counted mod 2m.</li><li>Turn it by 1, 2, …, m − 1 steps. This gives m cycles.</li><li>An edge between circle vertices x and y has the sum x + y. Cycle 1 uses only sums 1 and 0. Turning by j gives sums 1 + 2j and 2j. These are all different for j from 0 to m − 1.</li><li>The edges at ∞ go to j and m + j, which are also all different. So no edge is used twice.</li></ol><div class="viz" data-viz="s9-pp51" data-goto="pp51"></div><p><strong>n even, n = 2m + 2.</strong></p><ol class="steps"><li>Build the m cycles for K(2m + 1) as above, and add a new vertex t.</li><li>Each cycle contains one diameter of the circle (two opposite vertices a and b). The m diameters share no vertex.</li><li>In each cycle, replace the edge ab by the two edges at, tb.</li><li>This gives m = ⌊(n − 1)/2⌋ edge-disjoint Hamiltonian cycles.</li></ol>
+      </div></details>
+    </article>
+    <article class="item" id="pp52">
+      <div class="item-head"><h3>PP 52: degrees at least (n − 1)/2 give a Hamiltonian path <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
+      <div class="statement"><p>Let G have n vertices, each of degree at least (n − 1)/2. Prove that G has a Hamiltonian path.</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ol class="steps"><li>If n = 1 there is nothing to prove. Take n ≥ 2.</li><li>Add a new vertex w joined to every vertex of G. The new graph has n + 1 vertices.</li><li>Each old degree grows by 1, so it is at least (n + 1)/2. The degree of w is n, which is also at least (n + 1)/2.</li><li>By Dirac, the new graph has a Hamiltonian cycle.</li><li>Delete w from the cycle. What is left is a Hamiltonian path of G.</li></ol><div class="viz" data-viz="s9-pp52" data-goto="pp52"></div>
+      </div></details>
+    </article>
+    <article class="item" id="pp53">
+      <div class="item-head"><h3>PP 53: diameter, girth and circumference <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
+      <div class="statement"><p>Find the diameter, girth and circumference of K(n) (n ≥ 3), K(r,s) (2 ≤ r ≤ s), Q3, the wheel W(n) (n ≥ 4) and the Petersen graph.</p><ul class="points"><li><strong>Diameter:</strong> the largest distance between two vertices.</li><li><strong>Girth:</strong> the length of a shortest cycle.</li><li><strong>Circumference:</strong> the length of a longest cycle.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <table class="grid"><thead><tr><th scope="col">Graph</th><th scope="col">Diameter</th><th scope="col">Girth</th><th scope="col">Circumference</th></tr></thead><tbody><tr><td>K(n), n ≥ 3</td><td>1</td><td>3</td><td>n</td></tr><tr><td>K(r,s), 2 ≤ r ≤ s</td><td>2</td><td>4</td><td>2r</td></tr><tr><td>Q3</td><td>3</td><td>4</td><td>8</td></tr><tr><td>Wheel W(n), n = 4</td><td>1</td><td>3</td><td>4</td></tr><tr><td>Wheel W(n), n ≥ 5</td><td>2</td><td>3</td><td>n</td></tr><tr><td>Petersen</td><td>2</td><td>5</td><td>9</td></tr></tbody></table><ul class="points"><li>K(r,s): a cycle alternates sides, so its length is at most 2r.</li><li>Petersen diameter: two non-adjacent vertices always have a common neighbour.</li><li>Petersen girth: it has no triangle and no 4-cycle.</li></ul><p><strong>Petersen has no 10-cycle.</strong> Call the five edges between the rings spokes. A cycle through all ten vertices crosses between the rings an even number of times: 2 or 4.</p><ol class="steps"><li><strong>2 spokes.</strong> The cycle is one path through the outer ring and one through the inner star. The outer path ends at two neighbours on the ring. Their inner partners are not joined in the star, so the inner path cannot end there.</li><li><strong>4 spokes.</strong> One spoke is unused, say at vertex 0. Then the cycle uses both ring edges at 0 and both star edges at its partner 5. The other choices are then forced, and they close a 5-cycle: 4, 0, 1, 6, 9, 4. That misses five vertices.</li><li>Both cases are impossible. So the circumference is 9.</li></ol><div class="viz" data-viz="s9-pet" data-goto="pp53"></div>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="part" id="past" aria-labelledby="past-h">
+    <h2 id="past-h">2018 paper</h2>
+    <article class="item" id="p18a">
+      <div class="item-head"><h3>2018 paper, B-1(a): Euler tours and the number of edges <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">2018 B-1(a)</span></div>
+      <div class="statement"><p>Let G be a connected graph with an Euler tour. Prove or disprove:</p><ul class="points"><li>(i) If G is bipartite, then it has an even number of edges.</li><li>(ii) If G has an even number of vertices, then it has an even number of edges.</li></ul></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>(i) True.</strong></p><ol class="steps"><li>Let the sides be A and B. Each edge has exactly one end in A.</li><li>So the number of edges is the sum of the degrees in A.</li><li>G has an Euler tour, so every degree is even. A sum of even numbers is even.</li></ol><p><strong>(ii) False.</strong> A triangle and a 4-cycle sharing one vertex give a counterexample.</p><div class="viz" data-viz="s9-b1" data-goto="p18a"></div>
+      </div></details>
+    </article>
+    <article class="item" id="p18b">
+      <div class="item-head"><h3>2018 paper, A-2(c) and A-2(d): Hamiltonian graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">2018 A-2</span></div>
+      <div class="statement"><p>(c) (i) What is the complement of K(m,n)? (ii) If K(m,n) is Hamiltonian, what can be said about m and n?</p><p>(d) Which of these are Hamiltonian or semi-Hamiltonian: K5, K(2,3), the octahedron, the wheel W5, the 4-cube Q4?</p></div>
+      <details class="solution" open><summary>Solution</summary><div>
+        <ul class="points"><li><strong>(c)(i)</strong> Two separate complete graphs, K(m) and K(n).</li><li><strong>(c)(ii)</strong> m = n, with n ≥ 2. A cycle alternates sides, so the sides are equal. If m = n ≥ 2, Dirac applies.</li><li>Part (c)(iii) asks about planarity. It belongs to Section 10.</li><li><strong>(d)</strong> K5, the octahedron, W5 and Q4 are Hamiltonian. K(2,3) is semi-Hamiltonian. The figures are in <a class="goto" data-goto="w227">Exercise 2.27</a>. A wheel is Hamiltonian for every size.</li></ul>
+      </div></details>
+    </article>
+  </section>
+
+  <section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions you ask about this section are saved here. Each question comes with its answer.</p>
+    <p class="muted">No doubts yet.</p>
+  </section>
+
+  <footer class="end">
+    <ul class="points"><li>Section 9 of 14.</li><li>Outline problems 49 to 53.</li></ul>
+  </footer>
+
+  <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+
+</main>
+
+
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>
