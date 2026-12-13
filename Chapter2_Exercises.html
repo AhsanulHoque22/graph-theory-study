@@ -780,21 +780,78 @@
       <div class="math">$$k^2 \text{ edges.}$$</div>
       <p>Give an example where this bound is reached.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>The idea.</strong> Take one edge. Remove its two end vertices. Count how many edges disappear. The smaller graph that is left is handled by induction.</p>
-        <ol class="steps">
-          <li><strong>Smallest case (k = 1).</strong> Two vertices can have at most 1 edge. And \(1^2 = 1\). So it is true.</li>
-          <li><strong>Assume it for the smaller size.</strong> A triangle-free graph on \(2k-2\) vertices has at most \((k-1)^2\) edges.</li>
-          <li><strong>Now take G with 2k vertices and no triangle.</strong> If G has no edge, we are done. Otherwise pick one edge and call its ends u and v.</li>
-          <li><strong>Look at any other vertex w.</strong> w cannot be joined to both u and v. That would make a triangle u, v, w. So w has at most <em>one</em> edge to u or v.</li>
-          <li><strong>Count the edges we lose.</strong> There are \(2k-2\) other vertices, and each gives at most 1 edge. Add 1 for the edge uv itself.
-          <div class="math">$$\text{edges lost} \le (2k-2) + 1 = 2k-1$$</div></li>
-          <li><strong>Count the edges left.</strong> Delete u and v. What is left has \(2k-2\) vertices and no triangle. So it has at most \((k-1)^2\) edges.</li>
-          <li><strong>Add the two counts.</strong>
-          <div class="math">$$\text{edges of } G \le (k-1)^2 + (2k-1) = k^2$$</div></li>
-        </ol>
-        <p><strong>With numbers (k = 3).</strong> Six vertices. Left after removing u and v: at most 4 edges. Lost: at most 5 edges. Total: \(4 + 5 = 9 = 3^2\).</p>
-        <p><strong>Graph that reaches the bound.</strong> Split 2k vertices into two groups of k. Join every vertex of one group to every vertex of the other. This is K(k,k). It has no triangle and it has \(k \times k = k^2\) edges.</p>
+        <p><strong>Given:</strong></p>
+        <ul class="points"><li>\(G\) is a simple graph.</li><li>\(G\) has \(2k\) vertices.</li><li>\(G\) contains no triangles.</li></ul>
+        <p><strong>To prove:</strong></p>
+        <div class="math">$$\boxed{m\leq k^2}$$</div>
+        <p>We will use mathematical induction.</p>
+        <h4 class="sub-h">(a) Proof by induction</h4>
+        <p><strong>Step 1: Base Case (\(k=1\))</strong></p>
+<div style="padding-left:1.6em">
+<p>When \(k=1\), the graph has \(2k=2\) vertices.</p>
+<p>A simple graph with 2 vertices can have at most 1 edge.</p>
+<div class="math">$$m\leq 1=1^2$$</div>
+<p>Therefore, the statement is true for \(k=1\).</p>
+</div>
+        <p><strong>Step 2: Inductive Hypothesis</strong></p>
+<div style="padding-left:1.6em">
+<p>Assume that every triangle-free graph with \(2(k-1)\) vertices has at most:</p>
+<div class="math">$$\boxed{(k-1)^2\text{ edges}}$$</div>
+</div>
+        <p><strong>Step 3: Inductive Step</strong></p>
+<div style="padding-left:1.6em">
+<p>Now consider a triangle-free graph \(G\) with \(2k\) vertices.</p>
+<p>Choose any edge \(uv\).</p>
+<p>Since the graph contains no triangles, \(u\) and \(v\) cannot have a common neighbour. Otherwise, \(u,v\) and their common neighbour would form a triangle.</p>
+<p>Therefore, their neighbours (excluding each other) must be distinct.</p>
+<p>There are \(2k-2\) vertices remaining after choosing \(u\) and \(v\).</p>
+<p>Hence,</p>
+<div class="math">$$\deg(u)+\deg(v) \leq (2k-2)+2$$</div>
+<div class="math">$$\boxed{\deg(u)+\deg(v)\leq 2k}$$</div>
+</div>
+        <p><strong>Step 4: Remove vertices \(u\) and \(v\)</strong></p>
+<div style="padding-left:1.6em">
+<p>The number of edges removed is:</p>
+<div class="math">$$\deg(u)+\deg(v)-1$$</div>
+<p>We subtract 1 because the edge \(uv\) is counted twice.</p>
+<p>Using the previous result:</p>
+<div class="math">$$\text{Removed edges}\leq 2k-1$$</div>
+</div>
+        <p><strong>Step 5: Apply the Inductive Hypothesis</strong></p>
+<div style="padding-left:1.6em">
+<p>After removing \(u\) and \(v\), the remaining graph has:</p>
+<div class="math">$$2k-2=2(k-1)\text{ vertices}$$</div>
+<p>The remaining graph is also triangle-free.</p>
+<p>By the inductive hypothesis, it has at most:</p>
+<div class="math">$$(k-1)^2$$</div>
+<p>edges.</p>
+</div>
+        <p><strong>Step 6: Calculate the total number of edges</strong></p>
+<div style="padding-left:1.6em">
+<p>The original graph has:</p>
+<div class="math">$$m\leq \text{Remaining edges}+\text{Removed edges}$$</div>
+<p>Substituting:</p>
+<div class="math">$$m\leq (k-1)^2+(2k-1)$$</div>
+<p>Expanding:</p>
+<div class="math">$$m\leq k^2-2k+1+2k-1$$</div>
+<p>Therefore,</p>
+<div class="math">$$\boxed{m\leq k^2}$$</div>
+<p>Hence proved by mathematical induction. \(\square\)</p>
+</div>
+        <h4 class="sub-h">(b) Give an example where the bound is reached.</h4>
+        <p>Take the complete bipartite graph \(K_{k,k}\).</p>
         <div class="viz" data-viz="ch2turan"></div>
+        <p><strong>Explanation:</strong></p>
+        <ol class="steps"><li>It has two sets of vertices, each containing \(k\) vertices.</li><li>Every vertex in the first set is connected to every vertex in the second set.</li><li>There are no edges within the same set.</li><li>Therefore, it contains no triangles.</li></ol>
+        <p>The number of edges is:</p>
+        <div class="math">$$m=k\times k$$</div>
+        <div class="math">$$\boxed{m=k^2}$$</div>
+        <p>Thus, the bound is reached by \(K_{k,k}\). Hence proved. \(\square\)</p>
+        <h4 class="sub-h">Important logic to remember for the exam</h4>
+        <p><strong>The most important part of the proof</strong></p>
+        <ol class="steps"><li>No triangles → \(u,v\) have no common neighbours.</li><li>Therefore, \(\deg(u)+\deg(v)\leq 2k\).</li><li>Removing \(u,v\) removes at most \(2k-1\) edges.</li><li>Remaining graph has at most \((k-1)^2\) edges by induction.</li><li>Add both:<div class="math">$$(k-1)^2+(2k-1)=k^2$$</div></li></ol>
+        <p><strong>Example:</strong> \(K_{k,k}\) has exactly \(k^2\) edges and no triangles.</p>
+        <p><strong>Exam tip:</strong> Understand why we subtract 1 when removing \(u,v\). The edge \(uv\) is included in both degrees, so we must count it only once.</p>
       </div></details>
     </article>
     <article class="item" id="x242">
