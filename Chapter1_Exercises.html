@@ -182,13 +182,13 @@
 
     <article class="concept" id="th-bip">
       <h3>Bipartite graphs and complete bipartite graphs</h3>
-      <div class="book-def"><p><strong>Wilson's definitions (<a class="goto" href="#theory">Section 1.2</a>):</strong> If the vertex-set of a graph G can be split into two disjoint sets A and B so that each edge of G joins a vertex of A and a vertex of B, then G is a <em>bipartite graph</em>. A <em>complete bipartite graph</em> is a bipartite graph in which each vertex in A is joined to each vertex in B by just one edge. We denote it K(r,s).</p></div>
+      <div class="book-def"><p><strong>Wilson's definitions (<a class="goto" href="#theory">Section 1.2</a>):</strong> If the vertex-set of a graph G can be split into two disjoint sets A and B so that each edge of G joins a vertex of A and a vertex of B, then G is a <em>bipartite graph</em>. A <em>complete bipartite graph</em> is a bipartite graph in which each vertex in A is joined to each vertex in B by just one edge. We denote it K<sub>r,s</sub>.</p></div>
       <details class="background"><summary>Background: two teams</summary><div><p>Split the vertices into two teams, A and B. Each edge must go from one team to the other.</p></div></details>
       <ul class="points">
         <li>A graph is <strong>bipartite</strong> if its vertices split into two sets A and B, with every edge joining A to B.</li>
         <li>A graph is bipartite if and only if its vertices can be coloured black and white so that every edge has one black end and one white end.</li>
-        <li>In the <strong>complete bipartite graph</strong> K(r,s), every vertex of A is joined to every vertex of B.</li>
-        <li>K(r,s) has r + s vertices and \(r \times s\) edges.</li>
+        <li>In the <strong>complete bipartite graph</strong> K<sub>r,s</sub>, every vertex of A is joined to every vertex of B.</li>
+        <li>K<sub>r,s</sub> has r + s vertices and \(r \times s\) edges.</li>
       </ul>
       <div class="viz" data-viz="th-bip" data-goto="th-bip"></div>
       <div class="math">$$|E(K_{r,s})| = rs$$</div>
@@ -197,12 +197,12 @@
 
     <article class="concept" id="th-named">
       <h3>Named families of graphs</h3>
-      <div class="book-def"><p><strong>Wilson's definitions (<a class="goto" href="#theory">Section 1.2</a>):</strong> A graph whose edge-set is empty is a <em>null graph</em> N(n). A connected graph in which each vertex has degree 2 is a <em>cycle graph</em> C(n). The graph obtained from C(\(n-1\)) by joining each vertex to a new vertex v is the <em>wheel</em> W(n). A graph in which each vertex has the same degree is a <em>regular graph</em>; if each vertex has degree r, it is regular of degree r. The <em>k-cube</em> Q(k) has as vertices the sequences (a1, ..., ak) with each ai = 0 or 1, and two vertices are joined if the sequences differ in just one place.</p></div>
+      <div class="book-def"><p><strong>Wilson's definitions (<a class="goto" href="#theory">Section 1.2</a>):</strong> A graph whose edge-set is empty is a <em>null graph</em> N<sub>n</sub>. A connected graph in which each vertex has degree 2 is a <em>cycle graph</em> C<sub>n</sub>. The graph obtained from C(\(n-1\)) by joining each vertex to a new vertex v is the <em>wheel</em> W<sub>n</sub>. A graph in which each vertex has the same degree is a <em>regular graph</em>; if each vertex has degree r, it is regular of degree r. The <em>k-cube</em> Q(k) has as vertices the sequences (a1, ..., ak) with each ai = 0 or 1, and two vertices are joined if the sequences differ in just one place.</p></div>
       <details class="background"><summary>Background: names to remember</summary><div><p>Many exercises use standard families. Learn the name and the rule for each.</p></div></details>
       <ul class="points">
-        <li>The <strong>null graph</strong> N(n) has n vertices and no edges.</li>
-        <li>The <strong>cycle</strong> C(n) is connected and every vertex has degree 2. Complete graphs K(n) are covered in <a class="goto" data-goto="c22">Concept 2.2</a>, and paths and cycles in <a class="goto" data-goto="c23">Concept 2.3</a>.</li>
-        <li>The <strong>wheel</strong> W(n) is the cycle C(\(n-1\)) with one new vertex joined to every vertex of the cycle.</li>
+        <li>The <strong>null graph</strong> N<sub>n</sub> has n vertices and no edges.</li>
+        <li>The <strong>cycle</strong> C<sub>n</sub> is connected and every vertex has degree 2. Complete graphs K<sub>n</sub> are covered in <a class="goto" data-goto="c22">Concept 2.2</a>, and paths and cycles in <a class="goto" data-goto="c23">Concept 2.3</a>.</li>
+        <li>The <strong>wheel</strong> W<sub>n</sub> is the cycle C(\(n-1\)) with one new vertex joined to every vertex of the cycle.</li>
         <li>A graph is <strong>regular of degree r</strong> if every vertex has degree r. A <strong>cubic</strong> graph is regular of degree 3.</li>
         <li>The <strong>k-cube</strong> Q(k) has the sequences of k zeros and ones as vertices. Two vertices are joined when they differ in exactly one place.</li>
       </ul>
@@ -253,11 +253,11 @@
         <li>Example from Figure 1.9: the star (graph 5) has degree sequence (1, 1, 1, 3).</li>
         <li>Example from Figure 1.9: the square (graph 8) has degree sequence (2, 2, 2, 2). It is regular of degree 2.</li>
         <li>Two graphs with the same degree sequence need not be isomorphic. This is why <a class="goto" href="#w7">Exercise 1.7</a> is false (solved above).</li>
-        <li>Example: C(6) and two disjoint triangles both have degree sequence (2, 2, 2, 2, 2, 2). They are not isomorphic.</li>
+        <li>Example: C<sub>6</sub> and two disjoint triangles both have degree sequence (2, 2, 2, 2, 2, 2). They are not isomorphic.</li>
       </ul>
       <div class="viz" data-viz="th-degseq" data-goto="th-deg"></div>
       <ul class="points">
-        <li>The null graph N(n) is regular of degree 0. The cycle C(n) is regular of degree 2. The complete graph K(n) is regular of degree n - 1.</li>
+        <li>The null graph N<sub>n</sub> is regular of degree 0. The cycle C<sub>n</sub> is regular of degree 2. The complete graph K<sub>n</sub> is regular of degree n - 1.</li>
         <li>A <strong>cubic</strong> graph is regular of degree 3.</li>
       </ul>
       <p>If G has n vertices and is regular of degree r, then the handshaking lemma gives:</p>
@@ -277,7 +277,7 @@
         <li>Graph 7 (a triangle with a pendant edge): (1, 2, 2, 3)</li>
         <li>Graph 8 (a square): (2, 2, 2, 2)</li>
         <li>Graph 9 (a square with a diagonal): (2, 2, 3, 3)</li>
-        <li>Graph 10 (the complete graph K4): (3, 3, 3, 3)</li>
+        <li>Graph 10 (the complete graph K<sub>4</sub>): (3, 3, 3, 3)</li>
         <li>Graph 11: (1, 1, 1, 1, 4)</li>
         <li>Graph 12: (1, 1, 1, 2, 3)</li>
         <li>Graph 13 (a path on 5 vertices): (1, 1, 2, 2, 2)</li>
@@ -290,25 +290,25 @@
         <li>Graph 20: (1, 2, 3, 3, 3)</li>
         <li>Graph 21 (two triangles sharing a vertex): (2, 2, 2, 2, 4)</li>
         <li>Graph 22: (2, 2, 2, 3, 3)</li>
-        <li>Graph 23 (K(2,3)): (2, 2, 2, 3, 3)</li>
+        <li>Graph 23 (K<sub>2,3</sub>): (2, 2, 2, 3, 3)</li>
         <li>Graph 24: (1, 3, 3, 3, 4)</li>
         <li>Graph 25: (2, 2, 2, 4, 4)</li>
         <li>Graph 26: (2, 2, 3, 3, 4)</li>
         <li>Graph 27: (2, 3, 3, 3, 3)</li>
         <li>Graph 28: (2, 3, 3, 4, 4)</li>
         <li>Graph 29: (3, 3, 3, 3, 4)</li>
-        <li>Graph 30 (K5 minus one edge): (3, 3, 4, 4, 4)</li>
-        <li>Graph 31 (the complete graph K5): (4, 4, 4, 4, 4)</li>
+        <li>Graph 30 (K<sub>5</sub> minus one edge): (3, 3, 4, 4, 4)</li>
+        <li>Graph 31 (the complete graph K<sub>5</sub>): (4, 4, 4, 4, 4)</li>
         </ul>
       </div></details>
-      <p><strong>Graph 23 is bipartite.</strong> It is K(2,3). Its vertices split into two sets: {top-left, bottom-right} and {top-right, bottom-left, centre}. Every edge joins a vertex in the first set to a vertex in the second, and no edge joins two vertices in the same set. Its six edges are all \(2 \times 3\) = 6 pairs between the two sets.</p>
+      <p><strong>Graph 23 is bipartite.</strong> It is K<sub>2,3</sub>. Its vertices split into two sets: {top-left, bottom-right} and {top-right, bottom-left, centre}. Every edge joins a vertex in the first set to a vertex in the second, and no edge joins two vertices in the same set. Its six edges are all \(2 \times 3\) = 6 pairs between the two sets.</p>
       <h4 class="sub-h">Are any graphs in Figure 1.9 isomorphic?</h4>
       <ul class="points">
         <li><strong>No two graphs in the table are isomorphic.</strong> Figure 1.9 lists each unlabelled connected simple graph once (Wilson, <a class="goto" href="#theory">Section 1.1</a>, "Connected graphs", Figure 1.9). Two entries that are isomorphic would be the same entry.</li>
         <li><strong>Same degree sequence, not isomorphic:</strong> graphs 16 and 17 both have degree sequence (1, 2, 2, 2, 3). Graph 16 has a triangle and graph 17 does not, so they are not isomorphic (Wilson, <a class="goto" href="#theory">Section 1.1</a>, "Isomorphism", the adjacency test).</li>
         <li><strong>Same degree sequence, not isomorphic:</strong> graphs 22 and 23 both have degree sequence (2, 2, 2, 3, 3). Graph 22 has a triangle and graph 23 is bipartite, so they are not isomorphic.</li>
-        <li><strong>Isomorphic pairs in the book:</strong> Figure 1.3 shows two drawings of K(3,3), which are isomorphic under u to l, v to m, w to n, x to p, y to q, z to r (Wilson, <a class="goto" href="#theory">Section 1.1</a>, "Isomorphism").</li>
-        <p><img src="assets/book-figures/ch1-fig1-3.png" alt="Book Figure 1.3: two isomorphic drawings of K(3,3)" class="book-fig"></p>
+        <li><strong>Isomorphic pairs in the book:</strong> Figure 1.3 shows two drawings of K<sub>3,3</sub>, which are isomorphic under u to l, v to m, w to n, x to p, y to q, z to r (Wilson, <a class="goto" href="#theory">Section 1.1</a>, "Isomorphism").</li>
+        <p><img src="assets/book-figures/ch1-fig1-3.png" alt="Book Figure 1.3: two isomorphic drawings of K₃,₃" class="book-fig"></p>
         <li>Figure 1.22 shows two drawings of the Petersen graph, which are isomorphic. See <a href="#w4">Exercise 1.4</a>.</li>
         <li>Figure 1.24 shows two drawings of the cube, which are isomorphic. See <a href="#w6">Exercise 1.6</a>.</li>
       </ul>
@@ -360,13 +360,13 @@
     <article class="concept" id="th-pathwheel">
       <h3>Cycle, path and wheel graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <details class="background"><summary>Background: rings, lines and wheels</summary><div><p>A cycle is a ring. A path is a ring with one link cut. A wheel is a ring with a hub joined to every point on it.</p></div></details>
-      <div class="book-def"><p><strong>Wilson's definitions (<a class="goto" href="#theory">Section 1.2</a>):</strong> A connected graph in which each vertex has degree 2 is a <em>cycle graph</em> C(n). The graph obtained from C(n) by removing an edge is the <em>path graph</em> P(n). The graph obtained from C(\(n-1\)) by joining each vertex to a new vertex v is the <em>wheel</em> W(n).</p></div>
+      <div class="book-def"><p><strong>Wilson's definitions (<a class="goto" href="#theory">Section 1.2</a>):</strong> A connected graph in which each vertex has degree 2 is a <em>cycle graph</em> C<sub>n</sub>. The graph obtained from C<sub>n</sub> by removing an edge is the <em>path graph</em> P(n). The graph obtained from C(\(n-1\)) by joining each vertex to a new vertex v is the <em>wheel</em> W<sub>n</sub>.</p></div>
       <ul class="points">
-        <li>C(n) has n vertices and n edges.</li>
-        <li>P(n) has n vertices and n - 1 edges. Removing one edge from C(n) leaves n - 1 edges.</li>
-        <li>W(n) has n vertices. It has n - 1 rim edges and n - 1 spokes, so it has 2(n - 1) edges.</li>
+        <li>C<sub>n</sub> has n vertices and n edges.</li>
+        <li>P(n) has n vertices and n - 1 edges. Removing one edge from C<sub>n</sub> leaves n - 1 edges.</li>
+        <li>W<sub>n</sub> has n vertices. It has n - 1 rim edges and n - 1 spokes, so it has 2(n - 1) edges.</li>
       </ul>
-      <p><img src="assets/book-figures/ch1-fig1-33.png" alt="Book Figure 1.33: C6, P6 and W6" class="book-fig"></p>
+      <p><img src="assets/book-figures/ch1-fig1-33.png" alt="Book Figure 1.33: C₆, P₆ and W₆" class="book-fig"></p>
     </article>
 
     <article class="concept" id="th-petersen">
@@ -404,12 +404,12 @@
       <details class="background"><summary>Background: a checklist</summary><div><p>Use this table to answer counting questions quickly. Each row comes from a definition above or from the handshaking lemma.</p></div></details>
       <table class="stack-table">
         <tr><th>Graph</th><th>Vertices</th><th>Edges</th></tr>
-        <tr><td>Null graph N(n)</td><td>n</td><td>0</td></tr>
-        <tr><td>Complete graph K(n)</td><td>n</td><td>n(\(n-1\))/2</td></tr>
-        <tr><td>Complete bipartite K(r,s)</td><td>r + s</td><td>rs</td></tr>
-        <tr><td>Cycle C(n)</td><td>n</td><td>n</td></tr>
+        <tr><td>Null graph N<sub>n</sub></td><td>n</td><td>0</td></tr>
+        <tr><td>Complete graph K<sub>n</sub></td><td>n</td><td>n(\(n-1\))/2</td></tr>
+        <tr><td>Complete bipartite K<sub>r,s</sub></td><td>r + s</td><td>rs</td></tr>
+        <tr><td>Cycle C<sub>n</sub></td><td>n</td><td>n</td></tr>
         <tr><td>Path P(n)</td><td>n</td><td>n - 1</td></tr>
-        <tr><td>Wheel W(n)</td><td>n</td><td>2(n - 1)</td></tr>
+        <tr><td>Wheel W<sub>n</sub></td><td>n</td><td>2(n - 1)</td></tr>
         <tr><td>r-regular graph on n vertices</td><td>n</td><td>nr/2</td></tr>
         <tr><td>Petersen graph</td><td>10</td><td>15</td></tr>
         <tr><td>k-cube Q(k)</td><td>2^k</td><td>k 2<sup>k-1</sup></td></tr>
@@ -430,7 +430,7 @@
       <div class="statement"><p><strong>Problem.</strong> Draw each graph with five vertices and eight edges.</p><p><strong>Question.</strong></p><ul class="points"><li>(i) a simple graph.</li><li>(ii) a non-simple graph with no loops.</li><li>(iii) a non-simple graph with no multiple edges.</li></ul></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>(i) Simple.</strong> Take K5 (10 edges) and delete two disjoint edges, 12 and 34. The eight edges left are 13, 14, 15, 23, 24, 25, 35, 45.</li>
+          <li><strong>(i) Simple.</strong> Take K<sub>5</sub> (10 edges) and delete two disjoint edges, 12 and 34. The eight edges left are 13, 14, 15, 23, 24, 25, 35, 45.</li>
           <li><strong>(ii) No loops, with multiple edges.</strong> Use the edge 12 twice, and the single edges 13, 14, 15, 23, 34, 45. That is 2 + 6 = 8 edges, and there are no loops.</li>
           <li><strong>(iii) Loops, no multiple edges.</strong> Use a loop at vertex 1, and the single edges 12, 13, 14, 15, 23, 34, 45. A loop is one edge, so the count is 1 + 7 = 8 edges. But a loop contributes 2 to the degree of its vertex. Degrees: vertex 1 has 2 (loop) + 4 = 6, vertex 2 has 2, vertex 3 has 3, vertex 4 has 3, vertex 5 has 2. The sum is 6 + 2 + 3 + 3 + 2 = 16 = \(2 \times 8\), as the handshaking lemma says.</li>
         </ul>
@@ -443,7 +443,7 @@
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
           <li><strong>(i) True.</strong> An isomorphism maps each vertex to a vertex with the same degree.</li>
-          <li><strong>(ii) False.</strong> The graphs C6 (one hexagon) and two disjoint triangles both have degree sequence 2, 2, 2, 2, 2, 2. They are not isomorphic, because one is connected and the other is not.</li>
+          <li><strong>(ii) False.</strong> The graphs C<sub>6</sub> (one hexagon) and two disjoint triangles both have degree sequence 2, 2, 2, 2, 2, 2. They are not isomorphic, because one is connected and the other is not.</li>
         </ul>
       </div></details>
     </article>
@@ -611,26 +611,26 @@
 
     <article class="item" id="w25">
       <div class="item-head"><h3>Exercise 1.25: draw some named graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.25s</span></div>
-      <div class="statement"><p><strong>Question.</strong> Draw the following graphs:</p><ul class="points"><li>(i) the null graph N5;</li><li>(ii) the complete graph K6;</li><li>(iii) the complete bipartite graph K2,4;</li><li>(iv) the union of K1,3 and W4;</li><li>(v) the complement of the cycle C4.</li></ul></div>
+      <div class="statement"><p><strong>Question.</strong> Draw the following graphs:</p><ul class="points"><li>(i) the null graph N<sub>5</sub>;</li><li>(ii) the complete graph K<sub>6</sub>;</li><li>(iii) the complete bipartite graph K<sub>2</sub>,4;</li><li>(iv) the union of K<sub>1</sub>,3 and W<sub>4</sub>;</li><li>(v) the complement of the cycle C<sub>4</sub>.</li></ul></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>(i) N(5).</strong> Five vertices and no edges. Every vertex is isolated.</li>
+          <li><strong>(i) N<sub>5</sub>.</strong> Five vertices and no edges. Every vertex is isolated.</li>
         </ul>
         <div class="viz" data-viz="ex125i"></div>
         <ul class="points">
-          <li><strong>(ii) K(6).</strong> Six vertices, and every pair is joined. That gives 15 edges.</li>
+          <li><strong>(ii) K<sub>6</sub>.</strong> Six vertices, and every pair is joined. That gives 15 edges.</li>
         </ul>
         <div class="viz" data-viz="ex125ii"></div>
         <ul class="points">
-          <li><strong>(iii) K(2,4).</strong> Two vertices on one side and four on the other. Every vertex on one side is joined to every vertex on the other: 8 edges.</li>
+          <li><strong>(iii) K<sub>2,4</sub>.</strong> Two vertices on one side and four on the other. Every vertex on one side is joined to every vertex on the other: 8 edges.</li>
         </ul>
         <div class="viz" data-viz="ex125iii"></div>
         <ul class="points">
-          <li><strong>(iv) K(1,3) union W(4).</strong> K(1,3) is a star: a centre with three leaves. W(4) is the cycle C(3) with a new hub joined to every vertex of the triangle. So W(4) is the complete graph K(4). The union is the two pieces side by side, with no edges between them.</li>
+          <li><strong>(iv) K<sub>1,3</sub> union W<sub>4</sub>.</strong> K<sub>1,3</sub> is a star: a centre with three leaves. W<sub>4</sub> is the cycle C<sub>3</sub> with a new hub joined to every vertex of the triangle. So W<sub>4</sub> is the complete graph K<sub>4</sub>. The union is the two pieces side by side, with no edges between them.</li>
         </ul>
         <div class="viz" data-viz="ex125iv"></div>
         <ul class="points">
-          <li><strong>(v) The complement of C(4).</strong> C(4) has edges ab, bc, cd, da. Its complement has the two diagonals ac and bd only. So the complement is two separate edges.</li>
+          <li><strong>(v) The complement of C<sub>4</sub>.</strong> C<sub>4</sub> has edges ab, bc, cd, da. Its complement has the two diagonals ac and bd only. So the complement is two separate edges.</li>
         </ul>
         <div class="viz" data-viz="ex125v"></div>
       </div></details>
@@ -638,15 +638,15 @@
 
     <article class="item" id="w27">
       <div class="item-head"><h3>Exercise 1.27: edges of named graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.27s</span></div>
-      <div class="statement"><p><strong>Question.</strong> How many edges does each graph have?</p><ul class="points"><li>(i) K10</li><li>(ii) K5,7</li><li>(iii) Q4</li><li>(iv) W8</li><li>(v) the Petersen graph</li></ul></div>
+      <div class="statement"><p><strong>Question.</strong> How many edges does each graph have?</p><ul class="points"><li>(i) K10</li><li>(ii) K<sub>5</sub>,7</li><li>(iii) Q<sub>4</sub></li><li>(iv) W<sub>8</sub></li><li>(v) the Petersen graph</li></ul></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>(i) K(10).</strong> Formula used: the number of edges of K(n), first given in <a class="goto" data-goto="c22">Concept 2.2</a>.</li>
+          <li><strong>(i) K<sub>10</sub>.</strong> Formula used: the number of edges of K<sub>n</sub>, first given in <a class="goto" data-goto="c22">Concept 2.2</a>.</li>
         </ul>
         <div class="math">$$|E(K_n)| = \binom{n}{2} = \frac{n(n-1)}{2}$$</div>
         <div class="math">$$|E(K_{10})| = \frac{10 \cdot 9}{2} = 45$$</div>
         <ul class="points">
-          <li><strong>(ii) K(5,7).</strong> Formula used: the number of edges of K(r,s), first given in the <a class="goto" href="#th-bip">bipartite graphs note</a>. Each of the r vertices is joined to each of the s vertices.</li>
+          <li><strong>(ii) K<sub>5,7</sub>.</strong> Formula used: the number of edges of K<sub>r,s</sub>, first given in the <a class="goto" href="#th-bip">bipartite graphs note</a>. Each of the r vertices is joined to each of the s vertices.</li>
         </ul>
         <div class="math">$$|E(K_{r,s})| = rs$$</div>
         <div class="math">$$|E(K_{5,7})| = 5 \cdot 7 = 35$$</div>
@@ -656,7 +656,7 @@
         <div class="math">$$|E(Q_k)| = k\,2^{k-1}$$</div>
         <div class="math">$$|E(Q_4)| = 4 \cdot 2^{3} = 32$$</div>
         <ul class="points">
-          <li><strong>(iv) W(8).</strong> Formula used: the number of edges of W(n), first given in the <a class="goto" href="#th-pathwheel">cycle, path and wheel note</a>. W(n) is the cycle C(\(n-1\)) with a hub joined to every vertex of the cycle. The rim has \(n-1\) edges and there are \(n-1\) spokes.</li>
+          <li><strong>(iv) W<sub>8</sub>.</strong> Formula used: the number of edges of W<sub>n</sub>, first given in the <a class="goto" href="#th-pathwheel">cycle, path and wheel note</a>. W<sub>n</sub> is the cycle C(\(n-1\)) with a hub joined to every vertex of the cycle. The rim has \(n-1\) edges and there are \(n-1\) spokes.</li>
         </ul>
         <div class="math">$$|E(W_n)| = 2(n-1)$$</div>
         <div class="math">$$|E(W_8)| = 2(8-1) = 14$$</div>
@@ -670,15 +670,15 @@
 
     <article class="item" id="w28">
       <div class="item-head"><h3>Exercise 1.28: more edge counts <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.28</span></div>
-      <div class="statement"><p><strong>Question.</strong> How many edges does each graph have?</p><ul class="points"><li>(i) K12</li><li>(ii) K6,8</li><li>(iii) Q5</li><li>(iv) W10</li><li>(v) the complement of C8</li></ul></div>
+      <div class="statement"><p><strong>Question.</strong> How many edges does each graph have?</p><ul class="points"><li>(i) K12</li><li>(ii) K<sub>6</sub>,8</li><li>(iii) Q<sub>5</sub></li><li>(iv) W10</li><li>(v) the complement of C<sub>8</sub></li></ul></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>(i) K(12).</strong> Formula used: the number of edges of K(n), first given in <a class="goto" data-goto="c22">Concept 2.2</a>.</li>
+          <li><strong>(i) K<sub>12</sub>.</strong> Formula used: the number of edges of K<sub>n</sub>, first given in <a class="goto" data-goto="c22">Concept 2.2</a>.</li>
         </ul>
         <div class="math">$$|E(K_n)| = \binom{{n}}{{2}} = \frac{{n(n-1)}}{{2}}$$</div>
         <div class="math">$$|E(K_{{12}})| = \frac{{12 \cdot 11}}{{2}} = 66$$</div>
         <ul class="points">
-          <li><strong>(ii) K(6,8).</strong> Formula used: the number of edges of K(r,s), first given in the <a class="goto" href="#th-bip">bipartite graphs note</a>.</li>
+          <li><strong>(ii) K<sub>6,8</sub>.</strong> Formula used: the number of edges of K<sub>r,s</sub>, first given in the <a class="goto" href="#th-bip">bipartite graphs note</a>.</li>
         </ul>
         <div class="math">$$|E(K_{{r,s}})| = rs$$</div>
         <div class="math">$$|E(K_{{6,8}})| = 6 \cdot 8 = 48$$</div>
@@ -688,16 +688,16 @@
         <div class="math">$$|E(Q_k)| = k\,2^{{k-1}}$$</div>
         <div class="math">$$|E(Q_5)| = 5 \cdot 2^{{4}} = 80$$</div>
         <ul class="points">
-          <li><strong>(iv) W(10).</strong> Formula used: the number of edges of W(n), first given in the <a class="goto" href="#th-pathwheel">cycle, path and wheel note</a>. W(10) is the cycle C(9) with a hub, so it has 9 rim edges and 9 spokes.</li>
+          <li><strong>(iv) W<sub>10</sub>.</strong> Formula used: the number of edges of W<sub>n</sub>, first given in the <a class="goto" href="#th-pathwheel">cycle, path and wheel note</a>. W<sub>10</sub> is the cycle C<sub>9</sub> with a hub, so it has 9 rim edges and 9 spokes.</li>
         </ul>
         <div class="math">$$|E(W_n)| = 2(n-1)$$</div>
         <div class="math">$$|E(W_{{10}})| = 2(10-1) = 18$$</div>
         <ul class="points">
-          <li><strong>(v) The complement of C(8).</strong> Formula used for the cycle: every vertex of C(n) has degree 2, so 2|E| = 2n by the handshaking lemma, and</li>
+          <li><strong>(v) The complement of C<sub>8</sub>.</strong> Formula used for the cycle: every vertex of C<sub>n</sub> has degree 2, so 2|E| = 2n by the handshaking lemma, and</li>
         </ul>
         <div class="math">$$|E(C_n)| = n$$</div>
         <ul class="points">
-          <li>So C(8) has 8 edges. Formula used: the number of edges of a complement, which follows from counting the pairs of vertices that are not joined in G (<a class="goto" data-goto="c22">Concept 2.2</a>).</li>
+          <li>So C<sub>8</sub> has 8 edges. Formula used: the number of edges of a complement, which follows from counting the pairs of vertices that are not joined in G (<a class="goto" data-goto="c22">Concept 2.2</a>).</li>
         </ul>
         <div class="math">$$|E(\bar{C_8})| = \binom{8}{2} - |E(C_8)|$$</div>
         <ul class="points">
@@ -742,44 +742,44 @@
           <p>An isolated vertex (no edges) is a component on its own. The number of components is the number of times step 1 found a new vertex.</p>
         </div>
         <ul class="points">
-          <li><strong>Complete graph K(n).</strong> Every pair is joined, so its complement has no edges. The complement is n isolated vertices. Each one is a component, so there are n components.</li>
-          <li><strong>Complete bipartite K(m,n).</strong> Two vertices on the same side are not joined in K(m,n), so they are joined in the complement. Vertices on different sides are not joined in the complement. So the complement is the disjoint union of K(m) and K(n). That gives 2 components.</li>
+          <li><strong>Complete graph K<sub>n</sub>.</strong> Every pair is joined, so its complement has no edges. The complement is n isolated vertices. Each one is a component, so there are n components.</li>
+          <li><strong>Complete bipartite K<sub>m,n</sub>.</strong> Two vertices on the same side are not joined in K<sub>m,n</sub>, so they are joined in the complement. Vertices on different sides are not joined in the complement. So the complement is the disjoint union of K<sub>m</sub> and K<sub>n</sub>. That gives 2 components.</li>
         </ul>
         <p>Visual 1: the four steps on a graph with three components.</p>
         <div class="viz" data-viz="ex133m"></div>
-        <p>Visual 2: the complement of K(4). Each vertex is its own component.</p>
+        <p>Visual 2: the complement of K<sub>4</sub>. Each vertex is its own component.</p>
         <div class="viz" data-viz="ex133k"></div>
-        <p>Visual 3: the complement of K(2,3). The four steps find its two components.</p>
+        <p>Visual 3: the complement of K<sub>2,3</sub>. The four steps find its two components.</p>
         <div class="viz" data-viz="ex133" data-goto="w33"></div>
       </div></details>
     </article>
 
     <article class="item" id="w34">
       <div class="item-head"><h3>Exercise 1.34: complete tripartite graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.34</span></div>
-      <div class="statement"><p><strong>Question.</strong> The complete tripartite graph K_r,s,t has three sets of vertices of sizes r, s and t. Two vertices are joined exactly when they lie in different sets. Draw K2,2,2 and K3,3,2, and find the number of edges of K3,4,5.</p></div>
+      <div class="statement"><p><strong>Question.</strong> The complete tripartite graph K_r,s,t has three sets of vertices of sizes r, s and t. Two vertices are joined exactly when they lie in different sets. Draw K<sub>2</sub>,2,2 and K<sub>3</sub>,3,2, and find the number of edges of K<sub>3</sub>,4,5.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
           <li><strong>Number of edges.</strong> Edges join different sets only. So the count is:</li>
         </ul>
         <div class="math">$$|E(K_{r,s,t})| = rs + rt + st$$</div>
         <ul class="points">
-          <li><strong>K(2,2,2):</strong> substitute r = s = t = 2:</li>
+          <li><strong>K<sub>2,2,2</sub>:</strong> substitute r = s = t = 2:</li>
         </ul>
         <div class="math">$$2\cdot 2 + 2\cdot 2 + 2\cdot 2 = 12$$</div>
         <ul class="points">
-          <li>So K(2,2,2) has 12 edges.</li>
+          <li>So K<sub>2,2,2</sub> has 12 edges.</li>
         </ul>
         <div class="viz" data-viz="ex134a"></div>
         <ul class="points">
-          <li><strong>K(3,3,2):</strong> substitute r = s = 3 and t = 2:</li>
+          <li><strong>K<sub>3,3,2</sub>:</strong> substitute r = s = 3 and t = 2:</li>
         </ul>
         <div class="math">$$3\cdot 3 + 3\cdot 2 + 3\cdot 2 = 21$$</div>
         <ul class="points">
-          <li>So K(3,3,2) has 21 edges.</li>
+          <li>So K<sub>3,3,2</sub> has 21 edges.</li>
         </ul>
         <div class="viz" data-viz="ex134b"></div>
         <ul class="points">
-          <li><strong>K3,4,5</strong> is worked out below.</li>
+          <li><strong>K<sub>3</sub>,4,5</strong> is worked out below.</li>
         </ul>
         <div class="math">$$K_{3,4,5}:\quad 3\cdot 4+3\cdot 5+4\cdot 5 = 12+15+20 = 47$$</div>
       </div></details>
@@ -870,7 +870,7 @@
         <ul class="points">
           <li><strong>(i) Graph 12.</strong> Figure 1.25 (i) has 5 vertices and 4 edges. It is a path of three edges along the bottom, with one extra edge going up from the third vertex. The degrees are 1, 1, 1, 2, 3. Graph 12 in the table has the same degree sequence and shape.</li>
           <li><strong>(ii) Graph 27.</strong> Count the edges: the top vertex is joined to the left and right vertices, the bottom two vertices are joined, the left and right vertices are each joined to one bottom vertex, and the two crossing edges join each side vertex to the opposite bottom vertex. That gives 7 edges. The degrees are 2, 3, 3, 3, 3 (the top vertex has 2). Graph 27 has degree sequence (2, 3, 3, 3, 3), so it matches.</li>
-          <li><strong>(iii) Graph 30.</strong> Count the edges: the apex is joined to the bottom two vertices and to the top of the vertical stack. The stack has three vertices, and the middle one is joined to both bottom vertices, and so is the lowest one. Every pair of vertices is joined except one: the apex and the lowest stack vertex. That is the complete graph K(5) minus one edge, with 9 edges and degrees 3, 3, 4, 4, 4. Graph 30 has the same degrees.</li>
+          <li><strong>(iii) Graph 30.</strong> Count the edges: the apex is joined to the bottom two vertices and to the top of the vertical stack. The stack has three vertices, and the middle one is joined to both bottom vertices, and so is the lowest one. Every pair of vertices is joined except one: the apex and the lowest stack vertex. That is the complete graph K<sub>5</sub> minus one edge, with 9 edges and degrees 3, 3, 4, 4, 4. Graph 30 has the same degrees.</li>
         </ul>
       </div></details>
     </article>
@@ -886,14 +886,14 @@
           <li><strong>Graph 7</strong> (a triangle with a pendant edge): (1, 2, 2, 3). Sum 8, edges 4.</li>
           <li><strong>Graph 8</strong> (a square): (2, 2, 2, 2). Sum 8, edges 4.</li>
           <li><strong>Graph 9</strong> (a square with a diagonal): (2, 2, 3, 3). Sum 10, edges 5.</li>
-          <li><strong>Graph 10</strong> (the complete graph K4): (3, 3, 3, 3). Sum 12, edges 6.</li>
+          <li><strong>Graph 10</strong> (the complete graph K<sub>4</sub>): (3, 3, 3, 3). Sum 12, edges 6.</li>
         </ul>
         <p>In every case the sum of the degrees is twice the number of edges, as the handshaking lemma says.</p>
       </div></details>
     </article>
     <article class="item" id="w1">
       <div class="item-head"><h3>Exercise 1.1: vertex-sets and edge-sets <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.1s</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Figure 1.3 shows two graphs.</p><p><strong>Question.</strong> Write down the vertex-set and edge-set of each graph.</p><p><img src="assets/book-figures/ch1-fig1-3.png" alt="Book Figure 1.3: two graphs, both drawn as K(3,3)" class="book-fig"></p></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 1.3 shows two graphs.</p><p><strong>Question.</strong> Write down the vertex-set and edge-set of each graph.</p><p><img src="assets/book-figures/ch1-fig1-3.png" alt="Book Figure 1.3: two graphs, both drawn as K₃,₃" class="book-fig"></p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
           <li>Left graph G: V(G) = {u, v, w, x, y, z}. E(G) = {ux, uy, uz, vx, vy, vz, wx, wy, wz}.</li>
@@ -902,7 +902,7 @@
         </ul>
         <p><strong>Are the two graphs isomorphic? Yes.</strong></p>
         <ul class="points">
-          <li><strong>Both are K(3,3).</strong> In G, the parts are {u, v, w} and {x, y, z}, with all nine edges between the parts. In G-prime, the parts are {l, m, n} and {p, q, r}, with all nine edges between the parts.</li>
+          <li><strong>Both are K<sub>3,3</sub>.</strong> In G, the parts are {u, v, w} and {x, y, z}, with all nine edges between the parts. In G-prime, the parts are {l, m, n} and {p, q, r}, with all nine edges between the parts.</li>
           <li><strong>The bijection.</strong> Let phi be u to l, v to m, w to n, x to p, y to q, z to r. It is one-to-one and onto.</li>
           <li><strong>Edges map to edges.</strong> ux goes to lp, uy to lq, uz to lr, vx to mp, vy to mq, vz to mr, wx to np, wy to nq, and wz to nr. All nine are edges of G-prime.</li>
           <li><strong>Conclusion.</strong> Adjacency is kept in both directions, and both graphs have nine edges. So phi is an isomorphism, and G is isomorphic to G-prime.</li>
@@ -930,7 +930,7 @@
           <li>Yes. Both graphs are cubic (every vertex has degree 3) and bipartite.</li>
           <li>Left graph: take the octagon in order. Opposite-parity chords join positions at distance 3. So the vertices split into four even and four odd positions, and every edge joins the two sets.</li>
           <li>Right graph: every edge joins a top vertex to a bottom vertex.</li>
-          <li>A cubic bipartite graph with 4 + 4 vertices has a complement inside K(4,4) that is a perfect matching. So each graph is K(4,4) with a perfect matching removed.</li>
+          <li>A cubic bipartite graph with 4 + 4 vertices has a complement inside K<sub>4,4</sub> that is a perfect matching. So each graph is K<sub>4,4</sub> with a perfect matching removed.</li>
           <li>That graph is the cube Q(3). Both graphs are therefore isomorphic to Q(3), so they are isomorphic to each other.</li>
         </ul>
       </div></details>
@@ -942,7 +942,7 @@
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
           <li>Left graph: 5 vertices, 8 edges, degrees (3, 3, 3, 3, 4). One vertex is joined to all the others, and the other four form a 4-cycle. This is graph 29.</li>
-          <li>Right graph: 5 vertices, 6 edges. Two vertices have degree 3 and three have degree 2, and every edge joins the two top vertices to the three bottom vertices. This is K(2,3), which is graph 23.</li>
+          <li>Right graph: 5 vertices, 6 edges. Two vertices have degree 3 and three have degree 2, and every edge joins the two top vertices to the three bottom vertices. This is K<sub>2,3</sub>, which is graph 23.</li>
         </ul>
       </div></details>
     </article>
@@ -985,11 +985,11 @@
         <p><img src="assets/book-figures/ch1-fig1-22-labelled.png" alt="Book Figure 1.22: two drawings of the Petersen graph" class="book-fig"></p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>The four graphs of Figure 1.27</strong> are the cycles C(3) (triangle), C(4) (square), C(5) (pentagon) and C(6) (hexagon).</li>
+          <li><strong>The four graphs of Figure 1.27</strong> are the cycles C<sub>3</sub> (triangle), C<sub>4</sub> (square), C<sub>5</sub> (pentagon) and C<sub>6</sub> (hexagon).</li>
           <li><strong>No triangle.</strong> Take O1. Its neighbours are O2, O5 and I1. None of these three is joined to another of them, so O1 is in no triangle. The other vertices are the same by symmetry, so the Petersen graph has no 3-cycle.</li>
-          <li><strong>No square.</strong> A 4-cycle needs two vertices with two common neighbours. In the Petersen graph, two vertices that are joined have no common neighbour, and two vertices that are not joined have exactly one common neighbour. For example, O1 and O3 share only O2. So there is no 4-cycle, and C(4) is not a subgraph.</li>
+          <li><strong>No square.</strong> A 4-cycle needs two vertices with two common neighbours. In the Petersen graph, two vertices that are joined have no common neighbour, and two vertices that are not joined have exactly one common neighbour. For example, O1 and O3 share only O2. So there is no 4-cycle, and C<sub>4</sub> is not a subgraph.</li>
           <li><strong>A 5-cycle is a subgraph.</strong> The outer ring O1, O2, O3, O4, O5 is a 5-cycle inside Figure 1.22 (left).</li>
-          <li><strong>A 6-cycle is a subgraph.</strong> The cycle O1, I1, I5, O4, O3, O2, O1 uses the spokes O1I1 and O4I5 and the edges I1I5, O4O3, O3O2 and O2O1. All six edges are in the Petersen graph, so C(6) is a subgraph.</li>
+          <li><strong>A 6-cycle is a subgraph.</strong> The cycle O1, I1, I5, O4, O3, O2, O1 uses the spokes O1I1 and O4I5 and the edges I1I5, O4O3, O3O2 and O2O1. All six edges are in the Petersen graph, so C<sub>6</sub> is a subgraph.</li>
           <li><strong>Answer.</strong> The subgraphs of Figure 1.22 among the graphs of Figure 1.27 are the 5-cycle and the 6-cycle, which agrees with the book answer.</li>
         </ul>
       </div></details>
@@ -1021,7 +1021,7 @@
         </ul>
         <div class="viz" data-viz="ex119b" data-goto="w19"></div>
         <ul class="points">
-          <li><strong>Figure 1.15.</strong> This is K(3,3): six vertices and nine edges, with no triangles. Two vertices on the same side are not joined, so they are joined in the complement. The complement is two disjoint triangles.</li>
+          <li><strong>Figure 1.15.</strong> This is K<sub>3,3</sub>: six vertices and nine edges, with no triangles. Two vertices on the same side are not joined, so they are joined in the complement. The complement is two disjoint triangles.</li>
         </ul>
         <div class="viz" data-viz="ex119c" data-goto="w19"></div>
       </div></details>
@@ -1149,13 +1149,13 @@
           <div class="math">$$m = \binom{n}{2} - m \;\Rightarrow\; m = \frac{n(n-1)}{4}$$</div>
           <li>So n(\(n-1\)) is divisible by 4. If n is even, then 4 divides n. If n is odd, then 4 divides n - 1. So n = 4k or n = 4k + 1.</li>
           <li>(ii) On four vertices: the path P(4), 1-2-3-4. Its complement is 3-1-4-2, which is also a path.</li>
-          <li>(ii) On five vertices: the cycle C(5), and the bull (a triangle with two pendant edges at different vertices). I checked both by computer.</li>
+          <li>(ii) On five vertices: the cycle C<sub>5</sub>, and the bull (a triangle with two pendant edges at different vertices). I checked both by computer.</li>
           <li>(iii) On eight vertices (checked by computer): edges 13, 15, 16, 18, 24, 26, 38, 46, 47, 48, 56, 57, 68, 78. Each vertex has degree 3 or 4, and the complement is isomorphic to it.</li>
         </ul>
         <p><strong>Visuals.</strong> Each figure shows the graph, its complement, and the complement relabelled so that it has the same edges as the graph.</p>
         <p><strong>P(4):</strong> the matching is 1 to 3, 2 to 1, 3 to 4, 4 to 2.</p>
         <div class="viz" data-viz="ex151a" data-goto="w51"></div>
-        <p><strong>C(5):</strong> the matching is 1 to 1, 2 to 3, 3 to 5, 4 to 2, 5 to 4.</p>
+        <p><strong>C<sub>5</sub>:</strong> the matching is 1 to 1, 2 to 3, 3 to 5, 4 to 2, 5 to 4.</p>
         <div class="viz" data-viz="ex151b" data-goto="w51"></div>
         <p><strong>The bull (5 vertices):</strong> the matching is 1 to 5, 2 to 4, 3 to 3, 4 to 1, 5 to 2.</p>
         <div class="viz" data-viz="ex151c" data-goto="w51"></div>
@@ -1179,14 +1179,14 @@
 
     <article class="item" id="w53">
       <div class="item-head"><h3>Challenge 1.53: line graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.53</span></div>
-      <div class="statement"><p><strong>Problem.</strong> The line graph L(G) has one vertex for each edge of G. Two vertices are adjacent when the edges are adjacent in G.</p><p><strong>Question.</strong> (i) K(3) and K(1,3) have the same line graph. (ii) L of the tetrahedron is the octahedron. (iii) If G is regular of degree k, L(G) is regular of degree 2k-2. (iv) Count the edges of L(G). (v) L(K5) is the complement of the Petersen graph.</p></div>
+      <div class="statement"><p><strong>Problem.</strong> The line graph L(G) has one vertex for each edge of G. Two vertices are adjacent when the edges are adjacent in G.</p><p><strong>Question.</strong> (i) K<sub>3</sub> and K<sub>1,3</sub> have the same line graph. (ii) L of the tetrahedron is the octahedron. (iii) If G is regular of degree k, L(G) is regular of degree 2k-2. (iv) Count the edges of L(G). (v) L(K<sub>5</sub>) is the complement of the Petersen graph.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li>(i) K(3) has 3 edges, all pairwise adjacent, so L = K(3). K(1,3) has 3 edges, all sharing the centre, so L = K(3).</li>
-          <li>(ii) K(4) has 6 edges. Each edge is adjacent to 4 others. Two edges are not adjacent exactly when they are disjoint, and the three disjoint pairs form a perfect matching. So L(K4) is the octahedron.</li>
+          <li>(i) K<sub>3</sub> has 3 edges, all pairwise adjacent, so L = K<sub>3</sub>. K<sub>1,3</sub> has 3 edges, all sharing the centre, so L = K<sub>3</sub>.</li>
+          <li>(ii) K<sub>4</sub> has 6 edges. Each edge is adjacent to 4 others. Two edges are not adjacent exactly when they are disjoint, and the three disjoint pairs form a perfect matching. So L(K<sub>4</sub>) is the octahedron.</li>
           <li>(iii) Edge uv is adjacent to the \(k-1\) other edges at u and the \(k-1\) other edges at v. That is 2k-2 edges, so L(G) is (2k-2)-regular.</li>
           <li>(iv) The number of edges of L(G) is the sum over vertices of C(deg v, 2), that is, half the sum of \(\deg(v)\)(\(\deg(v)\)-1). Two edges share at most one vertex, so no pair is counted twice.</li>
-          <li>(v) The Petersen graph has the 2-subsets of {1,...,5} as vertices, joined when disjoint. L(K5) has the same vertices, joined when they share one element. Two distinct 2-subsets are either disjoint or share one element, so L(K5) is the complement.</li>
+          <li>(v) The Petersen graph has the 2-subsets of {1,...,5} as vertices, joined when disjoint. L(K<sub>5</sub>) has the same vertices, joined when they share one element. Two distinct 2-subsets are either disjoint or share one element, so L(K<sub>5</sub>) is the complement.</li>
         </ul>
       </div></details>
     </article>
@@ -1201,12 +1201,12 @@
             <li><strong>Check the vertex count.</strong> A cubic graph has n vertices with n at least 4, and \(n \times 3\) must be even. So n is even: 4, 6 or 8.</li>
             <li><strong>Count the edges.</strong> The handshaking lemma (<a class="goto" href="#th-deg">degree sequence note</a>) gives m = 3n/2. So there are 6, 9 and 12 edges.</li>
             <li><strong>Enumerate.</strong> List all graphs with these degrees, and remove those that are isomorphic to one already listed (checked by computer).</li>
-            <li><strong>Connected ones.</strong> There is also a disconnected cubic graph on 8 vertices, two disjoint copies of K(4). The book answer counts the connected graphs only, so the list below has 8 graphs. With 2K(4) included, the total would be 9.</li>
+            <li><strong>Connected ones.</strong> There is also a disconnected cubic graph on 8 vertices, two disjoint copies of K<sub>4</sub>. The book answer counts the connected graphs only, so the list below has 8 graphs. With 2K(4) included, the total would be 9.</li>
           </ol>
         </div>
         <ul class="points">
-          <li><strong>Four vertices:</strong> 1 graph, K(4) (6 edges).</li>
-          <li><strong>Six vertices:</strong> 2 graphs, the triangular prism and K(3,3) (9 edges).</li>
+          <li><strong>Four vertices:</strong> 1 graph, K<sub>4</sub> (6 edges).</li>
+          <li><strong>Six vertices:</strong> 2 graphs, the triangular prism and K<sub>3,3</sub> (9 edges).</li>
           <li><strong>Eight vertices:</strong> 5 connected graphs (12 edges), with the cube Q(3) and the Wagner graph among them. The other three contain triangles.</li>
           <li><strong>Total:</strong> 1 + 2 + 5 = 8 graphs. This matches the book answer.</li>
         </ul>

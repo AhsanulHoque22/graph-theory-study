@@ -57,8 +57,8 @@
     <div class="key-box">
       <h4>What is new on this page</h4>
       <ul>
-        <li><strong>New, study here:</strong> <a class="goto" data-goto="c34">Concept 3.4</a>, <a class="goto" data-goto="q7">Q7</a>, <a class="goto" data-goto="q40">Q40</a>, <a class="goto" data-goto="q49">Q49</a>, <a class="goto" data-goto="ex34">Exercise 3.4(i)</a> and <a class="goto" data-goto="pp17">PP 17</a> and <a class="goto" data-goto="pp18">PP 18</a>.</li>
-        <li><strong>Already covered, only revise:</strong> Concepts 3.1 to 3.3, <a class="goto" data-goto="q8">Q8</a> and <a class="goto" data-goto="q42">Q42</a>. Each one says where you met it.</li>
+        <li><strong>New, study here:</strong> <a class="goto" data-goto="c34">Concept 3.4</a>, <a class="goto" data-goto="q7">Q<sub>7</sub></a>, <a class="goto" data-goto="q40">Q40</a>, <a class="goto" data-goto="q49">Q49</a>, <a class="goto" data-goto="ex34">Exercise 3.4(i)</a> and <a class="goto" data-goto="pp17">PP 17</a> and <a class="goto" data-goto="pp18">PP 18</a>.</li>
+        <li><strong>Already covered, only revise:</strong> Concepts 3.1 to 3.3, <a class="goto" data-goto="q8">Q<sub>8</sub></a> and <a class="goto" data-goto="q42">Q42</a>. Each one says where you met it.</li>
       </ul>
     </div>
     <p class="lede">For each concept, read the background first. Then read the theory and look at the picture.</p>
@@ -123,9 +123,9 @@
       <div class="math">$$2c \ge \tfrac12 (2m) = m$$</div>
       <div class="math">$$c \ge \frac{m}{2}$$</div>
       <p>So the crossing edges form a bipartite subgraph with at least m/2 edges. &#9633;</p>
-      <h4 class="sub-h">Example: K5</h4>
+      <h4 class="sub-h">Example: K<sub>5</sub></h4>
       <ul class="points">
-        <li>K5 has 10 edges. Start with all five vertices in one team: 0 crossing edges.</li>
+        <li>K<sub>5</sub> has 10 edges. Start with all five vertices in one team: 0 crossing edges.</li>
         <li>Move v1. It had 4 own and 0 across, so 4 edges cross.</li>
         <li>Move v2. It had 3 own and 1 across, so 6 edges cross.</li>
         <li>Nobody is unhappy now. 6 is at least 10/2 = 5.</li>
@@ -140,7 +140,7 @@
       </ul>
       <h4 class="sub-h">Can we promise more than half?</h4>
       <ul class="points">
-        <li>Not as a fixed fraction. In K(n) the most crossing edges is ⌊n²/4⌋, out of n(n − 1)/2 edges.</li>
+        <li>Not as a fixed fraction. In K<sub>n</sub> the most crossing edges is ⌊n²/4⌋, out of n(n − 1)/2 edges.</li>
         <li>That fraction gets closer and closer to 1/2 as n grows.</li>
       </ul>
     </article>
@@ -150,14 +150,14 @@
     <h2 id="ex-h">Exercises</h2>
 
     <article class="item" id="q7">
-      <div class="item-head"><h3>van Steen Q7: components that are bipartite <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q7</span></div>
+      <div class="item-head"><h3>van Steen Q<sub>7</sub>: components that are bipartite <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q<sub>7</sub></span></div>
       <div class="statement"><p>Show that if every <strong>component</strong> (connected piece) of a graph is bipartite, then the graph is bipartite.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ol class="steps"><li>Colour each component with black and white. This is possible because each one is bipartite.</li><li>Put all black vertices of all components into A. Put all white vertices into B.</li><li>No edge joins two different components. So no edge joins two vertices of A, or two of B.</li><li>So the whole graph is bipartite.</li></ol><div class="viz" data-viz="s3-q7" data-goto="q7"></div>
       </div></details>
     </article>
     <article class="item" id="q8">
-      <div class="item-head"><h3>van Steen Q8: the complement of a bipartite graph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q8</span></div>
+      <div class="item-head"><h3>van Steen Q<sub>8</sub>: the complement of a bipartite graph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q<sub>8</sub></span></div>
       <p class="uses"><strong>Already covered:</strong> <a class="goto" data-goto="w33">Exercise 1.33</a> shows that the complement of a complete bipartite graph is two complete graphs.</p>
       <div class="statement"><p>Show that the <strong>complement</strong> of a bipartite graph need not be bipartite. The complement has the same vertices, with an edge exactly where G has none.</p></div>
       <details class="solution" open><summary>Solution</summary><div>

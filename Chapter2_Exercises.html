@@ -451,11 +451,11 @@
     </article>
 <article class="item" id="x215">
       <div class="item-head"><h3>Exercise 2.15: Eulerian or semi-Eulerian graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.15s</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Theorem 2.9 says a connected graph is Eulerian if all degrees are even. Corollary 2.11 says it is semi-Eulerian if exactly two degrees are odd.</p><p><strong>Question.</strong> Which of K(5), K(2,3), the cube, the octahedron and the Petersen graph are Eulerian or semi-Eulerian?</p></div>
+      <div class="statement"><p><strong>Problem.</strong> Theorem 2.9 says a connected graph is Eulerian if all degrees are even. Corollary 2.11 says it is semi-Eulerian if exactly two degrees are odd.</p><p><strong>Question.</strong> Which of K<sub>5</sub>, K<sub>2,3</sub>, the cube, the octahedron and the Petersen graph are Eulerian or semi-Eulerian?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>(i) K(5):</strong> every vertex has degree 4, which is even. Eulerian.</li>
-          <li><strong>(ii) K(2,3):</strong> two vertices have degree 3 and three have degree 2. Exactly two odd degrees. Semi-Eulerian.</li>
+          <li><strong>(i) K<sub>5</sub>:</strong> every vertex has degree 4, which is even. Eulerian.</li>
+          <li><strong>(ii) K<sub>2,3</sub>:</strong> two vertices have degree 3 and three have degree 2. Exactly two odd degrees. Semi-Eulerian.</li>
           <li><strong>(iii) The cube:</strong> all eight vertices have degree 3. Eight odd degrees. Neither.</li>
           <li><strong>(iv) The octahedron:</strong> every vertex has degree 4. Eulerian.</li>
           <li><strong>(v) The Petersen graph:</strong> all ten vertices have degree 3. Neither.</li>
@@ -486,13 +486,13 @@
     </article>
 <article class="item" id="x217">
       <div class="item-head"><h3>Exercise 2.17: Eulerian complete, complete bipartite, Platonic, wheel and cube graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.17</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Use Theorem 2.9: the graph is Eulerian when every degree is even.</p><p><strong>Question.</strong> (i) For which n is K(n) Eulerian? (ii) Which K(r,s) are Eulerian? (iii) Which Platonic graphs are Eulerian? (iv) For which n is W(n) Eulerian? (v) For which k is Q(k) Eulerian?</p></div>
+      <div class="statement"><p><strong>Problem.</strong> Use Theorem 2.9: the graph is Eulerian when every degree is even.</p><p><strong>Question.</strong> (i) For which n is K<sub>n</sub> Eulerian? (ii) Which K<sub>r,s</sub> are Eulerian? (iii) Which Platonic graphs are Eulerian? (iv) For which n is W<sub>n</sub> Eulerian? (v) For which k is Q(k) Eulerian?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ul class="points">
-          <li><strong>(i) K(n).</strong> Every vertex has degree \(n-1\). This is even when \(n\) is odd. So K(n) is Eulerian for odd \(n\) and not otherwise (for \(n\ge 3\)).</li>
-          <li><strong>(ii) K(r,s).</strong> Vertices on one side have degree s, and those on the other side have degree r. All degrees are even exactly when r and s are both even.</li>
+          <li><strong>(i) K<sub>n</sub>.</strong> Every vertex has degree \(n-1\). This is even when \(n\) is odd. So K<sub>n</sub> is Eulerian for odd \(n\) and not otherwise (for \(n\ge 3\)).</li>
+          <li><strong>(ii) K<sub>r,s</sub>.</strong> Vertices on one side have degree s, and those on the other side have degree r. All degrees are even exactly when r and s are both even.</li>
           <li><strong>(iii) Platonic graphs.</strong> The tetrahedron (degree 3), the cube (degree 3), the icosahedron (degree 5) and the dodecahedron (degree 3) have odd degrees. The octahedron has degree 4, so it is Eulerian. Only the octahedron is Eulerian.</li>
-          <li><strong>(iv) W(n).</strong> The rim vertices always have degree 3, which is odd. So W(n) is never Eulerian.</li>
+          <li><strong>(iv) W<sub>n</sub>.</strong> The rim vertices always have degree 3, which is odd. So W<sub>n</sub> is never Eulerian.</li>
           <li><strong>(v) Q(k).</strong> Every vertex has degree k. So Q(k) is Eulerian exactly when k is even.</li>
         </ul>
         

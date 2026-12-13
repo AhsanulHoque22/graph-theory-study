@@ -44,7 +44,7 @@
       <table class="grid"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody>
         <tr><td>n, m, k</td><td>Numbers of vertices, edges and components.</td></tr>
         <tr><td>G − e, G \ e</td><td>G with the edge e deleted, and with e contracted.</td></tr>
-        <tr><td>K(n), K(r,s), W(n), N(n), C(n)</td><td>Complete, complete bipartite, wheel, null and cycle graphs.</td></tr>
+        <tr><td>K<sub>n</sub>, K<sub>r,s</sub>, W<sub>n</sub>, N<sub>n</sub>, C<sub>n</sub></td><td>Complete, complete bipartite, wheel, null and cycle graphs.</td></tr>
         <tr><td>γ(G), ξ(G)</td><td>Cycle rank and cutset rank.</td></tr>
         <tr><td>t(G), τ(G)</td><td>Number of spanning trees of G.</td></tr>
       </tbody></table>
@@ -86,12 +86,12 @@
     <article class="concept" id="c3count">
       <h3>Counting labelled trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <details class="background"><summary>Background: same shape, different names</summary><div><p>Give the vertices the names 1, 2, …, n. Two trees are different if some pair of names is joined in one and not in the other.</p></div></details>
-      <ul class="points"><li>With 4 vertices there are two shapes: a path and a star.</li><li>Path: 4!/2 = 12 labellings, since reading it backwards gives the same tree.</li><li>Star: 4 labellings, one for each choice of centre.</li><li>Total: 16 labelled trees.</li></ul><div class="book-def"><p><strong>Corollary 3.4.</strong> The number of spanning trees of K(n) is nⁿ⁻².</p></div><p>Reason: each labelled tree on n vertices is one spanning tree of K(n). The formula nⁿ⁻² itself is Theorem 3.3, which your class left out, so learn only the statement.</p><div class="viz" data-viz="c3-count" data-goto="c3count"></div>
+      <ul class="points"><li>With 4 vertices there are two shapes: a path and a star.</li><li>Path: 4!/2 = 12 labellings, since reading it backwards gives the same tree.</li><li>Star: 4 labellings, one for each choice of centre.</li><li>Total: 16 labelled trees.</li></ul><div class="book-def"><p><strong>Corollary 3.4.</strong> The number of spanning trees of K<sub>n</sub> is nⁿ⁻².</p></div><p>Reason: each labelled tree on n vertices is one spanning tree of K<sub>n</sub>. The formula nⁿ⁻² itself is Theorem 3.3, which your class left out, so learn only the statement.</p><div class="viz" data-viz="c3-count" data-goto="c3count"></div>
     </article>
     <article class="concept" id="c3matrix">
       <h3>Theorem 3.5: the matrix-tree theorem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <details class="background"><summary>Background: a determinant counts trees</summary><div><p>You do not have to draw every spanning tree. A small determinant gives the number.</p></div></details>
-      <div class="book-def"><p><strong>Theorem 3.5.</strong> Let G be a connected simple graph with vertices v1, …, vn. Let M have deg(vi) on the diagonal, −1 where vi and vj are adjacent, and 0 elsewhere. Then the number of spanning trees of G equals any cofactor of M.</p></div><ul class="points"><li><strong>Cofactor</strong>: delete one row and one column with the same number, then take the determinant.</li><li>Wilson gives no proof. Know how to use it.</li></ul><p>For K4 − e, with vertices in the order a, b, c, d (cd missing), delete row and column a:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix}=8$$</div><div class="viz" data-viz="c3-k4e" data-goto="c3matrix"></div>
+      <div class="book-def"><p><strong>Theorem 3.5.</strong> Let G be a connected simple graph with vertices v1, …, vn. Let M have deg(vi) on the diagonal, −1 where vi and vj are adjacent, and 0 elsewhere. Then the number of spanning trees of G equals any cofactor of M.</p></div><ul class="points"><li><strong>Cofactor</strong>: delete one row and one column with the same number, then take the determinant.</li><li>Wilson gives no proof. Know how to use it.</li></ul><p>For K<sub>4</sub> − e, with vertices in the order a, b, c, d (cd missing), delete row and column a:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix}=8$$</div><div class="viz" data-viz="c3-k4e" data-goto="c3matrix"></div>
     </article>
     <article class="concept" id="c3search">
       <h3>Searching trees: BFS and DFS <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
@@ -127,7 +127,7 @@
       <div class="item-head"><h3>Exercise 3.4: trees as bipartite graphs</h3><span class="ref">Wilson 3.4</span></div>
       <div class="statement"><p><strong>Problem.</strong> (i) Prove that every tree is a bipartite graph. (ii) Which trees are complete bipartite graphs?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(i)</strong> A tree has no cycles, so it has no odd cycle. Full answer: <a class="goto" data-goto="ex34">Exercise 3.4(i) in Section 3</a>.</li><li><strong>(ii)</strong> K(r,s) has r + s vertices and rs edges. A tree needs one edge fewer than vertices.</li></ul><div class="math">$$rs=r+s-1 \iff (r-1)(s-1)=0$$</div><p>So r = 1 or s = 1: the trees that are complete bipartite are the <strong>stars</strong> K(1,s).</p><div class="viz" data-viz="c3-star" data-goto="y34"></div>
+        <ul class="points"><li><strong>(i)</strong> A tree has no cycles, so it has no odd cycle. Full answer: <a class="goto" data-goto="ex34">Exercise 3.4(i) in Section 3</a>.</li><li><strong>(ii)</strong> K<sub>r,s</sub> has r + s vertices and rs edges. A tree needs one edge fewer than vertices.</li></ul><div class="math">$$rs=r+s-1 \iff (r-1)(s-1)=0$$</div><p>So r = 1 or s = 1: the trees that are complete bipartite are the <strong>stars</strong> K<sub>1,s</sub>.</p><div class="viz" data-viz="c3-star" data-goto="y34"></div>
       </div></details>
     </article>
     <article class="item" id="y35">
@@ -153,9 +153,9 @@
     </article>
     <article class="item" id="y38">
       <div class="item-head"><h3>Exercise 3.8: cycle and cutset ranks <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.8</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Find the cycle and cutset ranks of (i) K5; (ii) K(3,3); (iii) W5; (iv) N5; (v) the Petersen graph.</p></div>
+      <div class="statement"><p><strong>Problem.</strong> Find the cycle and cutset ranks of (i) K<sub>5</sub>; (ii) K<sub>3,3</sub>; (iii) W<sub>5</sub>; (iv) N<sub>5</sub>; (v) the Petersen graph.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <div class="math">$$\gamma=m-n+k,\qquad \xi=n-k \quad(k=\text{number of components})$$</div><table class="grid"><thead><tr><th scope="col">Graph</th><th scope="col">n</th><th scope="col">m</th><th scope="col">γ (cycle)</th><th scope="col">ξ (cutset)</th></tr></thead><tbody><tr><td>K5</td><td>5</td><td>10</td><td>6</td><td>4</td></tr><tr><td>K(3,3)</td><td>6</td><td>9</td><td>4</td><td>5</td></tr><tr><td>W5</td><td>5</td><td>8</td><td>4</td><td>4</td></tr><tr><td>N5 (5 vertices, no edges)</td><td>5</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Petersen</td><td>10</td><td>15</td><td>6</td><td>9</td></tr></tbody></table><p>N5 has 5 components, so both ranks are 0.</p>
+        <div class="math">$$\gamma=m-n+k,\qquad \xi=n-k \quad(k=\text{number of components})$$</div><table class="grid"><thead><tr><th scope="col">Graph</th><th scope="col">n</th><th scope="col">m</th><th scope="col">γ (cycle)</th><th scope="col">ξ (cutset)</th></tr></thead><tbody><tr><td>K<sub>5</sub></td><td>5</td><td>10</td><td>6</td><td>4</td></tr><tr><td>K<sub>3,3</sub></td><td>6</td><td>9</td><td>4</td><td>5</td></tr><tr><td>W<sub>5</sub></td><td>5</td><td>8</td><td>4</td><td>4</td></tr><tr><td>N<sub>5</sub> (5 vertices, no edges)</td><td>5</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Petersen</td><td>10</td><td>15</td><td>6</td><td>9</td></tr></tbody></table><p>N<sub>5</sub> has 5 components, so both ranks are 0.</p>
       </div></details>
     </article>
     <article class="item" id="y39">
@@ -187,17 +187,17 @@
       </div></details>
     </article>
     <article class="item" id="y318">
-      <div class="item-head"><h3>Exercise 3.18: spanning trees of K(2,s) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.18</span></div>
-      <div class="statement"><p><strong>Problem.</strong> How many spanning trees has K(2,s)?</p></div>
+      <div class="item-head"><h3>Exercise 3.18: spanning trees of K<sub>2,s</sub> <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.18</span></div>
+      <div class="statement"><p><strong>Problem.</strong> How many spanning trees has K<sub>2,s</sub>?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <ol class="steps"><li>Let the two vertices be x and y. The other s vertices are each joined to both.</li><li>A spanning tree has s + 1 edges, so exactly one of the s vertices is joined to both x and y. It links them.</li><li>Choose that vertex: s ways.</li><li>Each other vertex keeps one of its two edges: 2ˢ⁻¹ ways.</li></ol><div class="math">$$t(K_{2,s})=s\cdot 2^{s-1}$$</div><div class="viz" data-viz="c3-k2s" data-goto="y318"></div>
       </div></details>
     </article>
     <article class="item" id="y319">
       <div class="item-head"><h3>Exercise 3.19: deletion and contraction <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.19</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Let t(G) be the number of spanning trees of a connected graph G. (i) Prove that, for any edge e, t(G) = t(G − e) + t(G \ e). (ii) Use this to calculate t(K(2,3)).</p></div>
+      <div class="statement"><p><strong>Problem.</strong> Let t(G) be the number of spanning trees of a connected graph G. (i) Prove that, for any edge e, t(G) = t(G − e) + t(G \ e). (ii) Use this to calculate t(K<sub>2,3</sub>).</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(i)</strong> Every spanning tree either uses e or does not. (Take e not a loop.)</li><li>Trees without e are exactly the spanning trees of G − e.</li><li>Trees with e match the spanning trees of G \ e, by contracting e.</li><li><strong>(ii)</strong> G − xp: p hangs on one edge py. The rest is K(2,2) = C4, with 4 spanning trees. So t = 4.</li><li>G \ xp: the merged vertex w is joined to q, r and y, giving two triangles wqy and wry that share the edge wy. There are 8 spanning trees.</li></ul><div class="math">$$t(K_{2,3})=4+8=12$$</div><div class="viz" data-viz="c3-dc" data-goto="y319"></div>
+        <ul class="points"><li><strong>(i)</strong> Every spanning tree either uses e or does not. (Take e not a loop.)</li><li>Trees without e are exactly the spanning trees of G − e.</li><li>Trees with e match the spanning trees of G \ e, by contracting e.</li><li><strong>(ii)</strong> G − xp: p hangs on one edge py. The rest is K<sub>2,2</sub> = C<sub>4</sub>, with 4 spanning trees. So t = 4.</li><li>G \ xp: the merged vertex w is joined to q, r and y, giving two triangles wqy and wry that share the edge wy. There are 8 spanning trees.</li></ul><div class="math">$$t(K_{2,3})=4+8=12$$</div><div class="viz" data-viz="c3-dc" data-goto="y319"></div>
       </div></details>
     </article>
     <article class="item" id="y325">
@@ -306,7 +306,7 @@
       <div class="item-head"><h3>van Steen Q132: a tree whose complement is a tree</h3><span class="ref">van Steen Q132</span></div>
       <div class="statement"><p><strong>Problem.</strong> If both G and its complement are trees, how many edges does G have?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>The two trees have n − 1 edges each, and together they form K(n).</li><li>So 2(n − 1) = n(n − 1)/2, which gives n = 4 (or the trivial case n = 1).</li><li><strong>G has 3 edges.</strong> The path on 4 vertices works: its complement is again a path.</li><li>Van Steen Q133 (edges of a forest) is <a class="goto" data-goto="r41"></a>. Van Steen Q144 (the centre of a tree) is <a class="goto" data-goto="y310"></a>.</li></ul><div class="viz" data-viz="c3-p4" data-goto="vq132"></div>
+        <ul class="points"><li>The two trees have n − 1 edges each, and together they form K<sub>n</sub>.</li><li>So 2(n − 1) = n(n − 1)/2, which gives n = 4 (or the trivial case n = 1).</li><li><strong>G has 3 edges.</strong> The path on 4 vertices works: its complement is again a path.</li><li>Van Steen Q133 (edges of a forest) is <a class="goto" data-goto="r41"></a>. Van Steen Q144 (the centre of a tree) is <a class="goto" data-goto="y310"></a>.</li></ul><div class="viz" data-viz="c3-p4" data-goto="vq132"></div>
       </div></details>
     </article>
     <article class="item" id="r41">
@@ -339,7 +339,7 @@
     </article>
     <article class="item" id="nx4">
       <div class="item-head"><h3>NX Section 4: trees and connectivity, "Try it yourself"</h3><span class="ref">NX, Section 4</span></div>
-      <div class="statement"><p><strong>Problem.</strong> (a) Sort the 1296 labelled trees on six vertices by degree sequence. How many are paths? (b) Compute τ(K(3,3)) and τ(K(3,4)) and compare with rˢ⁻¹sʳ⁻¹. (c) Compute τ(K(n) − e) for n = 4, …, 7 and compare with (n − 2)nⁿ⁻³. What fraction of the spanning trees of K(n) contain a given edge? (d) Delete the edge 01 from the Petersen graph. Is there a bridge? What is the edge connectivity? How many edge-disjoint paths join 0 and 1 in the Petersen graph itself?</p><p>τ(G) is the number of spanning trees of G.</p></div>
+      <div class="statement"><p><strong>Problem.</strong> (a) Sort the 1296 labelled trees on six vertices by degree sequence. How many are paths? (b) Compute τ(K<sub>3,3</sub>) and τ(K<sub>3,4</sub>) and compare with rˢ⁻¹sʳ⁻¹. (c) Compute τ(K<sub>n</sub> − e) for n = 4, …, 7 and compare with (n − 2)nⁿ⁻³. What fraction of the spanning trees of K<sub>n</sub> contain a given edge? (d) Delete the edge 01 from the Petersen graph. Is there a bridge? What is the edge connectivity? How many edge-disjoint paths join 0 and 1 in the Petersen graph itself?</p><p>τ(G) is the number of spanning trees of G.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <p><strong>(a)</strong></p><table class="grid"><thead><tr><th scope="col">Degrees</th><th scope="col">Trees</th></tr></thead><tbody><tr><td>5,1,1,1,1,1 (star)</td><td>6</td></tr><tr><td>4,2,1,1,1,1</td><td>120</td></tr><tr><td>3,3,1,1,1,1</td><td>90</td></tr><tr><td>3,2,2,1,1,1</td><td>720</td></tr><tr><td>2,2,2,2,1,1 (path)</td><td>360</td></tr></tbody></table><p>The total is 1296. There are 6!/2 = 360 paths.</p><p><strong>(b)</strong></p><div class="math">$$\tau(K_{3,3})=81=3^2\cdot 3^2,\qquad \tau(K_{3,4})=432=3^3\cdot 4^2$$</div><p><strong>(c)</strong> The values for n = 4 to 7 are 8, 75, 864 and 12005, matching the formula. So the fraction of trees that contain a given edge is:</p><div class="math">$$1-\frac{(n-2)n^{n-3}}{n^{n-2}}=\frac{2}{n}$$</div><ul class="points"><li><strong>(d)</strong> No bridge appears.</li><li>The edge connectivity drops from 3 to 2: vertices 0 and 1 now have degree 2.</li><li>In the Petersen graph itself there are 3 edge-disjoint paths from 0 to 1.</li></ul>
       </div></details>
@@ -355,7 +355,7 @@
       <div class="item-head"><h3>NX Problem C1: a cut vertex</h3><span class="ref">NX, Problem C1</span></div>
       <div class="statement"><p><strong>Problem.</strong> A function g(G, v) deletes v from a copy of G and returns True when the number of components goes up. (a) Name the property of v that g tests, define it, and compare with a bridge. (b) Let G be a tree with n ≥ 3 vertices. Prove that deleting a vertex of degree d leaves exactly d components, and say for which v g returns True. (c) Give a connected graph with 7 vertices for which g is False everywhere.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(a)</strong> g returns True exactly when v is a <strong>cut vertex</strong>: G − v has more components than G. A bridge is the same idea for an edge.</li><li><strong>(b)</strong> Each of the d neighbours lies in its own component: two in one component would give a second path between them, avoiding v, and a cycle. Every other vertex reaches v through one of the neighbours. So there are exactly d components. g is True when d ≥ 2, that is, for every vertex that is not a leaf.</li><li><strong>(c)</strong> The cycle C7.</li></ul><div class="viz" data-viz="c3-c7" data-goto="nxc1"></div>
+        <ul class="points"><li><strong>(a)</strong> g returns True exactly when v is a <strong>cut vertex</strong>: G − v has more components than G. A bridge is the same idea for an edge.</li><li><strong>(b)</strong> Each of the d neighbours lies in its own component: two in one component would give a second path between them, avoiding v, and a cycle. Every other vertex reaches v through one of the neighbours. So there are exactly d components. g is True when d ≥ 2, that is, for every vertex that is not a leaf.</li><li><strong>(c)</strong> The cycle C<sub>7</sub>.</li></ul><div class="viz" data-viz="c3-c7" data-goto="nxc1"></div>
       </div></details>
     </article>
     <article class="item" id="nxc3">
@@ -394,7 +394,7 @@
       <div class="item-head"><h3>PP 37: a faulty induction</h3><span class="ref">Outline, Section 7</span></div>
       <div class="statement"><p><strong>Problem.</strong> What is wrong with this "proof" that every tree with n vertices has a path of length n − 1? Basis: one vertex, path of length 0. Step: a tree with n vertices has such a path ending at u; add a new vertex v and the edge uv; the new tree has n + 1 vertices and a path of length n.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>The statement is <strong>false</strong>: the star K(1,3) has 4 vertices but its longest path has length 2.</li><li>The step builds only some trees: it attaches v to the end u of the long path.</li><li>An induction must start with <strong>any</strong> tree on n + 1 vertices. Remove a leaf, use the hypothesis, and put it back. The leaf need not be next to an end of the path.</li></ul><div class="viz" data-viz="c3-k13" data-goto="pp37"></div>
+        <ul class="points"><li>The statement is <strong>false</strong>: the star K<sub>1,3</sub> has 4 vertices but its longest path has length 2.</li><li>The step builds only some trees: it attaches v to the end u of the long path.</li><li>An induction must start with <strong>any</strong> tree on n + 1 vertices. Remove a leaf, use the hypothesis, and put it back. The leaf need not be next to an end of the path.</li></ul><div class="viz" data-viz="c3-k13" data-goto="pp37"></div>
       </div></details>
     </article>
     <article class="item" id="pp38">
@@ -408,19 +408,19 @@
       <div class="item-head"><h3>PP 39: complete bipartite trees</h3><span class="ref">Outline, Section 7</span></div>
       <div class="statement"><p><strong>Problem.</strong> Find a necessary and sufficient condition for a tree to be a complete bipartite graph. Prove your answer.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>Answer:</strong> the tree is a star K(1,n−1), with n ≥ 2. The proof is <a class="goto" data-goto="y34">Exercise 3.4</a>, part (ii).</p><div class="viz" data-viz="c3-star" data-goto="pp39"></div>
+        <p><strong>Answer:</strong> the tree is a star K<sub>1,n−1</sub>, with n ≥ 2. The proof is <a class="goto" data-goto="y34">Exercise 3.4</a>, part (ii).</p><div class="viz" data-viz="c3-star" data-goto="pp39"></div>
       </div></details>
     </article>
     <article class="item" id="pp40">
       <div class="item-head"><h3>PP 40: counting labelled trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 7</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Cayley's formula says there are \(n^{n-2}\) labelled trees on {1, 2, …, n}. (a) Check it for n = 4 by sorting the trees by shape. (b) Do the same for n = 5. (c) How many spanning trees does K6 have? How many of them are paths?</p></div>
+      <div class="statement"><p><strong>Problem.</strong> Cayley's formula says there are \(n^{n-2}\) labelled trees on {1, 2, …, n}. (a) Check it for n = 4 by sorting the trees by shape. (b) Do the same for n = 5. (c) How many spanning trees does K<sub>6</sub> have? How many of them are paths?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(a)</strong> Path: 4!/2 = 12. Star: 4. Total \(16=4^{2}\).</li><li><strong>(b)</strong> Path 60, fork 60, star 5. Total \(125=5^{3}\). The counting is shown in <a class="goto" data-goto="y312"></a>.</li><li><strong>(c)</strong> A spanning tree of K6 is a labelled tree on 6 vertices: \(6^{4}=1296\). The paths number 6!/2 = 360.</li></ul><div class="viz" data-viz="c3-count" data-goto="pp40"></div>
+        <ul class="points"><li><strong>(a)</strong> Path: 4!/2 = 12. Star: 4. Total \(16=4^{2}\).</li><li><strong>(b)</strong> Path 60, fork 60, star 5. Total \(125=5^{3}\). The counting is shown in <a class="goto" data-goto="y312"></a>.</li><li><strong>(c)</strong> A spanning tree of K<sub>6</sub> is a labelled tree on 6 vertices: \(6^{4}=1296\). The paths number 6!/2 = 360.</li></ul><div class="viz" data-viz="c3-count" data-goto="pp40"></div>
       </div></details>
     </article>
     <article class="item" id="pp41">
       <div class="item-head"><h3>PP 41: counting spanning trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 7</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Use the matrix-tree theorem to count the spanning trees of (a) K4, (b) K4 − e, (c) K(2,3). L = D − A is the matrix of <a class="goto" data-goto="c3matrix">Theorem 3.5</a>.</p></div>
+      <div class="statement"><p><strong>Problem.</strong> Use the matrix-tree theorem to count the spanning trees of (a) K<sub>4</sub>, (b) K<sub>4</sub> − e, (c) K<sub>2,3</sub>. L = D − A is the matrix of <a class="goto" data-goto="c3matrix">Theorem 3.5</a>.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
         <p><strong>(a)</strong> Delete one row and column of L:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&3&-1\\-1&-1&3\end{pmatrix}=16=4^{2}$$</div><p><strong>(b)</strong> Order a, b, c, d with cd missing. Delete row and column a:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1\\-1&2&0\\-1&0&2\end{pmatrix}=8$$</div><p>Check by hand: 10 triples of the 5 edges, minus the 2 triangles, gives 8.</p><p><strong>(c)</strong> Delete the row and column of x. The order is y, p, q, r:</p><div class="math">$$\det\begin{pmatrix}3&-1&-1&-1\\-1&2&0&0\\-1&0&2&0\\-1&0&0&2\end{pmatrix}=12$$</div><div class="viz" data-viz="c3-k4e" data-goto="pp41"></div>
       </div></details>
