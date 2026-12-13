@@ -810,36 +810,6 @@
         <div class="viz" data-viz="ch2turan"></div>
       </div></details>
     </article>
-<article class="item" id="x245">
-      <div class="item-head"><h3>Exercise 2.45: walks and triangles in the adjacency matrix</h3><span class="ref">Wilson 2.45</span></div>
-      <div class="statement"><p><strong>Problem.</strong> G is a connected graph with vertices v<sub>1</sub>, ..., v<sub>n</sub>, m edges and t triangles. A is its adjacency matrix. A walk of length k uses k edges one after another. It may repeat vertices.</p><p><strong>Question.</strong> (i) Prove that the number of walks of length 2 from v<sub>i</sub> to v<sub>j</sub> is the (i,j) entry of A<sup>2</sup>. Deduce that 2m is the sum of the diagonal entries of A<sup>2</sup>. (ii) Do the same for walks of length 3, and deduce that 6t is the sum of the diagonal entries of A<sup>3</sup>.</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points">
-          <li><strong>(i) Walks of length 2.</strong> A walk from v<sub>i</sub> to v<sub>j</sub> of length 2 is v<sub>i</sub>, v<sub>k</sub>, v<sub>j</sub>. It exists exactly when v<sub>k</sub> is adjacent to both. Counting over k gives the number of such walks:</li>
-        </ul>
-        <div class="math">$$\sum_{k} A_{ik}A_{kj} = (A^2)_{ij}$$</div>
-        <ul class="points">
-          <li><strong>Diagonal.</strong> The diagonal entry
-          <div class="math">$$(A^2)_{ii}$$</div>
-          counts walks v<sub>i</sub>, v<sub>k</sub>, v<sub>i</sub>. There is one for each neighbour of v<sub>i</sub>, so it equals
-          <div class="math">$$\deg(v_i)$$</div>
-          By the handshaking lemma:</li>
-        </ul>
-        <div class="math">$$\sum_i (A^2)_{ii} = \sum_i \deg(v_i) = 2m$$</div>
-        <ul class="points">
-          <li><strong>(ii) Walks of length 3.</strong> A walk v<sub>i</sub>, v<sub>a</sub>, v<sub>b</sub>, v<sub>j</sub> is counted by
-          <div class="math">$$A_{ia}A_{ab}A_{bj}$$</div>
-          Summing over a and b gives
-          <div class="math">$$(A^3)_{ij}$$</div>
-          the number of walks of length 3 from v<sub>i</sub> to v<sub>j</sub>.</li>
-          <li><strong>Diagonal.</strong> A closed walk v<sub>i</sub>, v<sub>a</sub>, v<sub>b</sub>, v<sub>i</sub> has three different vertices, because there are no loops. So it goes once round a triangle through v<sub>i</sub>. Each triangle through v<sub>i</sub> gives two such walks, one in each direction. So
-          <div class="math">$$(A^3)_{ii} = 2\times(\text{number of triangles through } v_i)$$</div></li>
-          <li><strong>Sum.</strong> Each triangle has 3 vertices, so it is counted 3 times in the sum, and each count is doubled:</li>
-        </ul>
-        <div class="math">$$\sum_i (A^3)_{ii} = 2 \cdot 3t = 6t$$</div>
-        <div class="viz" data-viz="ch2walks"></div>
-      </div></details>
-    </article>
     <article class="item" id="x242">
       <div class="item-head"><h3>Exercise 2.42: travelling salesman problem for Figure 2.46 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Solve the travelling salesman problem for the weighted graph of Figure 2.46.</p></div>

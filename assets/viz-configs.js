@@ -2650,18 +2650,6 @@ window.VIZ_CONFIGS["ex132_8"] = {"kind": "graph", "label": "Cubic graph 8: an 8-
       { show: allK, hl: ['a1b1'], hn: { a1: 'c1', b1: 'c2' }, text: 'Put back u and v: 4 + deg(u) + deg(v) - 1 = 4 + 6 - 1 = 9 = 3^2. The bound k^2 holds, and K(3,3) reaches it.' }
     ] };
 
-  // Exercise 2.45: K4, with walks of length 2 and 3 through vertex 1
-  var kp = { '1': [60, 40], '2': [320, 40], '3': [320, 200], '4': [60, 200] };
-  var kn = Object.keys(kp).map(function (k) { return { id: 'j' + k, x: kp[k][0], y: kp[k][1], label: k }; });
-  var ke = [['1','2'],['1','3'],['1','4'],['2','3'],['2','4'],['3','4']].map(function (p) { return { id: 'j' + p[0] + p[1], a: 'j' + p[0], b: 'j' + p[1] }; });
-  var allJ = ke.map(function (e) { return e.id; });
-  C['ch2walks'] = { kind: 'graph', label: 'K4: walks of length 2 and 3', w: 380, h: 240, r: 16, nodes: kn, edges: ke,
-    steps: [
-      { show: allJ, hl: [], hn: { j1: 'c1' }, text: 'K4: 4 vertices, every pair joined, so 6 edges and every vertex has degree 3. Walks of length 2 from 1 back to 1 are 1, k, 1 for k = 2, 3, 4. There are 3 = deg(1) = (A^2)_11.' },
-      { show: allJ, hl: ['j12','j23','j13'], hn: { j1: 'c1', j2: 'c2', j3: 'c2' }, text: 'Walks of length 3 from 1 back to 1: the walk 1, 2, 3, 1 uses triangle 1-2-3. The walk 1, 3, 2, 1 uses the same triangle in reverse. Both are counted in (A^3)_11.' },
-      { show: allJ, hl: ['j12','j24','j14'], hn: { j1: 'c1', j2: 'c2', j4: 'c2' }, text: 'Another triangle through 1 is 1-2-4. Each triangle through 1 gives 2 closed walks. The triangles through 1 are 1-2-3, 1-2-4 and 1-3-4, so (A^3)_11 = 2 x 3 = 6.' },
-      { show: allJ, hl: [], hn: {}, text: 'Every vertex has the same count, 6, so the diagonal of A^3 sums to 4 x 6 = 24. There are t = 4 triangles, and 6t = 24. This matches part (ii).' }
-    ] };
 })();
 
 /* ================= My doubts, Chapter 1: Havel-Hakimi step 3 ================= */
