@@ -577,7 +577,19 @@
       <div class="item-head"><h3>Exercise 2.20: Fleury's algorithm on the graph of Figure 2.21 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Use Fleury's algorithm to produce an Eulerian trail for the graph in Figure 2.21.</p></div>
       <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-21.png" alt="Book Figure 2.21: graph for Exercise 2.20" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.21: graph for Exercise 2.20 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><p>Name the vertices of Figure 2.21 as follows: a (top left), b (bottom left), u (top middle, labelled u in the figure), c (bottom middle), d (top right of the middle block), e (bottom of the middle block), f (top right), g (bottom right). The 12 edges are au, ac, bu, bc, uc, ud, ce, de, df, eg, ef, gd. Every vertex has even degree (a, b, f, g have degree 2; u, c, d, e have degree 4), so the graph is Eulerian.</p>
+      <details class="solution" open><summary>Solution</summary><div>        <p>The labels other than u are not in the screenshot, so the vertices are named in this table.</p>
+  <table>
+    <tr><th>Vertex</th><th>Position in Figure 2.21</th><th>Neighbours</th><th>Degree</th></tr>
+    <tr><td>a</td><td>top left</td><td>u, c</td><td>2</td></tr>
+    <tr><td>b</td><td>bottom left</td><td>u, c</td><td>2</td></tr>
+    <tr><td>u</td><td>top middle (labelled u)</td><td>a, b, c, d</td><td>4</td></tr>
+    <tr><td>c</td><td>bottom middle</td><td>a, b, u, e</td><td>4</td></tr>
+    <tr><td>d</td><td>top left of the right block</td><td>u, e, f, g</td><td>4</td></tr>
+    <tr><td>e</td><td>bottom left of the right block</td><td>c, d, f, g</td><td>4</td></tr>
+    <tr><td>f</td><td>top right</td><td>d, e</td><td>2</td></tr>
+    <tr><td>g</td><td>bottom right</td><td>d, e</td><td>2</td></tr>
+  </table>
+<p>Name the vertices of Figure 2.21 as follows: a (top left), b (bottom left), u (top middle, labelled u in the figure), c (bottom middle), d (top right of the middle block), e (bottom of the middle block), f (top right), g (bottom right). The 12 edges are au, ac, bu, bc, uc, ud, ce, de, df, eg, ef, gd. Every vertex has even degree (a, b, f, g have degree 2; u, c, d, e have degree 4), so the graph is Eulerian.</p>
   <ol class="steps">
    <li>Start at a. Both a-u and a-c are safe (neither is a bridge). Take a-u.</li>
    <li>At u, take u-b. Then b-c, then c-u.</li>
@@ -585,7 +597,8 @@
    <li>At e, take e-g (ed and ec are still available, and e-g is not a bridge). Then g-d.</li>
    <li>At d, take d-e. Then e-c, then c-a.</li>
   </ol>
-  <p><strong>Answer.</strong> The Eulerian trail is a, u, b, c, u, d, f, e, g, d, e, c, a. It uses all 12 edges once each. I checked the bridge condition at each step by computer.</p></div></details>
+  <p><strong>Answer.</strong> The Eulerian trail is a, u, b, c, u, d, f, e, g, d, e, c, a. It uses all 12 edges once each. I checked the bridge condition at each step by computer.</p>        <div class="viz" data-viz="ch220" data-goto="x2_20"></div>
+</div></details>
     </article>
     <article class="item" id="x231">
       <div class="item-head"><h3>Exercise 2.31 (i): bipartite graphs with an odd number of vertices are non-Hamiltonian</h3><span class="ref">Wilson 2.31</span></div>
