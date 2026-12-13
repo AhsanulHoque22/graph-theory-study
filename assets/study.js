@@ -83,8 +83,6 @@
     /* section 9, and the earlier items it links to */
     q98: { s: 9, label: 'van Steen Q98' },
     q106: { s: 9, label: 'van Steen Q106' },
-    pp51: { s: 9, label: 'PP 51' },
-    pp52: { s: 9, label: 'PP 52' },
     pp53: { s: 9, label: 'PP 53' },
     p18a: { s: 9, label: '2018 B-1(a)' },
     p18b: { s: 9, label: '2018 A-2' },

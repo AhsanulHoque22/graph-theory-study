@@ -89,21 +89,6 @@
 
   <section class="part" id="outline" aria-labelledby="outline-h">
     <h2 id="outline-h">Outline problems</h2>
-    <article class="item" id="pp51">
-      <div class="item-head"><h3>PP 51: Hamiltonian cycles in K(n) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
-      <div class="statement"><p>Let n ≥ 3.</p><ul class="points"><li>(a) How many Hamiltonian cycles does K(n) have?</li><li>(b) Show that K(n) has at most ⌊(n − 1)/2⌋ edge-disjoint Hamiltonian cycles.</li><li>(c) Show that this number is attained.</li></ul></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>(a)</strong> Fix a start. Order the other vertices in (n − 1)! ways. Each cycle appears twice, once in each direction.</p><div class="math">$$\frac{(n-1)!}{2}$$</div><p><strong>(b)</strong> Each cycle uses 2 edges at a vertex v. The cycles share no edge, and v has n − 1 edges. So there are at most ⌊(n − 1)/2⌋ cycles.</p><p><strong>(c) n odd, n = 2m + 1.</strong></p><ol class="steps"><li>Put 2m vertices 0, 1, …, 2m − 1 on a circle and one vertex ∞ in the centre.</li><li>Cycle 1: ∞, 0, 1, −1, 2, −2, …, m, ∞. Numbers are counted mod 2m.</li><li>Turn it by 1, 2, …, m − 1 steps. This gives m cycles.</li><li>An edge between circle vertices x and y has the sum x + y. Cycle 1 uses only sums 1 and 0. Turning by j gives sums 1 + 2j and 2j. These are all different for j from 0 to m − 1.</li><li>The edges at ∞ go to j and m + j, which are also all different. So no edge is used twice.</li></ol><div class="viz" data-viz="s9-pp51" data-goto="pp51"></div><p><strong>n even, n = 2m + 2.</strong></p><ol class="steps"><li>Build the m cycles for K(2m + 1) as above, and add a new vertex t.</li><li>Each cycle contains one diameter of the circle (two opposite vertices a and b). The m diameters share no vertex.</li><li>In each cycle, replace the edge ab by the two edges at, tb.</li><li>This gives m = ⌊(n − 1)/2⌋ edge-disjoint Hamiltonian cycles.</li></ol>
-      </div></details>
-    </article>
-    <article class="item" id="pp52">
-      <div class="item-head"><h3>PP 52: degrees at least (n − 1)/2 give a Hamiltonian path <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
-      <div class="statement"><p>Let G have n vertices, each of degree at least (n − 1)/2. Prove that G has a Hamiltonian path.</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>Dirac’s theorem</strong> (used here): a simple graph with n ≥ 3 vertices, in which every degree is at least n/2, is Hamiltonian.</p>
-        <ol class="steps"><li>If n = 1 there is nothing to prove. Take n ≥ 2.</li><li>Add a new vertex w joined to every vertex of G. The new graph has n + 1 vertices.</li><li>Each old degree grows by 1, so it is at least (n + 1)/2. The degree of w is n, which is also at least (n + 1)/2.</li><li>By Dirac, the new graph has a Hamiltonian cycle.</li><li>Delete w from the cycle. What is left is a Hamiltonian path of G.</li></ol><div class="viz" data-viz="s9-pp52" data-goto="pp52"></div>
-      </div></details>
-    </article>
     <article class="item" id="pp53">
       <div class="item-head"><h3>PP 53: diameter, girth and circumference <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
       <div class="statement"><p>Find the diameter, girth and circumference of K(n) (n ≥ 3), K(r,s) (2 ≤ r ≤ s), Q3, the wheel W(n) (n ≥ 4) and the Petersen graph.</p><ul class="points"><li><strong>Diameter:</strong> the largest distance between two vertices.</li><li><strong>Girth:</strong> the length of a shortest cycle.</li><li><strong>Circumference:</strong> the length of a longest cycle.</li></ul></div>
