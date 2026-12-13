@@ -106,6 +106,7 @@
       <h4 class="sub-h">Proof, step 2: at least half the edges now cross</h4>
       <p>When the moving stops, no vertex is unhappy. So for every vertex v:</p>
       <div class="math">$$\text{across}(v) \ge \tfrac12 \deg(v)$$</div>
+      <p>Why?<a class="doubt-cite" href="#doubt-across" data-tip="Why is across(v) at least half of deg(v)?" aria-label="Doubt 2: why is across at least half the degree">D2</a></p>
       <p>Add this over all vertices:</p>
       <div class="math">$$\sum_v \text{across}(v) \ge \tfrac12 \sum_v \deg(v)$$</div>
       <p>Each crossing edge is counted twice on the left, once at each end. The degrees add up to 2m (handshaking lemma). So, if c is the number of crossing edges:</p>
@@ -226,6 +227,14 @@
       <p><strong>Question:</strong> Elaborate on “Every graph has a large bipartite part”.</p>
       <p><strong>Answer:</strong></p>
       <ul class="points"><li>Split the vertices into two teams and keep only the edges between them.</li><li>Move any vertex that has more neighbours in its own team. Each move adds a crossing edge, so this stops.</li><li>Then every vertex has at least half of its edges across, so at least m/2 edges cross.</li><li>The full proof is in <a class="goto" data-goto="c34">Concept 3.4</a>.</li></ul>
+    </article>
+    <article class="entry" id="doubt-across">
+      <h3>D2 · Why is across(v) at least half of deg(v)?</h3>
+      <p><strong>Question:</strong> When the moving stops, why is across(v) at least half of deg(v) for every vertex v?</p>
+      <p><strong>Answer:</strong></p>
+      <ul class="points"><li>Every neighbour of v is in its own team or across.</li><li>v is not unhappy, so own is not more than across.</li><li>The bigger part of a total is at least half of it.</li></ul>
+      <div class="math">$$\deg(v)=\text{own}(v)+\text{across}(v)\le 2\,\text{across}(v)$$</div>
+      <div class="viz" data-viz="s3-across" data-goto="c34"></div>
     </article>
   </section>
 
