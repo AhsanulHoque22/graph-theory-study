@@ -826,24 +826,39 @@
       <div class="item-head"><h3>Exercise 2.43: Hamiltonian cycle of greatest weight <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
       <div class="statement"><p><strong>Problem.</strong> Find the Hamiltonian cycle of greatest weight in the graph of Figure 2.41.</p></div>
       <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-41.png" alt="Book Figure 2.41: weighted graph for Exercise 2.43" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.41: weighted graph for Exercise 2.43 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.41 is a complete graph on A, B, C, D, E with weights AB 2, AC 8, AD 4, AE 6, BC 7, BD 3, BE 6, CD 9, CE 8, DE 5. Its 12 Hamiltonian cycles have these totals (computed by computer). The two cycles of total 32 are the greatest.</p>
-  <table class="grid"><thead><tr><th scope="col">Cycle</th><th scope="col">Weight</th></tr></thead><tbody>
-   <tr><td>A-C-D-B-E-A</td><td>32</td></tr>
-   <tr><td>A-D-C-B-E-A</td><td>32</td></tr>
-   <tr><td>A-B-D-C-E-A</td><td>28</td></tr>
-   <tr><td>A-D-B-C-E-A</td><td>28</td></tr>
-   <tr><td>A-B-C-D-E-A</td><td>29</td></tr>
-   <tr><td>A-B-E-C-D-A</td><td>29</td></tr>
-   <tr><td>A-C-B-D-E-A</td><td>29</td></tr>
-   <tr><td>A-C-E-B-D-A</td><td>29</td></tr>
-   <tr><td>A-B-C-E-D-A</td><td>26</td></tr>
-   <tr><td>A-B-D-E-C-A</td><td>26</td></tr>
-   <tr><td>A-B-E-D-C-A</td><td>30</td></tr>
-   <tr><td>A-C-B-E-D-A</td><td>30</td></tr>
-  </tbody></table>
-  <p><strong>Answer.</strong> The greatest weight is 32, attained by A-C-D-B-E-A and by A-D-C-B-E-A. Their weights are:</p>
-  <div class="math">$$8+9+3+6+6=32$$</div>
-  <div class="math">$$4+9+7+6+6=32$$</div></div></details>
+      <details class="solution" open><summary>Solution</summary><div>
+        <h4 class="sub-h">Solution: Find the Hamiltonian cycle of greatest weight</h4>
+        <p><strong>Step 1: Identify the vertices and edge weights.</strong></p>
+        <p>The graph has five vertices: \(A,B,C,D,E\).</p>
+        <p>A Hamiltonian cycle must:</p>
+        <ul class="points">
+          <li>Visit every vertex exactly once.</li>
+          <li>Return to the starting vertex.</li>
+          <li>Have a total weight equal to the sum of its edge weights.</li>
+        </ul>
+        <p><strong>Step 2: Find the possible Hamiltonian cycles.</strong></p>
+        <p>Since the graph has 5 vertices, we can fix \(A\) as the starting vertex and examine the possible cycles.</p>
+        <p>For example:</p>
+        <div class="math">$$A\to E\to B\to D\to C\to A$$</div>
+        <p>Its total weight is:</p>
+        <div class="math">$$\begin{aligned}W &= AE+EB+BD+DC+CA\\ &= 6+6+3+9+8\\ &= 32\end{aligned}$$</div>
+        <p><strong>Step 3: Compare with other high-weight cycles.</strong></p>
+        <table class="grid"><thead><tr><th scope="col">Hamiltonian cycle</th><th scope="col" style="text-align:right">Total weight</th></tr></thead><tbody>
+          <tr><td>A → E → B → D → C → A</td><td style="text-align:right"><strong>32</strong></td></tr>
+          <tr><td>A → E → B → C → D → A</td><td style="text-align:right"><strong>32</strong></td></tr>
+          <tr><td>A → D → E → B → C → A</td><td style="text-align:right">30</td></tr>
+          <tr><td>A → C → D → E → B → A</td><td style="text-align:right">30</td></tr>
+          <tr><td>A → E → D → C → B → A</td><td style="text-align:right">29</td></tr>
+        </tbody></table>
+        <p>Checking all possible Hamiltonian cycles gives a maximum weight of 32.</p>
+        <p><strong>Step 4: Final answer</strong></p>
+        <p><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent-light);color:var(--accent);font-weight:600;font-size:var(--step-small)">Maximum weight = 32</span></p>
+        <p>One Hamiltonian cycle of greatest weight is:</p>
+        <div class="math">$$\boxed{A\to E\to B\to D\to C\to A}$$</div>
+        <p>Its total weight is:</p>
+        <div class="math">$$\boxed{6+6+3+9+8=32}$$</div>
+        <p><strong>Note:</strong> There are multiple Hamiltonian cycles with the same maximum weight of 32. Any one of them is a correct answer.</p>
+      </div></details>
     </article>
   </section>
 
