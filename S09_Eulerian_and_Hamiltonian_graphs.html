@@ -24,11 +24,12 @@
     <h1>Section 9: Eulerian and Hamiltonian graphs</h1>
     <p class="muted">Outline problems <a class="goto" data-goto="pp51">PP 51</a> to 53. PP 49 and 50 are on the Chapter 2 page.</p>
     <p>This page holds only what Section 2 and the Chapter 2 page do not already cover. The list of covered items comes first.</p>
+    <p>A <strong>Hamiltonian cycle</strong> visits every vertex exactly once and returns to the start. A graph with one is <strong>Hamiltonian</strong>. A graph with only a path through every vertex is <strong>semi-Hamiltonian</strong>.</p>
   </header>
 <p class="gl-legend"><span class="gl-mark">Not in guideline</span> marks material outside the exam guideline. The guideline has no Eulerian or Hamiltonian topic, so this whole section is marked.</p>
 
   <nav class="index" aria-label="Parts of this section">
-    <a href="#concepts">Concepts</a>
+    <a href="#concepts">Already covered</a>
     <a href="#exercises">Exercises</a>
     <a href="#outline">Outline problems</a>
     <a href="#past">2018 paper</a>
@@ -53,7 +54,7 @@
   </section>
 
   <section class="part" id="concepts" aria-labelledby="concepts-h">
-    <h2 id="concepts-h">Concepts and theory</h2>
+    <h2 id="concepts-h">Already covered</h2>
     <article class="concept" id="s9-links">
       <h3>Already covered: study these on the earlier pages</h3>
       <ul class="points">
@@ -62,40 +63,14 @@
         <li><a class="goto" data-goto="x215">Exercise 2.15</a>, <a class="goto" data-goto="x216">Exercise 2.16</a>, <a class="goto" data-goto="x219">Exercise 2.19</a></li>
         <li><a class="goto" data-goto="x217">Exercise 2.17</a>: when is K(n) Eulerian. This is van Steen Q103.</li>
         <li><a class="goto" data-goto="x2_20">Exercise 2.20</a>: Fleury's algorithm</li>
-        <li><a class="goto" data-goto="x231">Exercise 2.31(i)</a>, <a class="goto" data-goto="x242">Exercise 2.42</a>, <a class="goto" data-goto="x243">Exercise 2.43</a></li>
+        <li><a class="goto" data-goto="x242">Exercise 2.42</a>, <a class="goto" data-goto="x243">Exercise 2.43</a></li>
         <li><a class="goto" data-goto="pp49">PP 49</a> and <a class="goto" data-goto="pp50">PP 50</a></li>
       </ul>
-    </article>
-    <article class="concept" id="c91">
-      <h3>9.1 Hamiltonian graphs: the theorems of Ore and Dirac <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
-      <details class="background"><summary>Background: visit every vertex once</summary><div><p>An Eulerian trail uses every <strong>edge</strong> once. A Hamiltonian cycle visits every <strong>vertex</strong> once. There is no easy test for Hamiltonian graphs.</p></div></details>
-      <ul class="points"><li>A <strong>Hamiltonian cycle</strong> passes exactly once through each vertex.</li><li>A graph with a Hamiltonian cycle is <strong>Hamiltonian</strong>.</li><li>A graph is <strong>semi-Hamiltonian</strong> if it has a path through every vertex but no Hamiltonian cycle.</li></ul><div class="book-def"><p><strong>Theorem (Ore).</strong> Let G be a simple graph with n ≥ 3 vertices. Suppose \(\deg(v)+\deg(w)\ge n\) for every pair of non-adjacent vertices v and w. Then G is Hamiltonian.</p></div><p><strong>Proof.</strong></p><ol class="steps"><li>Suppose G is not Hamiltonian. Keep adding edges while it stays non-Hamiltonian. Degrees only grow, so the condition still holds.</li><li>Now one more edge would make a Hamiltonian cycle. So G has a path \(v_1 \to v_2 \to \dots \to v_n\) through all vertices, with \(v_1\) and \(v_n\) not joined.</li><li>By the condition:<div class="math">$$\deg(v_1)+\deg(v_n)\ge n$$</div></li><li>Look at the positions i from 2 to n. There are only n − 1 of them. Mark i if \(v_1\) is joined to \(v_i\). Mark i again if \(v_n\) is joined to \(v_{i-1}\).</li><li>There are at least n marks on n − 1 positions. So some i gets both marks.</li><li>Then this is a Hamiltonian cycle, which is a contradiction:<div class="math">$$v_1\to\dots\to v_{i-1}\to v_n\to v_{n-1}\to\dots\to v_i\to v_1$$</div></li></ol><div class="viz" data-viz="s9-ore" data-goto="c91"></div><div class="book-def"><p><strong>Corollary (Dirac).</strong> Let G be a simple graph with n ≥ 3 vertices. If \(\deg(v)\ge n/2\) for every vertex v, then G is Hamiltonian.</p></div><p><strong>Proof.</strong> Any two degrees then add up to at least n. Apply Ore.</p>
     </article>
   </section>
 
   <section class="part" id="exercises" aria-labelledby="exercises-h">
     <h2 id="exercises-h">Exercises</h2>
-    <article class="item" id="w227">
-      <div class="item-head"><h3>Wilson Exercise 2.27: Hamiltonian or semi-Hamiltonian? <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.27</span></div>
-      <div class="statement"><p>Which of these graphs are Hamiltonian or semi-Hamiltonian?</p><ul class="points"><li>(i) K5</li><li>(ii) K(2,3)</li><li>(iii) the octahedron</li><li>(iv) the wheel W6</li><li>(v) the 4-cube Q4</li></ul></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <p><strong>(i) K5: Hamiltonian.</strong> Any order of the five vertices is a cycle.</p><div class="viz" data-viz="s9-k5" data-goto="w227"></div><p><strong>(ii) K(2,3): semi-Hamiltonian.</strong> The two sides have different sizes.</p><div class="viz" data-viz="s9-k23" data-goto="w227"></div><p><strong>(iii) Octahedron: Hamiltonian.</strong> Every degree is 4, which is at least 6/2 (Dirac).</p><div class="viz" data-viz="s9-oct" data-goto="w227"></div><p><strong>(iv) W6: Hamiltonian.</strong> Enter the rim from the hub and go round.</p><div class="viz" data-viz="s9-w6" data-goto="w227"></div><p><strong>(v) Q4: Hamiltonian.</strong> A Gray code lists all 16 labels, changing one digit each time.</p><div class="viz" data-viz="s9-q4" data-goto="w227"></div>
-      </div></details>
-    </article>
-    <article class="item" id="w228">
-      <div class="item-head"><h3>Wilson Exercise 2.28: the graphs of Figure 1.9 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.28</span></div>
-      <div class="statement"><p>In the table of Figure 1.9, locate all the Hamiltonian and semi-Hamiltonian graphs.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch1-fig1-9-table.png" alt="Book Figure 1.9: the connected graphs with at most five vertices" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 1.9: the connected graphs with at most five vertices (screenshot from the book).</figcaption></figure></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>Hamiltonian:</strong> 1, 4, 8, 9, 10, 18, 22, 26, 27, 28, 29, 30, 31.</li><li><strong>Semi-Hamiltonian:</strong> 2, 3, 6, 7, 13, 15, 16, 17, 19, 20, 21, 23, 24, 25.</li><li><strong>Neither:</strong> 5, 11, 12, 14. Each has three end vertices or a vertex whose removal leaves three pieces.</li></ul><p>Graph 1 (one vertex) is counted as Hamiltonian by the book’s convention.</p>
-      </div></details>
-    </article>
-    <article class="item" id="w233">
-      <div class="item-head"><h3>Wilson Exercise 2.33: Dirac’s bound cannot be lowered <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.33</span></div>
-      <div class="statement"><p>Give an example to show that the condition \(\deg(v)\ge \frac12 n\) in Dirac’s theorem cannot be replaced by \(\deg(v)\ge \frac12(n-1)\).</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>Take n = 5 and the graph K(2,3).</li><li>Every degree is at least 2, and \(\frac12(5-1)=2\).</li><li>But K(2,3) is not Hamiltonian, because its sides have different sizes.</li><li>The same works for every odd n: take K((n − 1)/2, (n + 1)/2).</li></ul><div class="viz" data-viz="s9-k23" data-goto="w233"></div>
-      </div></details>
-    </article>
     <article class="item" id="q98">
       <div class="item-head"><h3>van Steen Q98: an Euler tour by Fleury’s algorithm <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q98</span></div>
       <div class="statement"><p>Using Fleury’s algorithm, obtain an Euler tour for the following graph.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/vs-q98.png" alt="van Steen Q98: the graph" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">van Steen Q98: the graph (screenshot from the book).</figcaption></figure></div>
@@ -110,17 +85,11 @@
         <ol class="steps"><li>Take a Hamiltonian cycle C of G.</li><li>Removing the vertices of S from a cycle cuts it into at most |S| pieces.</li><li>G − S has all the edges of C − S, and maybe more. Extra edges can only join pieces.</li><li>So G − S has at most |S| components.</li></ol><p>Use it the other way: if G − S has more than |S| components, G is not Hamiltonian.</p><div class="viz" data-viz="s9-q106" data-goto="q106"></div>
       </div></details>
     </article>
-    <article class="item" id="q107">
-      <div class="item-head"><h3>van Steen Q107: Dirac’s theorem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q107</span></div>
-      <div class="statement"><p>Prove that a simple graph with n ≥ 3 vertices, in which every degree is at least n/2, is Hamiltonian.</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <p>This is the corollary in <a class="goto" data-goto="c91">Concept 9.1</a>. Write it in the exam like this.</p><ul class="points"><li>For any two non-adjacent vertices, the degrees add up to at least n/2 + n/2 = n.</li><li>So Ore’s condition holds. Prove Ore’s theorem as in Concept 9.1.</li></ul><div class="viz" data-viz="s9-ore" data-goto="q107"></div>
-      </div></details>
-    </article>
     <article class="item" id="q112">
       <div class="item-head"><h3>van Steen Q112: k-regular on 2k − 1 vertices <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">van Steen Q112</span></div>
       <div class="statement"><p>Show that a k-regular simple graph with 2k − 1 vertices is Hamiltonian. <strong>k-regular</strong> means every degree is k.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Dirac’s theorem</strong> (used here): a simple graph with n ≥ 3 vertices, in which every degree is at least n/2, is Hamiltonian.</p>
         <ul class="points"><li>Here n = 2k − 1.</li><li>Every degree is k, and:</li></ul><div class="math">$$k \ge k-\tfrac12=\frac{n}{2}$$</div><ul class="points"><li>So Dirac’s theorem applies, and the graph is Hamiltonian.</li><li>This needs n ≥ 3. Such graphs exist only for even k, because k(2k − 1) must be even.</li></ul><div class="viz" data-viz="s9-q112" data-goto="q112"></div>
       </div></details>
     </article>
@@ -139,6 +108,7 @@
       <div class="item-head"><h3>PP 52: degrees at least (n − 1)/2 give a Hamiltonian path <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Outline, Section 9</span></div>
       <div class="statement"><p>Let G have n vertices, each of degree at least (n − 1)/2. Prove that G has a Hamiltonian path.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
+        <p><strong>Dirac’s theorem</strong> (used here): a simple graph with n ≥ 3 vertices, in which every degree is at least n/2, is Hamiltonian.</p>
         <ol class="steps"><li>If n = 1 there is nothing to prove. Take n ≥ 2.</li><li>Add a new vertex w joined to every vertex of G. The new graph has n + 1 vertices.</li><li>Each old degree grows by 1, so it is at least (n + 1)/2. The degree of w is n, which is also at least (n + 1)/2.</li><li>By Dirac, the new graph has a Hamiltonian cycle.</li><li>Delete w from the cycle. What is left is a Hamiltonian path of G.</li></ol><div class="viz" data-viz="s9-pp52" data-goto="pp52"></div>
       </div></details>
     </article>
@@ -164,7 +134,7 @@
       <div class="item-head"><h3>2018 paper, A-2(c) and A-2(d): Hamiltonian graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">2018 A-2</span></div>
       <div class="statement"><p>(c) (i) What is the complement of K(m,n)? (ii) If K(m,n) is Hamiltonian, what can be said about m and n?</p><p>(d) Which of these are Hamiltonian or semi-Hamiltonian: K5, K(2,3), the octahedron, the wheel W5, the 4-cube Q4?</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(c)(i)</strong> Two separate complete graphs, K(m) and K(n).</li><li><strong>(c)(ii)</strong> m = n, with n ≥ 2. A cycle alternates sides, so the sides are equal. If m = n ≥ 2, Dirac applies.</li><li>Part (c)(iii) asks about planarity. It belongs to Section 10.</li><li><strong>(d)</strong> K5, the octahedron, W5 and Q4 are Hamiltonian. K(2,3) is semi-Hamiltonian. The figures are in <a class="goto" data-goto="w227">Exercise 2.27</a>. A wheel is Hamiltonian for every size.</li></ul>
+        <ul class="points"><li><strong>(c)(i)</strong> Two separate complete graphs, K(m) and K(n).</li><li><strong>(c)(ii)</strong> m = n, with n ≥ 2. A cycle alternates sides, so the sides are equal. If m = n ≥ 2, Dirac’s theorem applies: every degree is half the number of vertices or more.</li><li>Part (c)(iii) asks about planarity. It belongs to Section 10.</li><li><strong>(d)</strong> K5, the octahedron, W5 and Q4 are Hamiltonian. K(2,3) is semi-Hamiltonian. A wheel is Hamiltonian for every size.</li></ul><p><strong>K5: Hamiltonian.</strong></p><div class="viz" data-viz="s9-k5" data-goto="p18b"></div><p><strong>K(2,3): semi-Hamiltonian.</strong></p><div class="viz" data-viz="s9-k23" data-goto="p18b"></div><p><strong>Octahedron: Hamiltonian.</strong></p><div class="viz" data-viz="s9-oct" data-goto="p18b"></div><p><strong>Wheel W5: Hamiltonian.</strong></p><div class="viz" data-viz="s9-w5" data-goto="p18b"></div><p><strong>4-cube Q4: Hamiltonian.</strong></p><div class="viz" data-viz="s9-q4" data-goto="p18b"></div>
       </div></details>
     </article>
   </section>
