@@ -355,3 +355,4 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 .doubts .viz, .doubts .viz p, .doubts .viz li, .doubts .viz td, .doubts .viz strong { color: var(--ink); }
 .doubts .viz th { color: var(--muted); }
 .doubts .viz td.new, .doubts .viz td.pick { color: #fff; }
+.doubts a.goto { color: #fff; }
