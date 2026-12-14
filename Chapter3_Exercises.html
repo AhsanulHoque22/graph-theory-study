@@ -271,7 +271,15 @@
       <div class="item-head"><h3>Exercise 3.32: sets that meet every spanning tree <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.32 (challenge)</span></div>
       <div class="statement"><p><strong>Problem.</strong> (i) Let C* be a set of edges of a connected graph G. Show that if C* has an edge in common with each spanning tree, then C* contains a cutset. (ii) Obtain a corresponding result for cycles.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(i)</strong> If G − C* were connected, it would have a spanning tree. That is a spanning tree of G with no edge in C*. So G − C* is disconnected.</li><li>A smallest part of C* that still disconnects G is a cutset.</li><li><strong>(ii)</strong> If a set D of edges has an edge in common with the complement of every spanning tree, then D contains a cycle.</li><li>Proof: if D had no cycle, D could be extended to a spanning tree T. Then D has no edge outside T.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="y332"></div>
+        <h4 class="sub-h">(i) Prove that \(C^*\) contains a cutset</h4>
+        <p><strong>Given:</strong> \(C^*\) has at least one edge in common with every spanning tree of connected graph \(G\).</p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Remove all edges of \(C^*\) from \(G\).</li><li>Suppose the remaining graph is connected.</li><li>Since it is connected, it must contain a spanning tree.</li><li>But this spanning tree contains no edge from \(C^*\), contradicting the given condition.</li><li>Therefore, removing \(C^*\) disconnects \(G\).</li><li>Hence, \(C^*\) contains a cutset (a minimal set of edges whose removal disconnects \(G\)).</li></ol><div class="math">$$\boxed{\text{Hence proved.}}$$</div></div>
+        <h4 class="sub-h">(ii) Corresponding result for cycles</h4>
+        <p><strong>Statement:</strong> If \(C^*\) has at least one edge in common with the <strong>complement</strong> of every spanning tree, then \(C^*\) contains a cycle.</p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Suppose \(C^*\) contains no cycle.</li><li>Then \(C^*\) is a forest.</li><li>Every forest can be extended to a spanning tree of \(G\).</li><li>Therefore, there exists a spanning tree \(T\) containing all edges of \(C^*\).</li><li>So \(C^*\) has no edge in the complement of \(T\).</li><li>This contradicts the given condition.</li></ol><p>Therefore,</p><div class="math">$$\boxed{C^*\text{ contains a cycle.}}$$</div><p>Hence proved. \(\square\)</p><p><strong>Careful:</strong> "meets every cutset" is not enough. A spanning tree meets every cutset, but has no cycle.</p></div>
+        <h4 class="sub-h">Remember</h4>
+        <ul class="points"><li>Every spanning tree intersects \(C^*\) → \(C^*\) contains a cutset.</li><li>Every spanning-tree complement intersects \(C^*\) → \(C^*\) contains a cycle.</li></ul>
+        <div class="viz" data-viz="c3-bridge" data-goto="y332"></div>
       </div></details>
     </article>
     <article class="item" id="y333">
