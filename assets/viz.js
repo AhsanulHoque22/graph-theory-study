@@ -74,6 +74,10 @@
     var N = {};
     cfg.nodes.forEach(function (n) { N[n.id] = n; });
     var E = cfg.edges.map(function (e) { return drawEdge(gE, e, N, cfg); });
+    if (cfg.road) {
+      svg.classList.add('road');
+      E.forEach(function (p) { el('path', { d: p.getAttribute('d'), fill: 'none', class: 'lane' }, gE); });
+    }
     var gLab = el('g', {}, svg);
     var EL = cfg.edges.map(function (e) {
       if (!e.label) return null;

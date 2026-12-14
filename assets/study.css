@@ -345,3 +345,8 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 .viz-panel td.neg { background: var(--accent-light); font-weight: 600; }
 .viz-panel td.pick { background: var(--rust); color: #fff; font-weight: 600; }
 .viz-panel td.gone { opacity: 0.2; text-decoration: line-through; }
+
+/* road look: edges drawn as roads with a centre line */
+.viz-svg.road .edge { stroke-width: 18px; }
+.viz-svg.road .edge:not(.set):not(.common) { stroke: #8d877a; }
+.viz-svg.road .lane { stroke: var(--paper); stroke-width: 2px; stroke-dasharray: 8 7; fill: none; }
