@@ -419,7 +419,9 @@
       <div class="item-head"><h3>Rahman 4.3: n − m components means acyclic</h3><span class="ref">Rahman Ch. 4, Ex. 3</span></div>
       <div class="statement"><p><strong>Problem.</strong> Show that a graph with n vertices, m edges and n − m components is acyclic.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ol class="steps"><li>Suppose it has a cycle. Delete an edge of the cycle.</li><li>The number of components stays n − m, and there are now m − 1 edges.</li><li>But each edge can reduce the number of components by at most 1. So a graph with m − 1 edges has at least n − m + 1 components.</li><li>Contradiction. So there is no cycle.</li></ol><div class="viz" data-viz="c3-forest" data-goto="r43"></div>
+        <p><strong>Theorem:</strong> A graph with \(n\) vertices, \(m\) edges and \(n-m\) components is acyclic.</p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Let \(G\) have \(n\) vertices, \(m\) edges and \(k\) components.<p>Given,</p><div class="math">$$k=n-m$$</div></li><li>Let the components be \(G_1,G_2,\ldots,G_k\), where each component \(G_i\) has \(n_i\) vertices and \(m_i\) edges.</li><li>Since each component is connected, we know that<div class="math">$$m_i\geq n_i-1$$</div></li><li>Adding these inequalities for all components,<div class="math">$$\sum_{i=1}^{k}m_i\geq\sum_{i=1}^{k}(n_i-1)$$</div></li><li>Since the total number of edges is \(m\) and vertices is \(n\),<div class="math">$$m\geq n-k$$</div></li><li>But given \(k=n-m\), we get<div class="math">$$m\geq n-(n-m)=m$$</div><p>Therefore, equality must hold in every component:</p><div class="math">$$m_i=n_i-1$$</div></li><li>A connected graph with \(n_i\) vertices and exactly \(n_i-1\) edges is a tree. Therefore, every component is a tree.</li></ol><p>Since every component is acyclic, the entire graph \(G\) is acyclic.</p><p>Hence proved. \(\square\)</p></div>
+        <div class="viz" data-viz="c3-forest" data-goto="r43"></div>
       </div></details>
     </article>
     <article class="item" id="r415">
