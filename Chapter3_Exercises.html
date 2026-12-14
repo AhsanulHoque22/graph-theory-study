@@ -200,7 +200,13 @@
       <div class="item-head"><h3>Exercise 3.11: swapping edges between spanning trees <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.11</span></div>
       <div class="statement"><p><strong>Problem.</strong> Let T1 and T2 be spanning trees of a connected graph G. (i) For any edge e of T1, show there is an edge f of T2 such that (T1 − {e}) ∪ {f} is a spanning tree. (ii) Deduce that T1 can be changed into T2 one edge at a time, with a spanning tree at every stage.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>(i)</strong> Removing e splits T1 into two parts. T2 is connected, so some edge f of T2 joins the two parts. Then T1 − e + f is connected with n − 1 edges, so it is a spanning tree. (If e is in T2 we may take f = e.)</li><li><strong>(ii)</strong> While T1 ≠ T2, pick e in T1 but not in T2 and swap it for f as above. f is in T2 and was not in T1. So the two trees now share one more edge. After at most n − 1 swaps they are equal.</li></ul><div class="viz" data-viz="c3-swap" data-goto="y311"></div>
+        <h4 class="sub-h">(i) One swap</h4>
+        <ol class="steps"><li>Take an edge e of T<sub>1</sub>. If e is also in T<sub>2</sub>, take f = e: nothing changes.</li><li>Otherwise remove e. T<sub>1</sub> splits into two parts.</li><li>T<sub>2</sub> is connected, so some edge f of T<sub>2</sub> joins the two parts.</li><li>Add f. The result is connected with n − 1 edges, so it is a spanning tree.</li></ol>
+        <h4 class="sub-h">(ii) Repeat until the trees match</h4>
+        <ul class="points"><li>Pick an edge e that is in the current tree but not in T<sub>2</sub>, and swap it as in (i).</li><li>f is in T<sub>2</sub> and was not in the tree, so one more edge is now shared.</li><li>There are only n − 1 edges, so after at most n − 1 swaps the tree is T<sub>2</sub>.</li></ul>
+        <h4 class="sub-h">Example</h4>
+        <ul class="points"><li>T<sub>1</sub> = {ac, bc, cd, de, df}, T<sub>2</sub> = {ab, bc, ae, ef, df}.</li><li>Three swaps: ac → ab, then cd → ae, then de → ef.</li></ul>
+        <div class="viz" data-viz="c3-swap" data-goto="y311"></div>
       </div></details>
     </article>
     <article class="item" id="y312">
