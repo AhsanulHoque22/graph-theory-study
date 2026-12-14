@@ -365,7 +365,13 @@
       <div class="item-head"><h3>van Steen Q121: a tree is a connected graph of cut edges</h3><span class="ref">van Steen Q121</span></div>
       <div class="statement"><p><strong>Problem.</strong> Prove that a connected graph G is a tree if and only if every edge is a cut edge.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>By <a class="goto" data-goto="vq120"></a>, every edge is a cut edge exactly when no edge lies on a cycle.</li><li>That means G has no cycle. G is connected, so it is a tree.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq121"></div>
+        <p><strong>Theorem:</strong> A connected graph \(G\) is a tree if and only if every edge is a cut edge (bridge).</p>
+        <p>We prove both directions.</p>
+        <p><strong>(⇒) If \(G\) is a tree, then every edge is a cut edge.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since \(G\) is a tree, it contains no cycles.</li><li>Therefore, no edge of \(G\) belongs to any cycle.</li><li>We know that an edge is a cut edge if and only if it does not belong to any cycle (<a class="goto" data-goto="vq120"></a>).</li><li>Hence, every edge of \(G\) is a cut edge.</li></ol></div>
+        <p><strong>(⇐) If every edge of \(G\) is a cut edge, then \(G\) is a tree.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Given that \(G\) is connected.</li><li>Also, every edge of \(G\) is a cut edge.</li><li>Since every cut edge does not belong to any cycle, no edge of \(G\) can belong to a cycle.</li><li>Therefore, \(G\) contains no cycles.</li></ol><p>Thus, \(G\) is connected and acyclic.</p><p>By definition, \(G\) is a tree.</p><p>Hence proved. \(\square\)</p></div>
+        <div class="viz" data-viz="c3-eq" data-goto="vq121"></div>
       </div></details>
     </article>
     <article class="item" id="vq123">
