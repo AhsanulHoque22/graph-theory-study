@@ -333,7 +333,9 @@
       <div class="item-head"><h3>van Steen Q116: a connected graph has n ≤ m + 1</h3><span class="ref">van Steen Q116</span></div>
       <div class="statement"><p><strong>Problem.</strong> Prove that for any connected graph G with n vertices and m edges, n ≤ m + 1.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>G has a spanning tree (<a class="goto" data-goto="vq124"></a>).</li><li>That tree uses n − 1 of the m edges.</li><li>So n − 1 ≤ m, that is, n ≤ m + 1.</li></ul><div class="viz" data-viz="c3-f34" data-goto="vq116"></div>
+        <p><strong>Theorem:</strong> For any connected graph \(G\) with \(n\) vertices and \(m\) edges,</p><div class="math">$$n\leq m+1$$</div>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since \(G\) is connected, it has a spanning tree \(T\) (<a class="goto" data-goto="vq124"></a>).</li><li>A spanning tree contains all \(n\) vertices of \(G\).</li><li>We know that a tree with \(n\) vertices has exactly \(n-1\) edges.</li><li>Since \(T\) is a subgraph of \(G\), the number of edges in \(G\) must be at least the number of edges in \(T\).</li></ol><p>Therefore,</p><div class="math">$$m\geq n-1$$</div><p>Rearranging,</p><div class="math">$$\boxed{n\leq m+1}$$</div><p>Hence proved. \(\square\)</p></div>
+        <div class="viz" data-viz="c3-f34" data-goto="vq116"></div>
       </div></details>
     </article>
     <article class="item" id="vq118">
