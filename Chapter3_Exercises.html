@@ -342,7 +342,9 @@
       <div class="item-head"><h3>van Steen Q118: connected with n = m + 1 is a tree</h3><span class="ref">van Steen Q118</span></div>
       <div class="statement"><p><strong>Problem.</strong> Prove that a connected graph with n vertices and m edges for which n = m + 1 is a tree.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>Suppose it has a cycle. Delete an edge of the cycle. The graph stays connected.</li><li>Now it has n vertices and n − 2 edges, so n > (number of edges) + 1.</li><li>That contradicts <a class="goto" data-goto="vq116"></a>. So there is no cycle, and G is a tree.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq118"></div>
+        <p><strong>Theorem:</strong> A connected graph \(G\) with \(n\) vertices and \(m\) edges is a tree if \(n=m+1\).</p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since \(G\) is connected, it has a spanning tree \(T\) (<a class="goto" data-goto="vq124"></a>).</li><li>A spanning tree with \(n\) vertices has exactly \(n-1\) edges.</li><li>Given that \(n=m+1\), we get:<div class="math">$$m=n-1$$</div></li><li>Therefore, the spanning tree \(T\) has \(n-1=m\) edges.</li><li>Since \(T\) is a subgraph of \(G\) and both have the same number of edges and vertices, \(G\) cannot have any additional edges outside \(T\).</li></ol><p>Thus, \(G=T\). Since \(T\) is a tree, \(G\) is a tree.</p><p>Hence proved. \(\square\)</p></div>
+        <div class="viz" data-viz="c3-eq" data-goto="vq118"></div>
       </div></details>
     </article>
     <article class="item" id="vq120">
