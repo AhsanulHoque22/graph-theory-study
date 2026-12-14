@@ -310,7 +310,14 @@
       <div class="item-head"><h3>van Steen Q124: connected means having a spanning tree</h3><span class="ref">van Steen Q124</span></div>
       <div class="statement"><p><strong>Problem.</strong> Prove that a graph is connected if and only if it has a spanning tree.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>Connected → spanning tree:</strong> while there is a cycle, delete one of its edges. The graph stays connected. What is left has no cycle and all the vertices.</li><li><strong>Spanning tree → connected:</strong> the tree already gives a path between any two vertices.</li></ul><div class="viz" data-viz="c3-f34" data-goto="vq124"></div>
+        <p><strong>Theorem:</strong> A graph \(G\) is connected if and only if it has a spanning tree.</p>
+        <p>We prove both directions.</p>
+        <p><strong>(⇒) If \(G\) is connected, then it has a spanning tree.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since \(G\) is connected, there is a path between every pair of vertices.</li><li>If \(G\) contains a cycle, remove one edge from that cycle.</li><li>Removing this edge does not disconnect the graph because the remaining edges of the cycle provide an alternative path.</li><li>Repeat this process until no cycles remain.</li><li>The resulting graph is still connected, contains all the vertices of \(G\), and has no cycles.</li></ol><p>Therefore, the resulting subgraph is a spanning tree of \(G\).</p></div>
+        <p><strong>(⇐) If \(G\) has a spanning tree, then \(G\) is connected.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Suppose \(G\) has a spanning tree \(T\).</li><li>By definition, a spanning tree contains all vertices of \(G\).</li><li>Since \(T\) is a tree, it is connected.</li><li>Therefore, there is a path between every pair of vertices in \(T\).</li><li>Since all these vertices also belong to \(G\), there is a path between every pair of vertices in \(G\).</li></ol><p>Hence, \(G\) is connected.</p></div>
+        <p>Therefore, \(G\) is connected if and only if it has a spanning tree. \(\square\)</p>
+        <div class="viz" data-viz="c3-f34" data-goto="vq124"></div>
       </div></details>
     </article>
     <article class="item" id="vq126">
