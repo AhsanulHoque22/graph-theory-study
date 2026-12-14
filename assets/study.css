@@ -337,7 +337,7 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 .viz-svg .edge-label { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 
 /* matrix panel under a graph figure */
-.viz-panel { display: flex; justify-content: center; margin: 6px 0 10px; }
+.viz-panel { display: flex; justify-content: center; flex-wrap: wrap; row-gap: 10px; margin: 6px 0 10px; }
 .viz-panel table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .viz-panel th, .viz-panel td { width: 46px; height: 38px; text-align: center; border: 1px solid var(--rule-dot); }
 .viz-panel th { border: 0; color: var(--muted); font-weight: 600; }
