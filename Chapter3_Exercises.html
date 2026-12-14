@@ -372,7 +372,13 @@
       <div class="item-head"><h3>van Steen Q123: a new edge creates exactly one cycle</h3><span class="ref">van Steen Q123</span></div>
       <div class="statement"><p><strong>Problem.</strong> Show that G is a tree if and only if it is acyclic and, whenever two non-adjacent vertices u and v are joined by a new edge, the new graph has exactly one cycle.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>This is statements 1 and 6 of <a class="goto" data-goto="c3tree"></a>.</li><li><strong>Tree → one cycle:</strong> there is exactly one u to v path, so the new edge closes exactly one cycle.</li><li><strong>Converse:</strong> if G were disconnected, joining two components would create no cycle. So G is connected and acyclic.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq123"></div>
+        <p><strong>Theorem:</strong> \(G\) is a tree if and only if it is acyclic and, whenever two non-adjacent vertices \(u\) and \(v\) are joined by a new edge, the new graph has exactly one cycle.</p>
+        <p>We prove both directions.</p>
+        <p><strong>(⇒) If \(G\) is a tree, then the given condition holds.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since \(G\) is a tree, it is acyclic.</li><li>Let \(u\) and \(v\) be any two non-adjacent vertices.</li><li>Since \(G\) is connected, there is exactly one path between \(u\) and \(v\).</li><li>Now add a new edge \(uv\).</li><li>This new edge, together with the existing unique path between \(u\) and \(v\), forms a cycle.</li><li>Since there is only one path between \(u\) and \(v\), exactly one cycle is formed.</li></ol><p>Hence, the given condition holds.</p></div>
+        <p><strong>(⇐) If \(G\) is acyclic and the given condition holds, then \(G\) is a tree.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Given that \(G\) is acyclic.</li><li>We need to prove that \(G\) is connected.</li><li>Suppose \(G\) is disconnected.</li><li>Then there exist two vertices \(u\) and \(v\) in different components.</li><li>These vertices are non-adjacent. Add a new edge \(uv\).</li><li>Since \(u\) and \(v\) belong to different components, adding this edge joins two components but does not create any cycle.</li></ol><p>This contradicts the given condition that adding an edge between any two non-adjacent vertices creates exactly one cycle.</p><p>Therefore, \(G\) must be connected.</p><p>Since \(G\) is connected and acyclic, \(G\) is a tree.</p><p>Hence proved. \(\square\)</p></div>
+        <div class="viz" data-viz="c3-eq" data-goto="vq123"></div>
       </div></details>
     </article>
     <article class="item" id="vq127">
