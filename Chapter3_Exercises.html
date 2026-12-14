@@ -495,7 +495,14 @@
       <div class="item-head"><h3>PP 38: bridges and paths</h3><span class="ref">Outline, Section 7</span></div>
       <div class="statement"><p><strong>Problem.</strong> An edge e of a connected graph G is a bridge if G − e is disconnected. Prove that e is a bridge if and only if there are vertices u and v such that every u–v path uses e.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>Bridge → such u and v.</strong> G − e is disconnected. Take u and v in different components. G is connected, so u–v paths exist. None of them lies in G − e, so all use e.</li><li><strong>Such u and v → bridge.</strong> If every u–v path uses e, then G − e has no u–v path. So G − e is disconnected.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="pp38"></div>
+        <p><strong>Theorem:</strong> An edge \(e\) of a connected graph \(G\) is a bridge if and only if there exist vertices \(u\) and \(v\) such that every \(u-v\) path uses \(e\).</p>
+        <p>We prove both directions.</p>
+        <p><strong>(⇒) If \(e\) is a bridge, then there exist vertices \(u,v\) such that every \(u-v\) path uses \(e\).</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Suppose \(e\) is a bridge of \(G\).</li><li>By definition, removing \(e\) disconnects \(G\).</li><li>Let \(u\) and \(v\) be two vertices that belong to different components of \(G-e\).</li><li>Since \(u\) and \(v\) are in different components after removing \(e\), there is no path between them without \(e\).</li><li>Therefore, every \(u-v\) path in \(G\) must use edge \(e\).</li></ol><p>Hence proved.</p></div>
+        <p><strong>(⇐) If there exist vertices \(u,v\) such that every \(u-v\) path uses \(e\), then \(e\) is a bridge.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Suppose every \(u-v\) path uses edge \(e\).</li><li>Assume that \(e\) is not a bridge.</li><li>Then removing \(e\) does not disconnect \(G\).</li><li>Therefore, there must be a path between \(u\) and \(v\) in \(G-e\).</li><li>This means there exists a \(u-v\) path that does not use \(e\).</li></ol><p>This contradicts the given condition that every \(u-v\) path uses \(e\).</p><p>Therefore, \(e\) must be a bridge.</p></div>
+        <p>Hence, \(e\) is a bridge if and only if there exist vertices \(u,v\) such that every \(u-v\) path uses \(e\). \(\square\)</p>
+        <div class="viz" data-viz="c3-bridge" data-goto="pp38"></div>
       </div></details>
     </article>
     <article class="item" id="pp39">
