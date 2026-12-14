@@ -356,3 +356,6 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 .doubts .viz th { color: var(--muted); }
 .doubts .viz td.new, .doubts .viz td.pick { color: #fff; }
 .doubts a.goto { color: #fff; }
+/* a hidden tooltip still takes scroll space, so only lay it out when shown */
+.doubt-cite::after { display: none; }
+.doubt-cite:hover::after, .doubt-cite:focus-visible::after { display: block; }
