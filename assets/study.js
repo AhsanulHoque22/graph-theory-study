@@ -26,6 +26,11 @@
 
   /* key -> label and the section number that holds it */
   var REGISTRY = {
+    'm46': { s: 4, file: 'S04_Graphs_and_matrices.html', label: '4.6 Eigenvectors by hand' },
+    'm47': { s: 4, file: 'S04_Graphs_and_matrices.html', label: '4.7 Symmetric spectrum' },
+    'm48': { s: 4, file: 'S04_Graphs_and_matrices.html', label: '4.8 Spectra of simple families' },
+    'm49': { s: 4, file: 'S04_Graphs_and_matrices.html', label: '4.9 Distances' },
+    'm410': { s: 4, file: 'S04_Graphs_and_matrices.html', label: '4.10 Laplacian spectrum' },
     'th-dig': { s: 1, file: 'Chapter1_Exercises.html', label: 'Digraphs (Chapter 1 notes)' },
     'w20': { s: 1, file: 'Chapter1_Exercises.html', label: 'Exercise 1.20' },
     'w21': { s: 1, file: 'Chapter1_Exercises.html', label: 'Exercise 1.21' },
@@ -54,15 +59,9 @@
     'vm1': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'van Steen Q1' },
     'vm2': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'van Steen Q2' },
     'vm3': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'van Steen Q3' },
-    'nw64': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'Newman 6.4' },
-    'nw65': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'Newman 6.5' },
     'x245': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'Exercise 2.45' },
     'pp22': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 22' },
     'pp23': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 23' },
-    'pp24': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 24' },
-    'pp25': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 25' },
-    'pp26': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 26' },
-    'pp27': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 27' },
     'pp74': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 74' },
     'pp75': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 75' },
     'pp76': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'PP 76' },
