@@ -14,7 +14,7 @@
     { n: 4, title: 'Graphs and matrices', file: null },
     { n: 5, title: 'Directed graphs and tournaments', file: null },
     { n: 6, title: 'Scheduling: paths in directed networks', file: null },
-    { n: 7, title: 'Trees', file: 'S07_Trees.html' },
+    { n: 7, title: 'Trees', file: 'Chapter3_Exercises.html' },
     { n: 8, title: 'Rooted trees and decision trees', file: 'S08_Rooted_trees.html' },
     { n: 9, title: 'Eulerian and Hamiltonian graphs', file: 'S09_Eulerian_and_Hamiltonian_graphs.html' },
     { n: 10, title: 'Planar graphs', file: null },
@@ -28,10 +28,6 @@
   var REGISTRY = {
     c2sp: { s: 3, file: 'Chapter2_Exercises.html', label: 'Shortest path problem' },
     c2sp: { s: 3, file: 'Chapter2_Exercises.html', label: 'Shortest path problem' },
-    vq125: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q125' },
-    vq130: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q130' },
-    vq131: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q131' },
-    vq145: { s: 7, file: 'S07_Trees.html', label: 'van Steen Q145' },
     c81: { s: 8, file: 'S08_Rooted_trees.html', label: 'Rooted trees' },
     c82: { s: 8, file: 'S08_Rooted_trees.html', label: 'Sink trees' },
     a1b: { s: 8, file: 'S08_Rooted_trees.html', label: '2018 A-1(b)' },
@@ -178,7 +174,7 @@
   };
 
   var body = document.body;
-  var here = parseInt(body.getAttribute('data-section'), 10);
+  var here = body.getAttribute('data-section') === '3c' ? 7 : parseInt(body.getAttribute('data-section'), 10); // Chapter 3 page is Section 7
 
   var currentFile = location.pathname.split('/').pop();
 
