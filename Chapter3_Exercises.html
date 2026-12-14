@@ -351,7 +351,14 @@
       <div class="item-head"><h3>van Steen Q120: cut edges and cycles</h3><span class="ref">van Steen Q120</span></div>
       <div class="statement"><p><strong>Problem.</strong> Prove that an edge e of a graph G is a cut edge (bridge) if and only if e is not part of any cycle of G.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li><strong>On a cycle → not a bridge.</strong> Any walk that used e = uv can go the other way round the cycle. So G − e is as connected as G.</li><li><strong>Not a bridge → on a cycle.</strong> u and v are still joined by a path in G − e. That path plus e is a cycle.</li></ul><div class="viz" data-viz="c3-bridge" data-goto="vq120"></div>
+        <p><strong>Theorem:</strong> An edge \(e\) of a graph \(G\) is a cut edge (bridge) if and only if \(e\) is not part of any cycle of \(G\).</p>
+        <p>We prove both directions.</p>
+        <p><strong>(⇒) If \(e\) is a cut edge, then it is not part of any cycle.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Suppose \(e=uv\) is a cut edge.</li><li>Assume that \(e\) belongs to a cycle.</li><li>If we remove \(e\), the remaining edges of that cycle still provide a path between \(u\) and \(v\).</li><li>Therefore, removing \(e\) cannot disconnect the graph.</li></ol><p>This contradicts the fact that \(e\) is a cut edge.</p><p>Hence, \(e\) cannot belong to any cycle.</p></div>
+        <p><strong>(⇐) If \(e\) is not part of any cycle, then it is a cut edge.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Suppose \(e=uv\) is not part of any cycle.</li><li>Assume that \(e\) is not a cut edge.</li><li>Then removing \(e\) does not disconnect the graph.</li><li>Therefore, even after removing \(e\), there must be another path between \(u\) and \(v\).</li><li>This alternative path, together with edge \(e\), forms a cycle.</li></ol><p>This contradicts the assumption that \(e\) is not part of any cycle.</p><p>Hence, \(e\) must be a cut edge.</p></div>
+        <p>Therefore, an edge is a cut edge if and only if it is not part of any cycle. \(\square\)</p>
+        <div class="viz" data-viz="c3-bridge" data-goto="vq120"></div>
       </div></details>
     </article>
     <article class="item" id="vq121">
