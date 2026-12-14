@@ -157,7 +157,13 @@
       <div class="item-head"><h3>Exercise 3.7: fundamental sets for Figure 3.6 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.7</span></div>
       <div class="statement"><p><strong>Problem.</strong> Find the fundamental sets of cycles and cutsets of the graph in Figure 3.6 associated with the spanning tree shown.</p><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch3-fig3-4to6.png" alt="Book Figure 3.6 is the right-hand graph" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 3.6 is the right-hand graph (screenshot from Wilson).</figcaption></figure></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <p>The tree is ab, bc, cd, de. Call the curved edge from d to c <strong>f</strong>. The other edges are ea, ad, ac and f.</p><ul class="points"><li><strong>Cycles:</strong> {ea, ab, bc, cd, de}, {ad, ab, bc, cd}, {ac, ab, bc}, {f, cd}.</li><li><strong>Cutsets:</strong> ab gives {ab, ea, ad, ac}; bc gives {bc, ea, ad, ac}; cd gives {cd, f, ad, ea}; de gives {de, ea}.</li></ul><div class="viz" data-viz="c3-f36" data-goto="y37"></div>
+        <p>The tree is ab, bc, cd, de. Call the curved edge from d to c <strong>f</strong>. The edges not in the tree are ea, ad, ac and f.</p>
+        <h4 class="sub-h">Fundamental cycles: add one edge to T</h4>
+        <ul class="points"><li>ea gives {ea, ab, bc, cd, de}.</li><li>ad gives {ad, ab, bc, cd}.</li><li>ac gives {ac, ab, bc}.</li><li>f gives {f, cd}.</li></ul>
+        <div class="viz" data-viz="c3-f36cyc" data-goto="y37"></div>
+        <h4 class="sub-h">Fundamental cutsets: remove one edge from T</h4>
+        <ul class="points"><li>ab gives {ab, ea, ad, ac}.</li><li>bc gives {bc, ea, ad, ac}.</li><li>cd gives {cd, f, ad, ea}.</li><li>de gives {de, ea}.</li></ul>
+        <div class="viz" data-viz="c3-f36cut" data-goto="y37"></div>
       </div></details>
     </article>
     <article class="item" id="y38">
