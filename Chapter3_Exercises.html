@@ -297,7 +297,13 @@
       <div class="item-head"><h3>van Steen Q119: exactly one path</h3><span class="ref">van Steen Q119</span></div>
       <div class="statement"><p><strong>Problem.</strong> Show that G is a tree if and only if there is exactly one path between every two vertices.</p></div>
       <details class="solution" open><summary>Solution</summary><div>
-        <ul class="points"><li>This is statements 1 and 5 of <a class="goto" data-goto="c3tree">Theorem 3.1</a>.</li><li><strong>Tree → one path:</strong> connected gives a path; two paths would give a cycle.</li><li><strong>One path → tree:</strong> a path between every pair gives connectivity; a cycle would give two paths.</li></ul><div class="viz" data-viz="c3-eq" data-goto="vq119"></div>
+        <p><strong>Theorem:</strong> A graph \(G\) is a tree if and only if there is exactly one path between every pair of distinct vertices.</p>
+        <p>We prove both directions.</p>
+        <p><strong>(⇒) If \(G\) is a tree, then there is exactly one path between every two vertices.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since \(G\) is a tree, it is connected. Therefore, there is at least one path between every pair of vertices.</li><li>Suppose there are two different paths between vertices \(u\) and \(v\).</li><li>These two paths must form a cycle.</li><li>But a tree cannot contain any cycle because it is acyclic.</li></ol><p>This is a contradiction.</p><p>Therefore, there is exactly one path between every two vertices.</p></div>
+        <p><strong>(⇐) If there is exactly one path between every two vertices, then \(G\) is a tree.</strong></p>
+        <p><strong>Proof:</strong></p><div style="padding-left:1.6em"><ol class="steps"><li>Since there is a path between every pair of vertices, \(G\) is connected.</li><li>Suppose \(G\) contains a cycle.</li><li>Choose any two distinct vertices \(u\) and \(v\) on that cycle.</li><li>We can travel from \(u\) to \(v\) in two different directions around the cycle. Thus, there are at least two different paths between them.</li><li>But this contradicts the given condition that there is exactly one path between every pair of vertices.</li></ol><p>Therefore, \(G\) has no cycles.</p><p>Since \(G\) is connected and acyclic, \(G\) is a tree.</p><p><strong>Hence proved.</strong></p></div>
+        <div class="viz" data-viz="c3-eq" data-goto="vq119"></div>
       </div></details>
     </article>
     <article class="item" id="vq124">
