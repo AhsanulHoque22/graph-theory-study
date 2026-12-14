@@ -68,7 +68,7 @@
   function mountGraph(stage, cfg) {
     var svg = el('svg', { viewBox: '0 0 ' + cfg.w + ' ' + cfg.h, class: 'viz-svg', role: 'img', 'aria-label': cfg.label || 'graph' }, stage);
     var defs = el('defs', {}, svg);
-    var mk = el('marker', { id: 'arw', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto' }, defs);
+    var mk = el('marker', { id: 'arw', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '13', markerHeight: '13', markerUnits: 'userSpaceOnUse', orient: 'auto' }, defs);
     el('path', { d: 'M0,0 L10,5 L0,10 z', class: 'arrowhead' }, mk);
     var gE = el('g', {}, svg), gD = el('g', {}, svg), gN = el('g', {}, svg);
     var N = {};
