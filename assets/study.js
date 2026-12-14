@@ -65,7 +65,6 @@
     y325: { s: 7, file: 'Chapter3_Exercises.html', label: 'Exercise 3.25' },
     y326: { s: 7, file: 'Chapter3_Exercises.html', label: 'Exercise 3.26' },
     y332: { s: 7, file: 'Chapter3_Exercises.html', label: 'Exercise 3.32' },
-    y333: { s: 7, file: 'Chapter3_Exercises.html', label: 'Exercise 3.33' },
     vq117: { s: 7, file: 'Chapter3_Exercises.html', label: 'van Steen Q117' },
     vq119: { s: 7, file: 'Chapter3_Exercises.html', label: 'van Steen Q119' },
     vq124: { s: 7, file: 'Chapter3_Exercises.html', label: 'van Steen Q124' },

@@ -282,13 +282,6 @@
         <div class="viz" data-viz="c3-bridge" data-goto="y332"></div>
       </div></details>
     </article>
-    <article class="item" id="y333">
-      <div class="item-head"><h3>Exercise 3.33: properties of the cutset rank <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 3.33 (challenge)</span></div>
-      <div class="statement"><p><strong>Problem.</strong> For subgraphs H and K of a connected graph G, show that (i) 0 ≤ ξ(H) ≤ |E(H)|; (ii) if H is a subgraph of K then ξ(H) ≤ ξ(K); (iii) ξ(H ∪ K) + ξ(H ∩ K) ≤ ξ(H) + ξ(K).</p></div>
-      <details class="solution" open><summary>Solution</summary><div>
-        <p>ξ(H) is the number of edges in a largest forest inside H.</p><ul class="points"><li><strong>(i)</strong> That forest is made of edges of H.</li><li><strong>(ii)</strong> A forest in H is also a forest in K.</li><li><strong>(iii)</strong> Take a largest forest F in H ∩ K. Extend it to a largest forest F′ in H ∪ K.</li><li>The edges of F′ that lie in H form a forest in H, and those in K form a forest in K.</li><li>F′ has only the edges of F inside H ∩ K, because F is already largest there. Counting the edges of F′ in H and in K counts those twice:</li></ul><div class="math">$$\xi(H\cup K)+\xi(H\cap K)=|F^\prime\cap E(H)|+|F^\prime\cap E(K)|\le \xi(H)+\xi(K)$$</div>
-      </div></details>
-    </article>
   </section>
 
   <section class="part" id="other" aria-labelledby="other-h">
