@@ -14,7 +14,7 @@
 <body data-section="1">
 
 <nav class="topbar" aria-label="Breadcrumb">
-  <a class="back-btn" href="plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
   <span class="crumb">Graph theory, section 1 of 14</span>
 </nav>
 
@@ -50,7 +50,7 @@
         <tr><td>K_n, C_n, complement</td><td>K_n is the complete graph on n vertices. C_n is the cycle on n vertices. The complement of G has the same vertices, and it has an edge exactly where G has none.</td></tr>
         <tr><td>|S|, Ø</td><td>|S| is the number of elements in a set S. Ø is the empty set.</td></tr>
         <tr><td>\(\mathrm{dist}(u,v)\)*</td><td>The distance from u to v. It is the number of edges in a shortest path from u to v.</td></tr>
-        <tr><td>δ(G)*, \(\operatorname{diam}(G)\)*</td><td>δ(G) is the smallest degree in G. \(\operatorname{diam}(G)\) is the diameter, the largest distance between two vertices.</td></tr>
+        <tr><td>δ(G)*, \(\operatorname{diam}(G)\)* <span class="gl-mark" title="Not in the CSE 817 exam guideline. These belong to distances and degrees, not modelling. Kept and marked.">Not in guideline</span></td><td>δ(G) is the smallest degree in G. \(\operatorname{diam}(G)\) is the diameter, the largest distance between two vertices.</td></tr>
       </tbody>
     </table>
   </section>
@@ -211,7 +211,7 @@
     <p class="lede">These exercises are from Wilson, Chapter 1, <a class="goto" data-goto="c15">Section 1.4</a>. Try each one before you read the solution.</p>
 
     <article class="item" id="ex147">
-      <div class="item-head"><h3>Exercise 1.47: another solution of the eight-circles problem</h3><span class="ref">Wilson 1.47</span></div>
+      <div class="item-head"><h3>Exercise 1.47: another solution of the eight-circles problem <span class="gl-mark" title="Not in the CSE 817 exam guideline. The guideline names Section 1.4 and Exercise 0.7, not Exercises 1.47 to 1.50. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.47</span></div>
       <div class="statement"><p>Put the letters A to H into the eight circles. No letter may sit next to its neighbour in the alphabet.</p></div>
       <p><img src="assets/book-figures/fig1-50.png" alt="Book Figure 1.50: the eight circles" class="book-fig"></p>
       <ul class="points"><li>This picture is a reading of Wilson's Fig 1.50.</li><li>Each circle is a vertex.</li><li>Two circles are joined when they touch. <a class="doubt-cite" href="#doubt-touch-circles" data-tip="What does touch mean in the eight circles?" aria-label="Doubt 3: What does touch mean in the eight circles?">D3</a></li><li>Press Next step to place each letter.</li></ul>
@@ -221,7 +221,7 @@
     </article>
 
     <article class="item" id="ex148">
-      <div class="item-head"><h3>Exercise 1.48: five people with no triangle of either kind</h3><span class="ref">Wilson 1.48</span></div>
+      <div class="item-head"><h3>Exercise 1.48: five people with no triangle of either kind <span class="gl-mark" title="Not in the CSE 817 exam guideline. The guideline names Section 1.4 and Exercise 0.7, not Exercises 1.47 to 1.50. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.48</span></div>
       <div class="statement"><p>Show that five people can be arranged so that no three of them all know each other. Also, no three of them are all strangers.</p></div>
       <div class="viz" data-viz="pent" data-goto="ex148"></div>
       <details class="solution" open><summary>Solution</summary><div>
@@ -232,17 +232,17 @@
     </article>
 
     <article class="item" id="ex149">
-      <div class="item-head"><h3>Exercise 1.49: the four cubes of Fig 1.61</h3><span class="ref">Wilson 1.49</span></div>
-      <div class="statement"><p>Find a stacking of the four cubes in Fig 1.61. All four colours must show on each side of the stack.</p></div>
+      <div class="item-head"><h3>Exercise 1.49: the four cubes of Fig 1.61 <span class="gl-mark" title="Not in the CSE 817 exam guideline. The guideline names Section 1.4 and Exercise 0.7, not Exercises 1.47 to 1.50. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.49</span></div>
+      <div class="statement"><p>Stack the four cubes of Fig 1.61 in a tower. Each side of the tower must show all four colours: R, B, G and Y.</p></div>
       <p><img src="assets/book-figures/fig1-61.png" alt="Book Figure 1.61: the four cubes" class="book-fig"></p>
-      <ul class="points"><li><strong>Step 1: list the opposite faces.</strong> Each cube has three pairs of opposite faces.</li><li>From Fig 1.61:</li></ul>
+      <ul class="points"><li><strong>Step 1: write down the opposite faces.</strong> A cube has 6 faces. They make 3 pairs. In each pair the two faces face away from each other.</li><li>From Fig 1.61:</li></ul>
       <ul class="points">
-        <li>Cube 1: R opposite B, G opposite R, and Y opposite Y.</li>
-        <li>Cube 2: R opposite B, G opposite G, and G opposite R.</li>
-        <li>Cube 3: R opposite R, Y opposite B, and Y opposite G.</li>
-        <li>Cube 4: R opposite R, G opposite Y, and Y opposite B.</li>
+        <li>Cube 1: R and B, G and R, Y and Y.</li>
+        <li>Cube 2: R and B, G and G, G and R.</li>
+        <li>Cube 3: R and R, Y and B, Y and G.</li>
+        <li>Cube 4: R and R, G and Y, Y and B.</li>
       </ul>
-      <ul class="points"><li><strong>Step 2: use a stacking that works.</strong> Each cube shows one pair on front and back.</li><li>It shows a different pair on left and right.</li></ul>
+      <ul class="points"><li><strong>Step 2: pick two pairs from each cube.</strong> One pair is the front and the back. A different pair is the left and the right.</li><li>The tower has 4 sides: front, back, left and right. Each cube adds one face to each side.</li></ul>
       <table class="grid">
         <thead><tr><th scope="col">Cube</th><th scope="col">Front</th><th scope="col">Back</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
         <tbody>
@@ -252,25 +252,40 @@
           <tr><td>4</td><td>G</td><td>Y</td><td>B</td><td>Y</td></tr>
         </tbody>
       </table>
-      <p>The picture below builds two subgraphs, one cube at a time. H1 holds the front and back pairs. H2 holds the left and right pairs.</p>
+      <p><strong>Step 3: draw two graphs.</strong> The dots are the four colours. For each cube, draw one edge for its front and back pair. This is H1. Then draw one edge for its left and right pair. This is H2. The figures add one cube at a time.</p>
       <p class="example-intro">H1 alone. Press Next step.</p>
       <div class="viz" data-viz="cubes-h1" data-goto="ex149"></div>
       <p class="example-intro">H2 alone. Press Next step.</p>
       <div class="viz" data-viz="cubes-h2" data-goto="ex149"></div>
-      <div class="check"><ul class="points"><li><strong>Check.</strong> Front shows R, B, Y and G.</li><li>Back shows B, R, G and Y.</li><li>Left shows G, R, Y and B.</li><li>Right shows R, G, B and Y.</li><li>Every side shows all four colours.</li></ul><ul class="points"><li>H1 is two double edges: R with B, and G with Y.</li><li>H2 is two double edges: G with R, and Y with B.</li><li>Each colour has degree 2 in each subgraph.</li><li>The two subgraphs share no edge.</li><li>So the stacking works.</li></ul></div>
+      <div class="check"><p><strong>Step 4: check it.</strong></p><ul class="points"><li>Front shows R, B, Y and G. All four colours.</li><li>Back shows B, R, G and Y. All four colours.</li><li>Left shows G, R, Y and B. All four colours.</li><li>Right shows R, G, B and Y. All four colours.</li></ul><ul class="points"><li>H1 has two double edges: R with B, and G with Y.</li><li>H2 has two double edges: G with R, and Y with B.</li><li>Each colour touches exactly 2 edges in H1, and exactly 2 edges in H2.</li><li>H1 and H2 have no edge in common. Each cube gives one edge to each.</li><li>So the tower works.</li></ul></div>
     </article>
 
     <article class="item" id="ex150">
-      <div class="item-head"><h3>Exercise 1.50: the four cubes of Fig 1.62</h3><span class="ref">Wilson 1.50 (the book gives no solution)</span></div>
-      <div class="statement"><p>Show that the four cubes of Fig 1.62 cannot be stacked to show all four colours on each side.</p></div>
+      <div class="item-head"><h3>Exercise 1.50: the four cubes of Fig 1.62 <span class="gl-mark" title="Not in the CSE 817 exam guideline. The guideline names Section 1.4 and Exercise 0.7, not Exercises 1.47 to 1.50. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 1.50 (the book gives no solution)</span></div>
+      <div class="statement"><p>Show that the four cubes of Fig 1.62 cannot be stacked in a tower that shows all four colours (R, B, G and Y) on every side.</p></div>
       <p><img src="assets/book-figures/fig1-62.png" alt="Book Figure 1.62: four cubes with no solution" class="book-fig"></p>
-      <ul class="points"><li><strong>Step 1: find the usable pairs.</strong> Cube 3 has Y on top and Y on the bottom.</li><li>Cube 4 has B on top and B on the bottom.</li><li>These top and bottom pairs cannot be used.</li><li>So cubes 3 and 4 must use both of their side pairs.</li></ul>
-      <ul class="points"><li><strong>Step 2: split cubes 3 and 4.</strong> Each of cubes 3 and 4 gives one edge to H1 and one edge to H2.</li><li>That gives four cases for H1.</li><li>Press Next step to go through each case.</li></ul>
-      <p class="example-intro">H1 in each case. Press Next step.</p>
-      <div class="viz" data-viz="case150" data-goto="ex150"></div>
-      
-      <ul class="points"><li><strong>Step 3: check each case.</strong> In every case, cubes 1 and 2 must finish H1 without giving some colour too many edges.</li><li>The picture shows which colour gets degree 3 in each case.</li><li>Every case fails.</li></ul>
-      <div class="check"><p><strong>Cross-check.</strong> A computer search tries every choice of pairs for the four cubes. It also finds no stacking.</p></div>
+      <ul class="points"><li><strong>Step 1: write down the opposite faces.</strong> A cube has 3 pairs of opposite faces.</li></ul>
+      <ul class="points">
+        <li>Cube 1: G and R, G and B, Y and R.</li>
+        <li>Cube 2: B and G, R and Y, G and R.</li>
+        <li>Cube 3: Y and Y, Y and B, R and G.</li>
+        <li>Cube 4: B and B, B and R, Y and G.</li>
+      </ul>
+      <ul class="points"><li><strong>Step 2: what a tower needs.</strong> Each cube gives two of its pairs: one for the front and back, and a different one for the left and right.</li><li>Each of the 4 sides must show every colour once. So each colour is used 4 times in all: 2 times on front and back, and 2 times on left and right.</li><li>A pair like Y and Y counts as 2 for Y.</li></ul>
+      <ul class="points"><li><strong>Step 3: count the colours.</strong> Cubes 1 and 2 can give only these six totals (G, R, B, Y):</li></ul>
+      <table class="grid">
+        <thead><tr><th scope="col">G</th><th scope="col">R</th><th scope="col">B</th><th scope="col">Y</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>2</td><td>3</td><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td><td>0</td><td>2</td></tr>
+          <tr><td>3</td><td>2</td><td>2</td><td>1</td></tr><tr><td>3</td><td>3</td><td>1</td><td>1</td></tr><tr><td>4</td><td>2</td><td>2</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <ul class="points"><li>Cubes 3 and 4 each give two pairs. There are 3 ways for each cube, so 9 ways in all.</li><li>For each way, cubes 1 and 2 must give what is left up to 4 for every colour.</li><li><strong>Seven of the nine ways need a total that is not in the table.</strong> For example, cube 3 gives Y and Y, Y and B, and cube 4 gives B and B, B and R. Then cubes 1 and 2 must give G 4 times, R 3 times, B 0 times and Y 1 time. That is not in the table.</li><li>The only ways left have cube 3 give <strong>Y and B, and R and G</strong>. Cube 4 gives B and B with Y and G, or B and R with Y and G.</li></ul>
+      <ul class="points"><li><strong>Step 4: case A, cube 4 gives B and B, and Y and G.</strong> Cubes 1 and 2 can then give only these:</li><li>Option 1: cube 1 gives G and R, Y and R. Cube 2 gives B and G, R and Y.</li><li>Option 2: cube 1 gives G and B, Y and R. Cube 2 gives R and Y, G and R.</li><li>H1 and H2 are alike, so say B and B goes to H1. B is then touched twice in H1, so no other pair in H1 may have B.</li><li>Cube 3 must give R and G to H1, because Y and B has B.</li><li>Option 1: cube 2 must give R and Y, because B and G has B. Option 2: cube 1 must give Y and R, because G and B has B.</li><li>Now R is touched twice in H1: once by R and G, once by the R and Y pair.</li><li>The last cube (cube 1 in option 1, cube 2 in option 2) can only give a pair that has R. So R is touched 3 times. It fails.</li></ul>
+      <ul class="points"><li><strong>Step 5: case B, cube 4 gives B and R, and Y and G.</strong> No pair is a double.</li><li>Cubes 1 and 2 give only pairs that join G with B, or Y with R.</li><li>Cubes 3 and 4 give only pairs that join one of G, B with one of Y, R.</li><li>In H1, G and B are touched 4 times in all. Each of the pairs from cubes 3 and 4 touches one of them once. That is 2. So the pairs from cubes 1 and 2 give the other 2: exactly one G-B pair, and then one Y-R pair.</li><li>That uses G, B, Y and R once each. Cubes 3 and 4 must give each colour once more.</li><li>Cube 3 gives Y and B, or R and G. Cube 4 would need to give R and G, or Y and B. It has neither. It fails.</li></ul>
+      <p class="example-intro">The steps of the proof. Press Next step.</p>
+      <div class="viz" data-viz="ex150-proof" data-goto="ex150"></div>
+      <div class="check"><p><strong>Result.</strong> Every case fails, so the cubes of Fig 1.62 cannot be stacked.</p><p><strong>Cross-check.</strong> A computer search tries every choice of pairs for the four cubes. It also finds no stacking.</p></div>
     </article>
     <article class="item" id="r13">
       <div class="item-head"><h3>Rahman 1.3: the conflict graph of a dinner</h3><span class="ref">Rahman Ch. 1, Exercise 3</span></div>
@@ -279,13 +294,46 @@
         <ul class="points">
           <li><strong>Model.</strong> Each person is a vertex. Two vertices are joined when the two people conflict.</li>
           <li><strong>Who does not conflict.</strong> Only people with identical rows. Abir, Dristy, Faria and Jony are identical. Bony and Elis are identical. Snigdha and Subir match nobody.</li>
-          <li><strong>The graph.</strong> It has four classes of sizes 4, 2, 1 and 1. There is no edge inside a class, and every edge between two classes. That gives 28 - 6 - 1 = 21 edges.</li>
+          <li><strong>The graph.</strong> It has four classes of sizes 4, 2, 1 and 1. There is no edge inside a class, and every edge between two classes. We count the edges in four steps.</li>
+          <li><strong>Step 1: all possible edges.</strong> There are 8 people. Every pair of people could have an edge. The number of pairs is
+            $$\binom{8}{2}=\frac{8\times7}{2}=28$$
+            So there are 28 possible edges.</li>
+          <li><strong>Step 2: who has no edge between them.</strong> People with the same food choices do not conflict. There are four classes:
+            <table class="grid"><thead><tr><th scope="col">Class</th><th scope="col">People</th><th scope="col">Size</th></tr></thead><tbody>
+            <tr><td>1</td><td>Abir, Dristy, Faria, Jony</td><td>4</td></tr>
+            <tr><td>2</td><td>Bony, Elis</td><td>2</td></tr>
+            <tr><td>3</td><td>Snigdha</td><td>1</td></tr>
+            <tr><td>4</td><td>Subir</td><td>1</td></tr></tbody></table>
+            Two people in the same class have no edge between them.</li>
+          <li><strong>Step 3: count the pairs with no edge.</strong>
+            <ul class="points"><li>Class 1 has 4 people: \(\binom{4}{2}=\dfrac{4\times3}{2}=6\) pairs.</li><li>Class 2 has 2 people: \(\binom{2}{2}=\dfrac{2\times1}{2}=1\) pair.</li><li>Classes 3 and 4 have 1 person each, so they have no pairs.</li><li>Pairs with no edge: \(6+1=7\).</li></ul></li>
+          <li><strong>Step 4: the edges.</strong> Edges = all pairs minus pairs with no edge.
+            $$E=28-6-1=21$$
+            So the graph has <strong>21 edges</strong>.</li>
           <li><strong>A conflict-free group</strong> has no edge inside it, so it lies inside one class.</li>
           <li><strong>Two groups</strong> can use only two classes. The largest two hold 4 + 2 = 6 people.</li>
           <li><strong>Answer.</strong> 8 - 6 = <strong>2 people</strong> must be absent: Snigdha and Subir.</li>
         </ul>
         <div class="viz" data-viz="r13" data-goto="r13"></div>
       </div></details>
+    </article>
+      <article class="item" id="ex236">
+      <div class="item-head"><h3>Exercise 2.36: shortest path from A to G</h3><span class="ref">Wilson 2.36 (shortest path, Section 2.4)</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The weighted graph of Figure 2.42 gives distances between places. The weight of an edge is its length.</p><p><strong>Question.</strong> Use the shortest path algorithm to find the shortest path from A to G.</p></div>
+      <p><img src="assets/book-figures/ch2-fig2-42.png" alt="Book Figure 2.42: weighted graph for Exercise 2.36" class="book-fig"></p>
+      <p class="muted">Shortest path theory (Dijkstra) is explained in <a class="goto" data-goto="p63"></a>.</p><ul class="points"><li>Wilson's shortest path algorithm. Every vertex gets a label.<ul><li>A permanent label \(l(v)\) (green, written \(l=\ldots\)) is the length of a shortest path from A to \(v\). It is final.</li><li>A temporary label \(t(v)\) (written \(t=\ldots\)) is the best length found so far. It may still fall.</li><li>Start: \(l(A)=0\), and every other vertex has no label yet.</li></ul></li><li>Make A permanent: \(l(A)=0\).<ul><li>B: \(0+30=30\). First label: \(t(B)=30\).</li><li>C: \(0+50=50\). First label: \(t(C)=50\).</li></ul></li><li>Make B permanent: \(l(B)=30\). It has the smallest temporary label.<ul><li>C: \(30+19=49\) is smaller than \(50\). New label: \(t(C)=49\).</li><li>D: \(30+6=36\). First label: \(t(D)=36\).</li><li>E: \(30+40=70\). First label: \(t(E)=70\).</li></ul></li><li>Make D permanent: \(l(D)=36\). It has the smallest temporary label.<ul><li>C: \(36+12=48\) is smaller than \(49\). New label: \(t(C)=48\).</li><li>E: \(36+35=71\) is not smaller than its label, so E keeps its label.</li><li>F: \(36+23=59\). First label: \(t(F)=59\).</li></ul></li><li>Make C permanent: \(l(C)=48\). It has the smallest temporary label.<ul><li>F: \(48+10=58\) is smaller than \(59\). New label: \(t(F)=58\).</li></ul></li><li>Make F permanent: \(l(F)=58\). It has the smallest temporary label.<ul><li>E: \(58+11=69\) is smaller than \(70\). New label: \(t(E)=69\).</li><li>G: \(58+20=78\). First label: \(t(G)=78\).</li></ul></li><li>Make E permanent: \(l(E)=69\). It has the smallest temporary label.<ul><li>G: \(69+8=77\) is smaller than \(78\). New label: \(t(G)=77\).</li></ul></li><li>Make G permanent: \(l(G)=77\). It has the smallest temporary label.<ul><li>No neighbour is left to update.</li></ul></li><li>Read the path back. Start at G and follow the labels back to A.<ul><li>\(A\,B\,D\,C\,F\,E\,G\)</li><li>The shortest path from A to G has length \(l(G)=77\).</li></ul></li></ul><div class="viz" data-viz="s1-e236"></div><div class="check"><p><strong>Answer.</strong> The permanent labels, in order, are $l(A)=0,\ l(B)=30,\ l(D)=36,\ l(C)=48,\ l(F)=58,\ l(E)=69,\ l(G)=77$. The shortest path is $A\,B\,D\,C\,F\,E\,G$, of length 77. This is the answer in the back of the book.</p></div>
+    </article>
+    <article class="item" id="ex238">
+      <div class="item-head"><h3>Exercise 2.38: shortest paths from S to every vertex</h3><span class="ref">Wilson 2.38 (shortest path, Section 2.4)</span></div>
+      <div class="statement"><p><strong>Problem.</strong> The weighted graph of Figure 2.43 has a start vertex S.</p><p><strong>Question.</strong> Find the shortest path from S to each other vertex.</p></div>
+      <p><img src="assets/book-figures/ch2-fig2-43.png" alt="Book Figure 2.43: weighted graph for Exercise 2.38" class="book-fig"></p>
+      <p class="muted">Same method as <a class="goto" data-goto="ex236"></a>. Here we keep going until every vertex is permanent.</p><ul class="points"><li>Wilson's shortest path algorithm. Every vertex gets a label.<ul><li>A permanent label \(l(v)\) (green, written \(l=\ldots\)) is the length of a shortest path from S to \(v\). It is final.</li><li>A temporary label \(t(v)\) (written \(t=\ldots\)) is the best length found so far. It may still fall.</li><li>Start: \(l(S)=0\), and every other vertex has no label yet.</li></ul></li><li>Make S permanent: \(l(S)=0\).<ul><li>A: \(0+1=1\). First label: \(t(A)=1\).</li><li>B: \(0+3=3\). First label: \(t(B)=3\).</li><li>C: \(0+6=6\). First label: \(t(C)=6\).</li></ul></li><li>Make A permanent: \(l(A)=1\). It has the smallest temporary label.<ul><li>D: \(1+2=3\). First label: \(t(D)=3\).</li><li>B: \(1+5=6\) is not smaller than its label, so B keeps its label.</li><li>E: \(1+4=5\). First label: \(t(E)=5\).</li></ul></li><li>Make B permanent: \(l(B)=3\). It has the smallest temporary label.<ul><li>E: \(3+7=10\) is not smaller than its label, so E keeps its label.</li><li>C: \(3+2=5\) is smaller than \(6\). New label: \(t(C)=5\).</li><li>F: \(3+3=6\). First label: \(t(F)=6\).</li></ul></li><li>Make D permanent: \(l(D)=3\). It has the smallest temporary label.<ul><li>E: \(3+1=4\) is smaller than \(5\). New label: \(t(E)=4\).</li><li>T: \(3+7=10\). First label: \(t(T)=10\).</li></ul></li><li>Make E permanent: \(l(E)=4\). It has the smallest temporary label.<ul><li>T: \(4+5=9\) is smaller than \(10\). New label: \(t(T)=9\).</li><li>F: \(4+4=8\) is not smaller than its label, so F keeps its label.</li></ul></li><li>Make C permanent: \(l(C)=5\). It has the smallest temporary label.<ul><li>F: \(5+6=11\) is not smaller than its label, so F keeps its label.</li></ul></li><li>Make F permanent: \(l(F)=6\). It has the smallest temporary label.<ul><li>T: \(6+2=8\) is smaller than \(9\). New label: \(t(T)=8\).</li></ul></li><li>Make T permanent: \(l(T)=8\). It has the smallest temporary label.<ul><li>No neighbour is left to update.</li></ul></li><li>Every vertex now has a permanent label, so we have the shortest path from S to each other vertex.<ul><li>Read each path back along the labels.</li><li>S to A: \(S\,A\), length 1.</li><li>S to B: \(S\,B\), length 3.</li><li>S to C: \(S\,B\,C\), length 5.</li><li>S to D: \(S\,A\,D\), length 3.</li><li>S to E: \(S\,A\,D\,E\), length 4.</li><li>S to F: \(S\,B\,F\), length 6.</li><li>S to T: \(S\,B\,F\,T\), length 8.</li></ul></li></ul><div class="viz" data-viz="s1-e238"></div><div class="check"><p><strong>Answer.</strong> $l(A)=1,\ l(B)=3,\ l(D)=3,\ l(E)=4,\ l(C)=5,\ l(F)=6,\ l(T)=8$. The paths are $S\,A$, $S\,B$, $S\,B\,C$, $S\,A\,D$, $S\,A\,D\,E$, $S\,B\,F$, $S\,B\,F\,T$.</p></div>
+    </article>
+    <article class="item" id="ex07">
+      <div class="item-head"><h3>Exercise 0.7: the Hampton Court maze</h3><span class="ref">Wilson 0.7</span></div>
+      <div class="statement"><p><strong>Problem.</strong> Figure 0.18 shows the Hampton Court maze.</p><p><strong>Question.</strong> Draw a graph with vertices A, B, ..., M that shows the routes through the maze.</p></div>
+      
+      <ul class="points"><li>The full solution, with its figure, is already on the Chapter 0 page: <a class="goto" data-goto="ch0-07"></a>.</li><li>It is not repeated here.</li></ul>
     </article>
   </section>
 
@@ -431,7 +479,7 @@
     </article>
 
     <article class="entry" id="doubt-tree-five-edges">
-      <h3>D2 · Why is a connected graph with 6 vertices and 5 edges a tree?</h3>
+      <h3>D2 · Why is a connected graph with 6 vertices and 5 edges a tree? <span class="gl-mark" title="Not in the CSE 817 exam guideline. It is about trees (Fig 0.14), not modelling. Kept and marked.">Not in guideline</span></h3>
       <p><strong>Question:</strong> The graph is connected and has 5 edges for 6 vertices, so it is a tree. Explain this.</p>
       <p><strong>Answer:</strong></p>
       <ul class="points">
@@ -469,7 +517,7 @@
     </article>
 
     <article class="entry" id="doubt-party-vs-1-48">
-      <h3>D4 · The party has six people, but Exercise 1.48 has five. Are they different problems?</h3>
+      <h3>D4 · The party has six people, but Exercise 1.48 has five. Are they different problems? <span class="gl-mark" title="Not in the CSE 817 exam guideline. It is about Exercise 1.48, which the guideline does not name. Kept and marked.">Not in guideline</span></h3>
       <p><strong>Question:</strong> The party problem uses six people, but <a class="goto" data-goto="ex148">Exercise 1.48</a> uses five. Are they different problems?</p>
       <p><strong>Answer:</strong> Yes. They are two sides of the same fact.</p>
       <ul class="points">
@@ -497,7 +545,7 @@
     </article>
 
     <article class="entry" id="doubt-five-cycle">
-      <h3>D6 · Is it true for every 5-cycle, and are six people not enough?</h3>
+      <h3>D6 · Is it true for every 5-cycle, and are six people not enough? <span class="gl-mark" title="Not in the CSE 817 exam guideline. It is about the five-person case of Exercise 1.48, which the guideline does not name. Kept and marked.">Not in guideline</span></h3>
       <p><strong>Question:</strong> Is it true for every 5-cycle that it has no triangle? Also, is six people not enough?</p>
       <p><strong>Answer:</strong></p>
       <ul class="points">

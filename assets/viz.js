@@ -57,7 +57,7 @@
 
   function drawNode(g, n, size) {
     var grp = el('g', {}, g);
-    var c = el('circle', { cx: n.x, cy: n.y, r: size || 20, class: 'node' }, grp);
+    var c = el('circle', { cx: n.x, cy: n.y, r: n.face ? 15 : (size || 20), class: 'node' + (n.face ? ' face' : '') }, grp);
     var t = el('text', { x: n.x, y: n.y, class: 'lbl', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, grp);
     t.textContent = n.label;
     var s = el('text', { x: n.x, y: n.y + (n.subDy || 40), class: 'sub', 'text-anchor': 'middle' }, grp);
@@ -104,13 +104,15 @@
         var cls = 'edge' + (dotted ? ' dashed' : '') + (e.group ? ' ' + e.group : '') +
                   (hl ? ' hl' : '') + (step.cls && step.cls[e.id] ? ' ' + step.cls[e.id] : '') + (cand ? ' cand' : '') + (shown || cand ? '' : ' hidden');
         E[k].setAttribute('class', cls);
-        if (EL[k]) EL[k].setAttribute('class', 'edge-label' + (shown || cand ? '' : ' hidden'));
+        if (EL[k]) { EL[k].setAttribute('class', 'edge-label' + (shown || cand ? '' : ' hidden')); EL[k].textContent = (step.elabel && step.elabel[e.id] != null) ? step.elabel[e.id] : (e.label || ''); }
       });
       cfg.nodes.forEach(function (n) {
         var st = (step.hn && step.hn[n.id]) || '';
         var g = NE[n.id];
-        g.circle.setAttribute('class', 'node ' + st);
-        g.text.setAttribute('class', 'lbl' + (/start|goal|cur|c1|c2|col/.test(st) ? ' onaccent' : ''));
+        var gone = (step.hide || []).indexOf(n.id) >= 0 ? ' gone' : '';
+        g.circle.setAttribute('class', 'node' + (n.face ? ' face' : '') + ' ' + st + gone);
+        g.text.setAttribute('class', 'lbl' + (n.face ? ' face' : '') + (/start|goal|cur|c[1-6]|col/.test(st) ? ' onaccent' : '') + gone);
+        g.sub.setAttribute('class', 'sub' + gone);
         g.text.textContent = (step.label && step.label[n.id] != null) ? step.label[n.id] : n.label;
         g.sub.textContent = (step.tag && step.tag[n.id] != null) ? step.tag[n.id] : (n.sub || '');
       });
@@ -201,7 +203,7 @@
     return KEY_WORDS.test(plain) ? '<span class="cap-key">' + sentence + '</span>' : sentence;
   }
   function renderCaption(box, html) {
-    var parts = html.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var parts = html.split('¦').reduce(function (a, seg) { return a.concat(seg.split(/(?<=[.!?])\s+(?=[A-Z<\\])/)); }, []).map(function (p) { return p.trim(); }).filter(Boolean);
     if (parts.length <= 1) { box.innerHTML = keyed(html); return; }
     var ul = document.createElement('ul');
     ul.className = 'points cap-list';
@@ -271,6 +273,7 @@
       if (cfg.kind === 'graph') {
         renderer(steps[i]);
         renderCaption(cap, steps[i].text);
+        if (window.MathJax && MathJax.typesetPromise) { var vz = cap.closest('.viz') || cap.parentNode; MathJax.typesetPromise([vz]); }
       } else if (cfg.kind === 'boat') {
         renderer(i);
         renderCaption(cap, cfg.texts[i]);

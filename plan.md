@@ -166,7 +166,7 @@ Day 7 is the heaviest. If you slip, cut the stars first: problems marked with th
 - **Book exercises:** W 6.11s, 6.13s, 6.15s (Hall conditions and k-connectivity via Hall), W 6.18s (cuts in the network of Fig 6.16), W 6.22s (several sources and sinks). VS-Q 50 (kappa <= lambda <= delta), 51 (example with strict inequalities), 53 (Harary graph is k-connected). N-ex 6.10 (edge connectivity between A and B).
 - **Outline:** PP 66 (disjoint paths, Menger-style), 67 (Hall's theorem applied to projects), 68 (bipartite matching bound), 69 (swap sides), 70 (perfect matching of K_{r,s}), 71 (Dirac theorem, stretch), 72 (cycles of degree 2), 73 (degree 3 connected graphs).
 - **Bonus (not in outline):** 2018 A-2(b) asks you to extend an r x s Latin rectangle to a Latin square. That is a Hall's theorem argument, so use PP 67 and W 6.1.
-- **2018 link:** A-3 (Menger and max-flow min-cut), B-3(c) (augmenting paths and residual capacity), B-4(a) (Ford-Fulkerson).
+- **2018 link:** A-3 (Menger and max-flow min-cut), B-4(a) (residual capacity, augmenting paths, Ford-Fulkerson), A-2(b) (Latin rectangle, a Hall application). The old B-3(c) was the Chinese postman question, so it is removed.
 - **Done when:** you can state Menger's theorem and max-flow min-cut and run Ford-Fulkerson on a 6-node network.
 
 ---

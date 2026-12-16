@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 10: Planar graphs</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/study.css">
+<script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] } };</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-section="10">
+
+<nav class="topbar" aria-label="Breadcrumb">
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">←</span> Back to the study plan</a>
+  <span class="crumb">Graph theory, section 10 of 14</span>
+</nav>
+
+<main class="sheet">
+
+  <header>
+<h1>Section 10: Planar graphs</h1>
+<p class="muted">Euler's formula, the edge bounds, and why K5 and K3,3 are not planar.</p>
+<p>If something is already explained on another page, it is not written again here. Follow the link.</p>
+</header>
+<p class="gl-legend"><span class="gl-mark gl-ok">In guideline</span> marks material the exam guideline asks for (Euler's formula and its proof, the bounds, why K<sub>5</sub> and K<sub>3,3</sub> are not planar, regions, PP 54 to 58, NX section 3 and the listed Wilson exercises). <span class="gl-mark">Not in guideline</span> marks material outside it. It is kept and marked.</p>
+
+<nav class="index" aria-label="Parts of this section"><a href="#refs">What it covers</a><a href="#concepts">Theory</a><a href="#exercises">Wilson exercises</a><a href="#pps">Outline problems</a><a href="#nx">NX section 3</a><a href="#pending">Left out</a><a href="#doubts">My doubts</a></nav>
+<section class="notation" aria-labelledby="notation-h"><h2 id="notation-h">Notation used on this page</h2><table class="grid"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>\(V,\ E,\ R\)</td><td>The number of vertices, edges and regions (faces) of a plane graph. The exam outline writes \(V,E,R\). Wilson writes \(n,m,f\).</td></tr><tr><td>region, face</td><td>A part of the plane cut off by a plane drawing. The <strong>infinite face</strong> is the one that is not bounded.</td></tr><tr><td>degree of a region*</td><td>The number of edges on its boundary. A bridge counts twice. (Not in Wilson. It comes from the outline.)</td></tr><tr><td>\(K_n,\ K_{r,s}\)</td><td>The complete graph, and the complete bipartite graph.</td></tr><tr><td>girth</td><td>The length of a shortest cycle.</td></tr><tr><td>homeomorphic, contractible</td><td>Defined in Concept <a class="goto" data-goto="pl3"></a>.</td></tr><tr><td>\(cr(G)\)</td><td>The crossing number of \(G\).</td></tr><tr><td>\(\overline G\)</td><td>The complement of \(G\).</td></tr></tbody></table></section>
+<section class="part" id="refs" aria-labelledby="refs-h"><h2 id="refs-h">What this section covers</h2><table class="grid"><thead><tr><th scope="col">Exam guideline item</th><th scope="col">Where</th></tr></thead><tbody><tr><td>Euler's formula \(V-E+R=2\) and its proof by induction (a tree; otherwise delete an edge of a cycle, which merges two regions)</td><td><a class="goto" data-goto="pl5"></a></td></tr><tr><td>Counting pairs (edge, region) to get \(E\le 3V-6\), and \(E\le 2V-4\) without triangles</td><td><a class="goto" data-goto="pl4"></a>, <a class="goto" data-goto="pl6"></a></td></tr><tr><td>Why \(K_5\) and \(K_{3,3}\) are not planar</td><td><a class="goto" data-goto="pl2"></a>, <a class="goto" data-goto="pl7"></a></td></tr><tr><td>The number of regions of a given planar graph</td><td><a class="goto" data-goto="pl5"></a>, <a class="goto" data-goto="w4-13"></a></td></tr><tr><td>PP 56, 57, 54, 58, 55</td><td><a class="goto" data-goto="pp56"></a>, <a class="goto" data-goto="pp57"></a>, <a class="goto" data-goto="pp54"></a>, <a class="goto" data-goto="pp58"></a>, <a class="goto" data-goto="pp55"></a></td></tr><tr><td>NX, section 3 (the planarity part; the colouring part is in Section 11)</td><td><a class="goto" data-goto="nx3"></a>, <a class="goto" data-goto="nx3try"></a>, <a class="goto" data-goto="nx3mcq"></a></td></tr><tr><td>Wilson 4.2: Theorem 4.5 and its proof, Corollaries 4.8 and 4.9, Theorem 4.10</td><td><a class="goto" data-goto="pl5"></a>, <a class="goto" data-goto="pl6"></a>, <a class="goto" data-goto="pl7"></a>, <a class="goto" data-goto="pl8"></a></td></tr><tr><td>Wilson Exercises 4.4, 4.13, 4.15, 4.16, 4.17, 4.19(i) and 5.8(i)</td><td><a class="goto" data-goto="w4-4"></a>, <a class="goto" data-goto="w4-13"></a>, <a class="goto" data-goto="w4-15"></a>, <a class="goto" data-goto="w4-16"></a>, <a class="goto" data-goto="w4-17"></a>, <a class="goto" data-goto="w4-19"></a>, <a class="goto" data-goto="w5-8"></a></td></tr><tr><td><em>Added because you asked:</em> Wilson 4.1 in full (without infinite planar graphs and Theorem 4.4), and Corollaries 4.6 and 4.7</td><td><a class="goto" data-goto="pl1"></a>, <a class="goto" data-goto="pl2"></a>, <a class="goto" data-goto="pl3"></a>, <a class="goto" data-goto="pl5"></a></td></tr></tbody></table></section>
+<section class="part" id="concepts" aria-labelledby="concepts-h"><h2 id="concepts-h">Theory</h2>
+<article class="concept" id="pl1"><h3>10.1 Planar graphs and plane drawings<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: drawing a graph on paper</summary><div><p>You can draw a graph on paper in many ways. Sometimes two edges cross. Sometimes you can move things around so that no edges cross. A graph is planar if there is a way to draw it with no crossings.</p></div></details><h4 class="sub-h">What it says</h4><ul class="points"><li>A graph is <strong>planar</strong> if it can be drawn in the plane with no crossings. That means no two edges meet, except at a vertex they both touch.</li><li>Such a drawing is a <strong>plane drawing</strong>. A graph drawn like this is a <strong>plane graph</strong>.</li><li>Example: \(K_4\) is planar. Drawing 1 has a crossing, so it is not a plane drawing. Drawings 2 and 3 are plane drawings of \(K_4\).</li><li>Can every planar graph be drawn with straight lines? <strong>Yes.</strong> Wagner (1936) and Fáry (1948) proved: every simple planar graph can be drawn with straight lines. Drawing 3 does it for \(K_4\).</li><li>A loop or a multiple edge cannot be a straight line. So this result is only for simple graphs.</li></ul><div class="viz" data-viz="s10-k4"></div></article>
+<article class="concept" id="pl2"><h3>10.2 K<sub>3,3</sub> and K<sub>5</sub> are not planar (Theorem 4.1)<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: two graphs that cannot be flattened</summary><div><p>Try to draw K5 (five points, all joined) or K3,3 (three houses joined to three wells) with no crossings. You always get a crossing. Here we prove it. These two graphs are the key to all non-planar graphs.</p></div></details><h4 class="sub-h">Theorem 4.1</h4><div class="book-def"><p><strong>Theorem 4.1.</strong> \(K_{3,3}\) and \(K_5\) are non-planar. We give two proofs. The first (here) draws the graph. The second (in <a class="goto" data-goto="pl7"></a>) counts edges.</p></div><h4 class="sub-h">Proof for K<sub>3,3</sub></h4><ul class="points"><li>\(K_{3,3}\) has three vertices on each side, and every vertex is joined to the three on the other side. It has 9 edges.</li><li>It has a cycle of length 6: \(u,v,w,x,y,z,u\). In a plane drawing this cycle is drawn as a hexagon.</li><li>The edge \(wz\) lies wholly inside the hexagon or wholly outside it. Say inside. (Outside is the same.)</li><li>The edge \(ux\) must not cross \(wz\). So it lies outside.</li><li>The edge \(vy\) has no place. Inside, it crosses \(wz\). Outside, it crosses \(ux\).</li><li>This is a contradiction. So \(K_{3,3}\) is not planar.</li></ul><div class="viz" data-viz="s10-k33"></div><h4 class="sub-h">Proof for K<sub>5</sub></h4><ul class="points"><li>\(K_5\) has five vertices, and every two are joined. It has 10 edges.</li><li>It has a cycle of length 5: \(v,w,x,y,z,v\). In a plane drawing this cycle is a pentagon.</li><li>The edge \(wz\) lies wholly inside or wholly outside. Say inside.</li><li>The edges \(vx\) and \(vy\) must not cross \(wz\). So both lie outside.</li><li>The edge \(xz\) must not cross \(vy\). So it lies inside.</li><li>In the same way \(wy\) must lie inside.</li><li>But \(wy\) and \(xz\) cross. This is a contradiction. So \(K_5\) is not planar.</li></ul><div class="viz" data-viz="s10-k5"></div><h4 class="sub-h">The crossing number</h4><ul class="points"><li>The <strong>crossing number</strong> \(cr(G)\) is the smallest number of crossings (of two edges) in any drawing of \(G\) in the plane.</li><li>Every planar graph has \(cr(G)=0\).</li><li>\(K_5\) can be drawn with one crossing. \(K_{3,3}\) can be drawn with one crossing.</li><li>Both are not planar, so each needs at least one crossing. So \(cr(K_5)=cr(K_{3,3})=1\).</li><li>For most graphs we know little about \(cr(G)\). Even for most complete graphs and complete bipartite graphs it is unknown.</li></ul><div class="viz" data-viz="s10-cr"></div></article>
+<article class="concept" id="pl3"><h3>10.3 Kuratowski's theorem (Theorems 4.2 and 4.3)<span class="gl-mark">Not in guideline</span></h3><details class="background"><summary>Background: every non-planar graph hides K5 or K3,3</summary><div><p>A graph is not planar when it holds a copy of K5 or K3,3 inside it. The copy may be stretched: long paths can stand in for edges. Kuratowski showed this is the only reason a graph fails to be planar.</p></div></details><h4 class="sub-h">Facts about subgraphs</h4><ul class="points"><li>Every subgraph of a planar graph is planar.</li><li>So any graph with a non-planar subgraph is non-planar.</li><li>So any graph with \(K_{3,3}\) or \(K_5\) as a subgraph is non-planar.</li></ul><h4 class="sub-h">Homeomorphic graphs</h4><ul class="points"><li>Two graphs are <strong>homeomorphic</strong> if both can be obtained from the same graph by inserting new vertices of degree 2 into its edges.</li><li>Example: any two cycle graphs are homeomorphic. A triangle and a hexagon both come from the triangle.</li><li>Example: two graphs made from \(K_4\) by inserting vertices of degree 2 are homeomorphic.</li><li>Inserting or deleting vertices of degree 2 does not change whether a graph is planar.</li></ul><div class="viz" data-viz="s10-cyc"></div><div class="viz" data-viz="s10-hom"></div><h4 class="sub-h">Theorem 4.2 (Kuratowski, 1930)</h4><div class="book-def"><p><strong>Theorem 4.2.</strong> A graph is planar if and only if it contains no subgraph homeomorphic to \(K_5\) or \(K_{3,3}\).</p></div><ul class="points"><li>The proof is long. The book leaves it out.</li><li>Example: this graph \(G\) has a subgraph that is \(K_{3,3}\) with one edge cut by a new vertex \(m\). So \(G\) is not planar.</li></ul><div class="viz" data-viz="s10-kex"></div><h4 class="sub-h">Contractible graphs and Theorem 4.3</h4><ul class="points"><li>To <strong>contract</strong> an edge, squeeze it to a point. Its two ends become one vertex.</li><li>A graph \(H\) is <strong>contractible</strong> to \(K_5\) or \(K_{3,3}\) if we can get \(K_5\) or \(K_{3,3}\) by contracting edges of \(H\) one after another.</li><li>Example: the Petersen graph is contractible to \(K_5\). Contract the five spokes.</li></ul><div class="viz" data-viz="s10-con"></div><div class="book-def"><p><strong>Theorem 4.3.</strong> A graph is planar if and only if it contains no subgraph contractible to \(K_5\) or \(K_{3,3}\).</p></div><h4 class="sub-h">Sketch of the proof of Theorem 4.3</h4><ul class="points"><li>If \(G\) is not planar, Theorem 4.2 gives a subgraph \(H\) homeomorphic to \(K_5\) or \(K_{3,3}\). Contract the edges at the vertices of degree 2. Then \(H\) is contractible to \(K_5\) or \(K_{3,3}\).</li><li>Now the other way. Suppose \(G\) has a subgraph \(H\) contractible to \(K_{3,3}\). A vertex \(v\) of \(K_{3,3}\) came from contracting a connected subgraph \(H_v\). Its three edges \(e_1,e_2,e_3\) leave \(H_v\) at vertices \(v_1,v_2,v_3\).</li><li>Inside \(H_v\) there is a vertex \(w\) and three paths from \(w\) to \(v_1,v_2,v_3\) that meet only at \(w\). (If \(v_1,v_2,v_3\) are not all different, the paths are shorter.)</li><li>Replace \(H_v\) by \(w\) and the three paths. Do this for every vertex. We get a subgraph homeomorphic to \(K_{3,3}\). By Theorem 4.2, \(G\) is not planar.</li><li>The argument for \(K_5\) is similar. The details are harder, because the result can be homeomorphic to \(K_5\) or to \(K_{3,3}\).</li></ul><div class="viz" data-viz="s10-sk"></div></article>
+<article class="concept" id="pl4"><h3>10.4 Faces (regions) of a plane graph<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: cutting the page with a drawing</summary><div><p>A plane drawing cuts the page into pieces. Each piece is a face, or region. One piece goes on for ever. It is the infinite face.</p></div></details><h4 class="sub-h">What it says</h4><ul class="points"><li>A plane drawing of a planar graph divides the points of the plane that are not on the graph into <strong>regions</strong>. The book calls them <strong>faces</strong>.</li><li>Figure 4.14 has four faces, \(f_1,f_2,f_3,f_4\).</li><li>The face \(f_4\) is not bounded. It is the <strong>infinite face</strong>.</li><li>Any face can be the infinite face. Map the graph onto a sphere (stereographic projection). Turn the sphere so a chosen face holds the north pole. Project down again.</li><li>The <strong>degree of a region</strong>* is the number of edges on its boundary. A bridge, with the same region on both sides, is counted twice.</li><li>The region degrees add up to \(2E\). Each edge has two sides.</li></ul><div class="viz" data-viz="s10-faces"></div></article>
+<article class="concept" id="pl5"><h3>10.5 Euler's formula (Theorem 4.5) and its corollaries 4.6 and 4.7<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: a count that never changes</summary><div><p>Count the corners, the lines and the pieces of a flat drawing. Then do corners minus lines plus pieces. For a connected drawing the answer is always 2. Adding a line that makes a new piece adds one to the lines and one to the pieces. So the answer stays the same.</p></div></details><h4 class="sub-h">Theorem 4.5 (Euler, 1750)</h4><div class="book-def"><p><strong>Theorem 4.5.</strong> Let \(G\) be a plane drawing of a connected planar graph with \(V\) vertices, \(E\) edges and \(R\) regions. Then<div class="math">$$V-E+R=2$$</div></p></div><ul class="points"><li>Wilson writes \(n,m,f\) for \(V,E,R\). The exam outline writes \(V,E,R\).</li><li>Example: Figure 4.14 has \(V=11\), \(E=13\), \(R=4\). So \(11-13+4=2\).</li><li>Because of this, every plane drawing of the same connected planar graph has the same number of regions: \(R=2-V+E\).</li></ul><h4 class="sub-h">Proof by induction on E</h4><ol class="steps"><li><strong>Base case, \(E=0\).</strong> A connected graph with no edges is one vertex. So \(V=1\) and \(R=1\) (the infinite region). \(1-0+1=2\).</li><li><strong>If \(G\) is a tree.</strong> Then \(E=V-1\) and \(R=1\). So \(V-E+R=V-(V-1)+1=2\).</li><li><strong>If \(G\) is not a tree.</strong> It has a cycle. Let \(e\) be an edge on a cycle.</li><li>Delete \(e\). The two regions on its sides become one. \(G-e\) is connected with \(V\) vertices, \(E-1\) edges and \(R-1\) regions.</li><li>\(G-e\) has fewer edges. By the induction hypothesis \(V-(E-1)+(R-1)=2\).</li><li>This says \(V-E+R=2\). So the formula holds for \(G\).</li></ol><div class="viz" data-viz="s10-euler"></div><h4 class="sub-h">Corollary 4.6: polyhedra</h4><ul class="points"><li>Euler's formula is also called Euler's polyhedron formula. For a cube \(V=8\), \(E=12\), \(R=6\), and \(8-12+6=2\).</li><li>Project the polyhedron onto its circumsphere. Then use stereographic projection to flatten it to the plane. We get a <strong>polyhedral graph</strong>: a 3-connected plane graph where every face is bounded by a polygon.</li><li><strong>Corollary 4.6.</strong> For a polyhedral graph, \(V-E+R=2\).</li></ul><div class="viz" data-viz="s10-poly"></div><h4 class="sub-h">Corollary 4.7: disconnected graphs</h4><div class="book-def"><p><strong>Corollary 4.7.</strong> Let \(G\) be a plane graph with \(V\) vertices, \(E\) edges, \(R\) regions and \(k\) components. Then<div class="math">$$V-E+R=k+1$$</div></p></div><ul class="points"><li>Proof: apply Euler's formula to each component alone. Each gives 2.</li><li>Add the results. The infinite region was counted once for each component. Count it only once.</li><li>So \(V-E+R=2k-(k-1)=k+1\).</li></ul><div class="viz" data-viz="s10-comp"></div></article>
+<article class="concept" id="pl6"><h3>10.6 The bounds E ≤ 3V − 6 and E ≤ 2V − 4 (Corollary 4.8)<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: counting the sides of the regions</summary><div><p>Every region has some number of sides. Every edge is the side of two regions. If every region needs at least 3 sides, you cannot have too many regions. That limits the number of edges.</p></div></details><h4 class="sub-h">Corollary 4.8</h4><div class="book-def"><p><strong>Corollary 4.8.</strong> (i) If \(G\) is a simple connected planar graph with \(V\ge 3\) vertices and \(E\) edges, then<div class="math">$$E\le 3V-6$$</div>(ii) If, in addition, \(G\) has no triangles, then<div class="math">$$E\le 2V-4$$</div></p></div><h4 class="sub-h">Proof of (i): count the pairs (edge, region)</h4><ul class="points"><li>Take a plane drawing of \(G\). Add up the degrees of all regions.</li><li>Each edge has two sides. So each edge is counted twice. The sum is \(2E\).</li><li>In a simple graph with at least 3 vertices every region has degree at least 3. So the sum is at least \(3R\).</li><li>So \(3R\le 2E\).</li><li>Put in Euler's formula, \(R=E-V+2\). Then \(3(E-V+2)\le 2E\).</li><li>This simplifies to \(E\le 3V-6\).</li></ul><div class="math">$$3R\le 2E,\qquad R=E-V+2\ \Longrightarrow\ E\le 3V-6$$</div><div class="viz" data-viz="s10-b3"></div><h4 class="sub-h">Proof of (ii): no triangles</h4><ul class="points"><li>With no triangles, every region has degree at least 4.</li><li>So \(4R\le 2E\). Put in \(R=E-V+2\): \(4(E-V+2)\le 2E\).</li><li>This simplifies to \(E\le 2V-4\).</li><li>Equality holds for the cube: every region has degree exactly 4.</li></ul><div class="math">$$4R\le 2E,\qquad R=E-V+2\ \Longrightarrow\ E\le 2V-4$$</div><div class="viz" data-viz="s10-b4"></div><h4 class="sub-h">When is the bound exact?</h4><ul class="points"><li>If \(E=3V-6\), then \(R=E-V+2=2V-4\) and \(3R=2E\). Every region has degree at least 3, and they add up to \(3R\). So every region has degree exactly 3: every region is a triangle.</li><li>Example: the octahedron has \(V=6\), \(E=12=3\cdot6-6\), and all 8 regions are triangles.</li><li>Also, from (i): \(R=E-V+2\le(3V-6)-V+2=2V-4\).</li></ul><div class="viz" data-viz="s10-eq"></div></article>
+<article class="concept" id="pl7"><h3>10.7 K<sub>5</sub> and K<sub>3,3</sub> again, by counting (Corollary 4.9)<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: a second proof</summary><div><p>We already drew K5 and K3,3 and saw they fail. Now we use the edge bounds. If a graph breaks the bound, it cannot be planar.</p></div></details><div class="book-def"><p><strong>Corollary 4.9.</strong> \(K_5\) and \(K_{3,3}\) are non-planar.</p></div><ul class="points"><li>\(K_5\) has \(V=5\) and \(E=10\). If it were planar, Corollary 4.8(i) would give \(E\le 3V-6=9\). But \(10\le 9\) is false.</li><li>\(K_{3,3}\) has \(V=6\) and \(E=9\). It is bipartite, so it has no triangles. If it were planar, Corollary 4.8(ii) would give \(E\le 2V-4=8\). But \(9\le 8\) is false.</li></ul><div class="math">$$K_5:\ 10\le 3\cdot5-6=9\ \text{false},\qquad K_{3,3}:\ 9\le 2\cdot6-4=8\ \text{false}$$</div><div class="viz" data-viz="s10-c49"></div></article>
+<article class="concept" id="pl8"><h3>10.8 A vertex of degree at most 5 (Theorem 4.10)<span class="gl-mark gl-ok">In guideline</span></h3><details class="background"><summary>Background: planar graphs are never crowded</summary><div><p>In a flat drawing, edges cannot be crowded everywhere. So somewhere there must be a vertex with few edges. In fact there is one with at most 5.</p></div></details><div class="book-def"><p><strong>Theorem 4.10.</strong> Every simple planar graph \(G\) has a vertex of degree at most 5.</p></div><ul class="points"><li>We may assume \(G\) is connected and has at least 3 vertices. (A component with 1 or 2 vertices has all degrees at most 1.)</li><li>The degrees add up to \(2E\).</li><li>Suppose every vertex has degree at least 6. Then \(2E\ge 6V\), so \(3V\le E\).</li><li>But Corollary 4.8(i) says \(E\le 3V-6\). So \(3V\le E\le 3V-6\). That is false.</li><li>So some vertex has degree at most 5.</li><li>The icosahedron has all degrees equal to 5. So 5 cannot be made smaller.</li></ul><div class="math">$$6V\le 2E\ \Longrightarrow\ 3V\le E\le 3V-6\ \text{(false)}$$</div><div class="viz" data-viz="s10-deg5"></div></article>
+</section>
+<section class="part" id="exercises" aria-labelledby="exercises-h"><h2 id="exercises-h">Wilson exercises</h2>
+<article class="item" id="w4-4"><div class="item-head"><h3>Exercise 4.4: which complete and complete bipartite graphs are planar?<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> A complete graph \(K_n\) joins every two of \(n\) vertices. A complete bipartite graph \(K_{r,s}\) has \(r\) vertices on one side and \(s\) on the other, and joins every vertex to all those on the other side.</p><p><strong>Question.</strong> Which \(K_n\) and which \(K_{r,s}\) are planar?</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li><strong>\(K_n\).</strong>
+<ul>
+<li>\(K_1,K_2,K_3,K_4\) are planar. \(K_4\) is a triangle with a vertex inside.</li>
+<li>\(K_5\) is not planar.</li>
+<li>For \(n\ge5\), \(K_n\) contains \(K_5\) as a subgraph, so it is not planar.</li>
+</ul></li>
+<li><strong>Answer for \(K_n\):</strong> planar exactly when \(n\le4\).</li>
+<li><strong>\(K_{r,s}\)</strong> with \(r\le s\).
+<ul>
+<li>If \(r=1\), it is a star: planar.</li>
+<li>If \(r=2\), put the two hub vertices at the top and bottom and the other \(s\) vertices in a row between them: planar.</li>
+<li>If \(r\ge3\), then \(s\ge3\) too. So \(K_{r,s}\) contains \(K_{3,3}\) as a subgraph. It is not planar.</li>
+</ul></li>
+<li><strong>Answer for \(K_{r,s}\):</strong> planar exactly when \(r\le2\).</li></ul><div class="viz" data-viz="s10-e44"></div></div></details></article>
+<article class="item" id="w4-13"><div class="item-head"><h3>Exercise 4.13: verify Euler's formula<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> The wheel \(W_8\) is a hub joined to every vertex of a 7-cycle. It has 8 vertices.</p><p><strong>Question.</strong> Verify Euler's formula, \(V-E+R=2\), for (i) the wheel \(W_8\). (ii) the octahedron graph. (iii) the graph of Figure 4.13. (iv) \(K_{2,7}\).</p></div><details class="solution" open><summary>Solution</summary><div><h4 class="sub-h">(i) The wheel W<sub>8</sub></h4><ul class="points"><li>\(V=8\), \(E=7+7=14\), \(R=8\) (seven triangles and the outside).</li><li>\(8-14+8=2\).</li></ul><div class="viz" data-viz="s10-e413a"></div><h4 class="sub-h">(ii) The octahedron</h4><ul class="points"><li>\(V=6\), \(E=12\), \(R=8\).</li><li>\(6-12+8=2\).</li></ul><div class="viz" data-viz="s10-e413b"></div><h4 class="sub-h">(iii) Figure 4.13</h4><figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch4-fig4-13.png" alt="Book Figure 4.13" style="max-width:420px;width:100%;background:#fff"><figcaption class="muted">Book Figure 4.13 (screenshot from Wilson).</figcaption></figure><ul class="points"><li>\(V=9\), \(E=15\), \(R=8\) (faces \(f_1\) to \(f_8\)).</li><li>\(9-15+8=2\).</li></ul><div class="viz" data-viz="s10-e413c"></div><h4 class="sub-h">(iv) K<sub>2,7</sub></h4><ul class="points"><li>\(V=9\), \(E=14\), \(R=7\) (six four-sided faces between neighbours, and the outside).</li><li>\(9-14+7=2\).</li></ul><div class="viz" data-viz="s10-e413d"></div></div></details></article>
+<article class="item" id="w4-15"><div class="item-head"><h3>Exercise 4.15: girth 5 and the Petersen graph<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> The <strong>girth</strong> of a graph is the length of its shortest cycle.</p><p><strong>Question.</strong> (i) Use Euler's formula to prove: if \(G\) is a connected planar graph of girth 5 with \(n\) vertices and \(m\) edges, then \(m\le\frac53(n-2)\). Deduce that the Petersen graph is not planar. (ii) Find an inequality like this for connected planar graphs of girth \(r\).</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li><strong>(i)</strong> Take a plane drawing.
+<ul>
+<li>No cycle has length less than 5. So every region has at least 5 edges on its boundary.</li>
+<li>The region degrees add up to \(2m\). So \(5f\le 2m\).</li>
+</ul></li>
+<li>Use Euler: \(f=m-n+2\).
+<ul>
+<li>So \(5(m-n+2)\le 2m\).</li>
+<li>This gives \(3m\le 5n-10\), that is \(m\le\frac53(n-2)\).</li>
+</ul></li>
+<li>The Petersen graph has \(n=10\), \(m=15\) and girth 5.
+<ul>
+<li>If it were planar then \(15\le\frac53\cdot8=\frac{40}{3}\).</li>
+<li>This is false. So it is not planar.</li>
+</ul></li>
+<li><strong>(ii)</strong> If \(G\) has girth \(r\), every region has at least \(r\) edges.
+<ul>
+<li>So \(rf\le 2m\).</li>
+<li>With \(f=m-n+2\) this gives the bound below.</li>
+</ul></li>
+<li>Check:
+<ul>
+<li>\(r=3\) gives \(3n-6\).</li>
+<li>\(r=4\) gives \(2n-4\).</li>
+<li>\(r=5\) gives \(\frac53(n-2)\).</li>
+</ul></li></ul><div class="math">$$m\le \frac{r\,(n-2)}{r-2}$$</div><div class="viz" data-viz="s10-e415"></div></div></details></article>
+<article class="item" id="w4-16"><div class="item-head"><h3>Exercise 4.16: pentagons and hexagons<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> Let \(G\) be a polyhedron (or polyhedral graph). Each of its faces is a pentagon or a hexagon.</p><p><strong>Question.</strong> (i) Use Euler's formula to show that \(G\) has at least 12 pentagonal faces. (ii) Show that if exactly three faces meet at each vertex (like a football), then \(G\) has exactly 12 pentagonal faces.</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li>Let \(p\) be the number of pentagons and \(h\) the number of hexagons.
+<ul>
+<li>So \(f=p+h\).</li>
+<li>Each edge is on two faces. So \(2m=5p+6h\).</li>
+</ul></li>
+<li><strong>(i)</strong> The question does not say this, but it is true for every polyhedron: at least 3 edges (and 3 faces) meet at each vertex.
+<ul>
+<li>So every vertex has degree at least 3.</li>
+<li>So \(3n\le 2m\), which gives \(n\le 2m/3\).</li>
+</ul></li>
+<li>Use Euler: \(2=n-m+f\le \frac{2m}{3}-m+f=f-\frac m3\).
+<ul>
+<li>So \(m\le 3f-6\), and \(2m\le 6f-12\).</li>
+</ul></li>
+<li>Put in \(2m=5p+6h\) and \(f=p+h\): \(5p+6h\le 6p+6h-12\).
+<ul>
+<li>This gives \(p\ge12\).</li>
+</ul></li>
+<li><strong>(ii)</strong> If three faces meet at each vertex, every vertex has degree 3.
+<ul>
+<li>So \(3n=2m\) exactly, and the step \(n\le2m/3\) is an equality.</li>
+<li>So \(2=f-\frac m3\), that is \(2m=6f-12\).</li>
+<li>Then \(5p+6h=6p+6h-12\), so \(p=12\) exactly.</li>
+</ul></li></ul><div class="math">$$5p+6h=2m,\qquad 2m\le 6(p+h)-12\ \Longrightarrow\ p\ge 12$$</div><div class="viz" data-viz="s10-e416"></div></div></details></article>
+<article class="item" id="w4-17"><div class="item-head"><h3>Exercise 4.17: a face with at most four edges<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> Let \(G\) be a simple plane graph with fewer than 12 faces. Every vertex has degree at least 3.</p><p><strong>Question.</strong> (i) Use Euler's formula to prove that \(G\) has a face bounded by at most four edges. (ii) Show by an example that (i) is false if \(G\) has 12 faces.</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li><strong>(i)</strong> Suppose, for contradiction, that every face has at least 5 edges.</li>
+<li>Count the face sides. The face degrees add up to \(2m\). Each is at least 5. So \(5f\le 2m\).</li>
+<li>Count the vertex ends. The vertex degrees add up to \(2m\). Each is at least 3. So \(3n\le 2m\).</li>
+<li>The question does not say \(G\) is connected.
+<ul>
+<li>If \(G\) is connected, Euler's formula is exact: \(n-m+f=2\).</li>
+<li>If \(G\) has \(k\) components (separate pieces), it is \(n-m+f=k+1\).</li>
+<li>Since \(k\ge1\), \(k+1\ge2\). So in every case \(n-m+f\ge 2\).</li>
+</ul></li>
+<li>Put \(n\le \frac{2m}{3}\) and \(f\le \frac{2m}{5}\) into Euler:
+<div class="math">$$2\le n-m+f\le \frac{2m}{3}-m+\frac{2m}{5}=\frac{m}{15}$$</div>
+This gives \(m\ge30\).</li>
+<li>Also get \(f\) another way.
+<ul>
+<li>From \(n-m+f\ge2\), move \(m\) and \(n\) to the other side: \(f\ge m-n+2\).</li>
+<li>Since \(n\le\frac{2m}{3}\), a smaller \(n\) makes \(m-n\) bigger. So \(f\ge m-\frac{2m}{3}+2=\frac m3+2\).</li>
+<li>With \(m\ge30\): \(f\ge 10+2=12\).</li>
+</ul></li>
+<li>But \(f<12\). This is a contradiction. So some face has at most 4 edges.</li>
+<li><strong>(ii)</strong> The dodecahedron has 12 faces. Every vertex has degree 3. Every face is a pentagon. No face has at most 4 edges.</li></ul><div class="math">$$2\le n-m+f\le \frac{2m}{3}-m+\frac{2m}{5}=\frac{m}{15}\ \Longrightarrow\ m\ge 30\ \Longrightarrow\ f\ge 12$$</div><div class="viz" data-viz="s10-e417"></div></div></details></article>
+<article class="item" id="w4-19"><div class="item-head"><h3>Exercise 4.19(i): a graph and its complement<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> Let \(G\) be a simple graph with at least 11 vertices. Let \(\overline G\) be its complement. (The complement joins two vertices exactly when \(G\) does not.)</p><p><strong>Question.</strong> Prove that \(G\) and \(\overline G\) cannot both be planar.</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li>Let \(G\) have \(n\ge11\) vertices.</li>
+<li>Count the edges of both graphs.
+<ul>
+<li>Every pair of vertices is an edge of \(G\) or of \(\overline G\), and not both.</li>
+<li>So \(E(G)+E(\overline G)=\frac{n(n-1)}{2}\), the number of all pairs.</li>
+</ul></li>
+<li>Suppose both are planar.
+<ul>
+<li>If \(G\) is planar, Corollary 4.8(i) gives \(E(G)\le 3n-6\).</li>
+<li>If \(\overline G\) is planar, it gives the same bound: \(E(\overline G)\le 3n-6\).</li>
+<li>If a graph is not connected, the bound still holds for \(n\ge3\) (see PP 55).</li>
+<li>Add the two bounds: \(E(G)+E(\overline G)\le(3n-6)+(3n-6)=2(3n-6)\). The 2 is there because there are two graphs.</li>
+<li>The left side is \(\frac{n(n-1)}{2}\). So \(\frac{n(n-1)}{2}\le 2(3n-6)\).</li>
+</ul></li>
+<li>Simplify.
+<ul>
+<li>This becomes \(n^2-13n+24\le0\).</li>
+<li>That means \(n\le10\). (The roots are about 2.2 and 10.8.)</li>
+</ul></li>
+<li>But \(n\ge11\). This is a contradiction. For \(n=11\): \(55\le54\) is false.</li></ul><div class="math">$$\binom n2\le 2(3n-6)\ \Longleftrightarrow\ n^2-13n+24\le0\ \Longrightarrow\ n\le10$$</div><div class="viz" data-viz="s10-e419a"></div></div></details></article>
+<article class="item" id="w5-8"><div class="item-head"><h3>Exercise 5.8(i): a triangle-free planar graph has a vertex of degree at most 3<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">Wilson (guideline)</span></div><div class="statement"><p><strong>Problem.</strong> Let \(G\) be a simple planar graph with no triangles.</p><p><strong>Question.</strong> Using Euler's formula, show that \(G\) has a vertex of degree at most 3.</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li>We may assume \(G\) is connected with at least 3 vertices. Otherwise look at one component.</li><li>Corollary 4.8(ii) (which comes from Euler's formula) says \(E\le 2V-4\).</li><li>Suppose every vertex has degree at least 4.</li>
+<li>The degrees add up to \(2E\). So \(2E\ge 4V\).</li>
+<li>Then \(4V\le 2E\le 4V-8\). This is false.</li>
+<li>So some vertex has degree at most 3.</li>
+<li>Part (ii) of the book exercise is about colouring. It belongs to Section 11.</li></ul><div class="math">$$4V\le 2E\le 2(2V-4)=4V-8\ \text{false}$$</div><div class="viz" data-viz="s10-e58"></div></div></details></article>
+</section>
+<section class="part" id="pps" aria-labelledby="pps-h"><h2 id="pps-h">Outline problems (PP)</h2>
+<article class="item" id="pp54"><div class="item-head"><h3>PP 54: a vertex of small degree<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">PP 54</span></div><div class="statement"><p><strong>Problem.</strong> Planar graphs cannot have many edges, so they have vertices of small degree.</p><ul class="points"><li>(a) Prove that every planar graph has a vertex of degree at most 5.</li><li>(b) Prove that every planar graph with at least two vertices has at least two vertices of degree at most 5.</li></ul></div><details class="solution" open><summary>Solution</summary><div><h4 class="sub-h">(a)</h4><ul class="points"><li>This is Theorem 4.10 (see <a class="goto" data-goto="pl8"></a>).</li><li>A component with at least 3 vertices has a vertex of degree at most 5 by Theorem 4.10.</li>
+<li>A component with 1 or 2 vertices has all degrees at most 1.</li>
+<li>So every component, and so every planar graph, has a vertex of degree at most 5.</li></ul><h4 class="sub-h">(b)</h4><ul class="points"><li>First take a connected planar graph with \(V\ge3\).</li>
+<li>Suppose at most one vertex has degree at most 5.
+<ul>
+<li>The other \(V-1\) vertices have degree at least 6.</li>
+<li>The last vertex has degree at least 1, because the graph is connected.</li>
+<li>So the degrees add up to at least \(6(V-1)+1=6V-5\).</li>
+</ul></li>
+<li>The degrees add up to \(2E\).
+<ul>
+<li>So \(2E\ge 6V-5\).</li>
+<li>Since \(E\) is a whole number, \(E\ge 3V-2\).</li>
+</ul></li>
+<li>But \(E\le 3V-6\) (Corollary 4.8). This is a contradiction. So at least two vertices have degree at most 5.</li>
+<li>A connected graph with 2 vertices has both degrees equal to 1.</li>
+<li>If the graph is not connected, apply (a) to each component. Each component has such a vertex. So we get at least two.</li></ul><div class="math">$$2E\ge 6(V-1)+1=6V-5\ \Longrightarrow\ E\ge 3V-2>3V-6$$</div><div class="viz" data-viz="s10-pp54"></div></div></details></article>
+<article class="item" id="pp55"><div class="item-head"><h3>PP 55: planar graphs with several components<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">PP 55</span></div><div class="statement"><p><strong>Problem.</strong> A planar graph \(G\) has \(k\) connected components.</p><ul class="points"><li>(a) If every component has at least three vertices, prove \(E\le 3V-6k\).</li><li>(b) If the components may be small, prove \(E\le 3V-3k\).</li><li>(c) Deduce that \(E\le 3V-6\) holds for every planar graph with \(V\ge3\), connected or not.</li></ul></div><details class="solution" open><summary>Solution</summary><div><p>\(G\) is a simple planar graph with \(k\) components, \(V\) vertices and \(E\) edges. Let component \(i\) have \(V_i\) vertices and \(E_i\) edges. Then \(\sum V_i=V\) and \(\sum E_i=E\).</p>
+<h4 class="sub-h">(a) Every component has at least 3 vertices</h4>
+<ul class="points">
+<li>Each component is a connected planar graph with at least 3 vertices.</li>
+<li>So by Corollary 4.8(i): \(E_i\le 3V_i-6\).</li>
+<li>Add these for all \(k\) components:
+<ul>
+<li>\(\sum_{i=1}^{k}E_i\le\sum_{i=1}^{k}(3V_i-6)\)</li>
+<li>\(E\le 3\sum_{i=1}^{k}V_i-6k\)</li>
+</ul></li>
+<li>Since \(\sum V_i=V\) and \(\sum E_i=E\): <strong>\(E\le 3V-6k\)</strong>.</li>
+</ul>
+<h4 class="sub-h">(b) The components may be small</h4>
+<ul class="points">
+<li>Take each component. There are three cases.</li>
+<li><strong>Case 1:</strong> one vertex.
+<ul>
+<li>\(V_i=1\) and \(E_i=0\).</li>
+<li>So \(E_i=0=3V_i-3\).</li>
+</ul></li>
+<li><strong>Case 2:</strong> two vertices.
+<ul>
+<li>The graph is simple, so there is at most one edge.</li>
+<li>\(V_i=2\) and \(E_i\le1\).</li>
+<li>So \(E_i\le 1\le 3(2)-3\).</li>
+</ul></li>
+<li><strong>Case 3:</strong> at least three vertices.
+<ul>
+<li>By Corollary 4.8(i): \(E_i\le 3V_i-6\).</li>
+<li>And \(3V_i-6<3V_i-3\).</li>
+<li>Therefore \(E_i\le 3V_i-3\).</li>
+</ul></li>
+<li>In all three cases, \(E_i\le 3V_i-3\).</li>
+<li>Add over all \(k\) components:
+<ul>
+<li>\(\sum_{i=1}^{k}E_i\le\sum_{i=1}^{k}(3V_i-3)\)</li>
+<li>So <strong>\(E\le 3V-3k\)</strong>.</li>
+</ul></li>
+</ul>
+<h4 class="sub-h">(c) Deduce \(E\le 3V-6\) for every planar graph with \(V\ge3\)</h4>
+<ul class="points">
+<li><strong>Case 1:</strong> \(G\) is connected.
+<ul>
+<li>Here \(k=1\) and \(V\ge3\).</li>
+<li>Corollary 4.8(i) gives \(E\le 3V-6\).</li>
+</ul></li>
+<li><strong>Case 2:</strong> \(G\) is disconnected.
+<ul>
+<li>Here \(k\ge2\).</li>
+<li>From (b): \(E\le 3V-3k\).</li>
+<li>Since \(k\ge2\): \(3V-3k\le 3V-6\).</li>
+<li>So \(E\le 3V-6\).</li>
+</ul></li>
+<li>In both cases, for every simple planar graph with \(V\ge3\): <strong>\(E\le 3V-6\)</strong>.</li>
+</ul>
+<h4 class="sub-h">Exam tip: remember these three results</h4>
+<div class="math">$$\begin{aligned}(a)\quad &E\le 3V-6k\\(b)\quad &E\le 3V-3k\\(c)\quad &E\le 3V-6,\quad V\ge3\end{aligned}$$</div>
+<div class="viz" data-viz="s10-pp55"></div></div></details></article>
+<article class="item" id="pp56"><div class="item-head"><h3>PP 56: regions and the bound with equality<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">PP 56</span></div><div class="statement"><p><strong>Problem.</strong> Let \(G\) be a connected plane graph with \(V\ge3\) vertices and \(R\) regions.</p><ul class="points"><li>(a) Show that \(R\le 2V-4\).</li><li>(b) Give an example of a connected planar graph with \(E=3V-6\).</li><li>(c) Show that if \(E=3V-6\), then every region of \(G\) is a triangle.</li></ul></div><details class="solution" open><summary>Solution</summary><div><h4 class="sub-h">(a)</h4><ul class="points"><li>Euler: \(R=E-V+2\). Corollary 4.8(i): \(E\le 3V-6\). So \(R\le(3V-6)-V+2=2V-4\).</li></ul><h4 class="sub-h">(b)</h4><ul class="points"><li>\(K_4\): \(V=4\), \(E=6=3\cdot4-6\). The octahedron: \(V=6\), \(E=12=3\cdot6-6\).</li></ul><h4 class="sub-h">(c)</h4><ul class="points"><li>If \(E=3V-6\), then \(R=E-V+2=2V-4\).</li>
+<li>So \(3R=6V-12=2E\).</li>
+<li>The region degrees add up to \(2E=3R\).</li>
+<li>Every region has degree at least 3. So every region has degree exactly 3.</li><li>A region of degree 3 is bounded by a triangle.</li></ul><div class="math">$$2E=\sum\deg(\text{region})\ge 3R=2E\ \Longrightarrow\ \text{every region has degree }3$$</div><div class="viz" data-viz="s10-pp56"></div></div></details></article>
+<article class="item" id="pp57"><div class="item-head"><h3>PP 57: regions of degree at least 4<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">PP 57</span></div><div class="statement"><p><strong>Problem.</strong> Look at plane graphs where no region is a triangle.</p><ul class="points"><li>(a) Let \(G\) be a connected plane graph with at least three vertices in which no region is bounded by a triangle. Prove \(E\le 2V-4\).</li><li>(b) Let \(G\) be a connected planar bipartite graph with \(V\ge3\). Prove \(E\le 2V-4\).</li><li>(c) Deduce that \(K_{3,3}\) is not planar.</li></ul></div><details class="solution" open><summary>Solution</summary><div><h4 class="sub-h">(a)</h4><ul class="points"><li>\(G\) is simple with \(V\ge3\), so every region has degree at least 3.</li>
+<li>A region of degree 3 is a triangle. There are none. So every region has degree at least 4.</li>
+<li>The degrees add up to \(2E\). So \(4R\le 2E\).</li>
+<li>Put in \(R=E-V+2\): \(4(E-V+2)\le2E\). This gives \(E\le 2V-4\).</li></ul><h4 class="sub-h">(b)</h4><ul class="points"><li>A bipartite graph has no odd cycle. So it has no triangle.</li>
+<li>So no region is bounded by a triangle.</li>
+<li>Now (a) gives \(E\le 2V-4\).</li></ul><h4 class="sub-h">(c)</h4><ul class="points"><li>\(K_{3,3}\) is bipartite with \(V=6\) and \(E=9\).</li>
+<li>If it were planar, (b) would give \(9\le 2\cdot6-4=8\). This is false.</li>
+<li>So \(K_{3,3}\) is not planar.</li></ul><div class="math">$$4R\le 2E,\ R=E-V+2\ \Longrightarrow\ E\le 2V-4$$</div><div class="viz" data-viz="s10-pp57"></div></div></details></article>
+<article class="item" id="pp58"><div class="item-head"><h3>PP 58: regions with at least five edges<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">PP 58</span></div><div class="statement"><p><strong>Problem.</strong> Let \(G\) be a connected plane graph in which every region has at least five edges on its boundary.</p><ul class="points"><li>(a) Prove that \(3E\le 5V-10\).</li><li>(b) Prove that \(3R\le 2V-4\).</li><li>(c) Use (a) to show that the Petersen graph is not planar.</li></ul></div><details class="solution" open><summary>Solution</summary><div><h4 class="sub-h">(a)</h4><ul class="points"><li>The region degrees add up to \(2E\). Each is at least 5.</li>
+<li>So \(5R\le 2E\).</li>
+<li>Put \(R=E-V+2\): \(5(E-V+2)\le 2E\).</li>
+<li>This gives \(3E\le 5V-10\).</li></ul><h4 class="sub-h">(b)</h4><ul class="points"><li>Eliminate \(E\) instead. Euler gives \(E=R+V-2\).</li>
+<li>So \(5R\le 2(R+V-2)\).</li>
+<li>This gives \(3R\le 2V-4\).</li></ul><h4 class="sub-h">(c)</h4><ul class="points"><li>The Petersen graph has \(V=10\), \(E=15\) and girth 5. Its shortest cycle has 5 edges.</li>
+<li>In a plane drawing, every region would have at least 5 edges on its boundary.</li>
+<li>So (a) would give \(3\cdot15=45\le 5\cdot10-10=40\). This is false.</li>
+<li>So the Petersen graph is not planar. (This is the same as Exercise <a class="goto" data-goto="w4-15"></a>.)</li></ul><div class="math">$$3E\le 5V-10,\qquad 3R\le 2V-4$$</div><div class="viz" data-viz="s10-pp58"></div></div></details></article>
+</section>
+<section class="part" id="nx" aria-labelledby="nx-h"><h2 id="nx-h">NX notes, section 3 (planarity)</h2>
+<article class="item" id="nx3"><div class="item-head"><h3>NX section 3: bounds, is_planar and a certificate<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">NX</span></div><div class="statement"><p><strong>Problem.</strong> A connected planar graph with \(V\ge3\) has \(E\le 3V-6\). If it also has no triangles, then \(E\le 2V-4\). The notes run these tests on six graphs, next to the answer of <code>nx.is_planar</code>.</p></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li><code>nx.girth(G)</code> is the length of a shortest cycle. <code>nx.is_planar(G)</code> says True or False.</li><li>The notes print this for each graph: \(V\), \(E\), \(3V-6\), \(2V-4\), the girth, and the verdict.</li>
+<li>How to read a row:
+<ul>
+<li>The first bound rejects a graph when \(E>3V-6\).</li>
+<li>The second bound applies when the girth is at least 4. It rejects a graph when \(E>2V-4\).</li>
+</ul></li></ul><pre><code>for name, G in graphs.items():
+    V, E = G.number_of_nodes(), G.number_of_edges()
+    print(f"{name:11s} {V:2d} {E:2d} {3*V - 6:2d} {2*V - 4:2d}", nx.girth(G), nx.is_planar(G))
+K5           5 10  9  6 3 False
+K33          6  9 12  8 4 False
+Q3           8 12 18 12 4 True
+Q4          16 32 42 28 4 False
+Petersen    10 15 24 16 5 False
+icosahedron 12 30 30 20 3 True</code></pre><ul class="points"><li>The notes say:
+<ul>
+<li>The first bound rejects K5.</li>
+<li>The second rejects K3,3 and Q4.</li>
+<li>The Petersen graph passes both bounds and is still not planar. For it we need the girth 5 bound \(3E\le 5V-10\) (Problem 58).</li>
+<li>The icosahedron has \(E=3V-6\) exactly (Problem 56), and all its degrees are 5 (Problem 54).</li>
+</ul></li></ul><div class="viz" data-viz="s10-nxtab"></div><h4 class="sub-h">A certificate of non-planarity</h4><ul class="points"><li>By Kuratowski's theorem a graph is not planar exactly when it contains a subdivision of \(K_5\) or \(K_{3,3}\).</li><li><code>nx.check_planarity(P, counterexample=True)</code> returns such a subgraph \(W\).
+<ul>
+<li>For the Petersen graph it has 9 vertices and 12 edges.</li>
+<li>Three vertices have degree 2 and six have degree 3.</li>
+<li>The sides of the \(K_{3,3}\) are \(\{2,8,9\}\) and \(\{3,6,7\}\).</li>
+</ul></li></ul><pre><code>&gt;&gt;&gt; planar, W = nx.check_planarity(P, counterexample=True)
+&gt;&gt;&gt; planar, W.number_of_nodes(), W.number_of_edges()
+(False, 9, 12)
+&gt;&gt;&gt; sorted(d for v, d in W.degree())
+[2, 2, 2, 3, 3, 3, 3, 3, 3]</code></pre><div class="viz" data-viz="s10-nxcert"></div><ul class="points"><li>The part of NX section 3 about colouring (greedy colouring, \(\chi(G)\), MCQ 4) belongs to Section 11.</li></ul></div></details></article>
+<article class="item" id="nx3try"><div class="item-head"><h3>NX section 3, try it yourself (a), (b), (c)<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">NX</span></div><div class="statement"><p><strong>Problem.</strong> These are the planarity parts of the “Try it yourself” list in NX section 3.</p><ul class="points"><li>(a) Remove one edge from \(K_5\), and one from \(K_{3,3}\). Is the graph now planar? What is the smallest number of edges whose removal makes the Petersen graph planar?</li><li>(b) Start with 24 vertices and no edges. Take the pairs of vertices in random order, and add a pair as an edge whenever the graph stays planar. How many edges do you get? Try other seeds, and explain.</li><li>(c) Get a Kuratowski subgraph of \(Q_4\). Is it a subdivision of \(K_5\) or of \(K_{3,3}\)?</li></ul></div><details class="solution" open><summary>Solution</summary><div><h4 class="sub-h">(a)</h4><ul class="points"><li>\(K_5-e\) is planar.
+<ul>
+<li>Draw \(K_4\) as a triangle with a vertex inside.</li>
+<li>Put the fifth vertex outside, joined to the three corners.</li>
+<li>It has 9 edges.</li>
+</ul></li>
+<li>\(K_{3,3}-e\) is planar.
+<ul>
+<li>Draw the 6-cycle. Put one long edge inside and one outside.</li>
+<li>It has 8 edges.</li>
+</ul></li>
+<li>The Petersen graph needs 2 edges removed.
+<ul>
+<li>I checked all single edges and all pairs by computer.</li>
+<li>No single edge makes it planar, and 60 of the 105 pairs do.</li>
+</ul></li></ul><div class="viz" data-viz="s10-nxtry"></div><h4 class="sub-h">(b)</h4><ul class="points"><li>I ran this with six different seeds. Every run gave <strong>66 edges</strong>.</li>
+<li>Why: the process stops when no pair can be added.
+<ul>
+<li>So the final graph is a <em>maximal planar</em> graph: adding any edge breaks planarity.</li>
+</ul></li>
+<li>In a maximal planar graph (with at least 3 vertices) every region is a triangle.
+<ul>
+<li>If some region had 4 or more sides, we could add a diagonal inside it.</li>
+<li>One of the two diagonals is never already an edge, because two such edges outside the region would have to cross.</li>
+</ul></li>
+<li>With every region a triangle, \(3R=2E\).
+<ul>
+<li>Together with Euler's formula this gives \(E=3V-6=3\cdot24-6=66\).</li>
+</ul></li>
+<li>This is the equality case of <a class="goto" data-goto="pl6"></a> and of <a class="goto" data-goto="pp56"></a>(c).</li></ul><div class="math">$$E=3V-6=3\cdot24-6=66$$</div><h4 class="sub-h">(c)</h4><ul class="points"><li>networkx gave a subgraph of \(Q_4\) with 11 vertices and 14 edges.
+<ul>
+<li>Six vertices have degree 3 and five have degree 2.</li>
+</ul></li>
+<li>So it is a subdivision of \(K_{3,3}\).
+<ul>
+<li>The six vertices of degree 3 are the \(K_{3,3}\), and five edges are cut once.</li>
+<li>A different version of networkx may return a different subgraph.</li>
+</ul></li>
+<li>The table in <a class="goto" data-goto="nx3"></a> shows \(Q_4\) has \(E=32>2V-4=28\), so it is not planar.</li></ul></div></details></article>
+<article class="item" id="nx3mcq"><div class="item-head"><h3>NX section 3, MCQ 3<span class="gl-mark gl-ok">In guideline</span></h3><span class="ref">NX</span></div><div class="statement"><p><strong>Problem.</strong> For which graph does <code>nx.is_planar(G)</code> return True?</p><ul class="points"><li>(a) \(K_{3,3}\)</li><li>(b) \(K_5-e\)</li><li>(c) Petersen</li><li>(d) \(Q_4\)</li></ul></div><details class="solution" open><summary>Solution</summary><div><ul class="points"><li><strong>Answer: (b).</strong> \(K_5-e\) has \(E=9=3V-6\), and it is planar.
+<ul>
+<li>Draw \(K_4\) as a triangle with a vertex inside.</li>
+<li>Put the fifth vertex in the outer region, joined to the three corners.</li>
+</ul></li><li>(a) \(K_{3,3}\) is not planar: \(9>2V-4=8\).</li><li>(c) The Petersen graph is not planar: it has a subdivision of \(K_{3,3}\).</li><li>(d) \(Q_4\) is not planar: \(32>2V-4=28\).</li><li>The picture of \(K_5-e\) is in <a class="goto" data-goto="nx3try"></a>.</li></ul></div></details></article>
+</section>
+<section class="part" id="pending" aria-labelledby="pending-h"><h2 id="pending-h">Left out</h2><p>You asked to leave these out. Infinite planar graphs and Theorem 4.4 are deleted.</p><p>Not in this section: dual graphs (Wilson 4.3), thickness (Theorem 4.11), graphs on other surfaces, PP 59 and 60, and Wilson Exercises 4.5, 4.6, 4.11, 4.12 and 4.20 to 4.22. Problems outside the exam guideline are removed (Wilson 4.1, 4.2, 4.3, 4.7, 4.8, 4.9, 4.10, 4.14, 4.18 and Rahman Chapter 6, Exercises 3 and 9). They are kept in the archive folder. The colouring parts (Exercise 5.8(ii), NX greedy colouring) belong to Section 11.</p></section>
+<section class="doubts" id="doubts" aria-labelledby="doubts-h">
+    <h2 id="doubts-h">My doubts</h2>
+    <p>Questions you ask about this section are saved here. Each question comes with its answer.</p>
+    <p class="muted">No doubts yet.</p>
+  </section>
+<nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
+</main>
+
+
+<script src="assets/study.js"></script>
+<script src="assets/progress.js"></script>
+<script src="assets/viz-configs.js"></script>
+<script src="assets/viz.js"></script>
+</body>
+</html>

@@ -15,13 +15,12 @@
     { n: 5, title: 'Directed graphs and tournaments', file: 'S05_Directed_graphs_and_tournaments.html' },
     { n: 6, title: 'Scheduling: paths in directed networks', file: 'S06_Scheduling.html' },
     { n: 7, title: 'Trees', file: 'Chapter3_Exercises.html' },
-    { n: 8, title: 'Rooted trees and decision trees', file: 'S08_Rooted_trees.html' },
     { n: 9, title: 'Eulerian and Hamiltonian graphs', file: 'S09_Eulerian_and_Hamiltonian_graphs.html' },
-    { n: 10, title: 'Planar graphs', file: null },
-    { n: 11, title: 'Colouring', file: null },
+    { n: 10, title: 'Planar graphs', file: 'S10_Planar_graphs.html' },
+    { n: 11, title: 'Colouring', file: 'S11_Colouring.html' },
     { n: 12, title: 'Connectivity, matchings and flows', file: null },
     { n: 13, title: 'Spectral graph theory', file: null },
-    { n: 14, title: 'Random graphs and networks', file: null }
+    { n: 14, title: 'Random graphs and networks', file: 'S14_Random_graphs_and_networks.html' }
   ];
 
   /* key -> label and the section number that holds it */
@@ -45,12 +44,99 @@
     'w43': { s: 1, file: 'Chapter1_Exercises.html', label: 'Exercise 1.43' },
     'x222': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.22' },
     'x223': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.23' },
-    'x236': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.36' },
-    'x237': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.37' },
-    'x238': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.38' },
-    'x239': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.39' },
-    'x240': { s: 2, file: 'Chapter2_Exercises.html', label: 'Exercise 2.40' },
-    'c2crit': { s: 2, file: 'Chapter2_Exercises.html', label: 'Critical path problem' },
+    // S10 begin
+    "pl1": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.1 Planar graphs and plane drawings" },
+    "pl2": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.2 K3,3 and K5 are not planar (Theorem 4.1)" },
+    "pl3": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.3 Kuratowski's theorem (Theorems 4.2 and 4.3)" },
+    "pl4": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.4 Faces (regions) of a plane graph" },
+    "pl5": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.5 Euler's formula (Theorem 4.5) and its corollaries 4.6 and 4.7" },
+    "pl6": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.6 The bounds E ≤ 3V − 6 and E ≤ 2V − 4 (Corollary 4.8)" },
+    "pl7": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.7 K5 and K3,3 again, by counting (Corollary 4.9)" },
+    "pl8": { s: 10, file: 'S10_Planar_graphs.html', label: "Concept 10.8 A vertex of degree at most 5 (Theorem 4.10)" },
+    "w4-4": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 4.4: which complete and complete bipartite graphs are planar?" },
+    "w4-13": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 4.13: verify Euler's formula" },
+    "w4-15": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 4.15: girth 5 and the Petersen graph" },
+    "w4-16": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 4.16: pentagons and hexagons" },
+    "w4-17": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 4.17: a face with at most four edges" },
+    "w4-19": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 4.19(i): a graph and its complement" },
+    "w5-8": { s: 10, file: 'S10_Planar_graphs.html', label: "Exercise 5.8(i): a triangle-free planar graph has a vertex of degree at most 3" },
+    "pp54": { s: 10, file: 'S10_Planar_graphs.html', label: "PP 54: a vertex of small degree" },
+    "pp55": { s: 10, file: 'S10_Planar_graphs.html', label: "PP 55: planar graphs with several components" },
+    "pp56": { s: 10, file: 'S10_Planar_graphs.html', label: "PP 56: regions and the bound with equality" },
+    "pp57": { s: 10, file: 'S10_Planar_graphs.html', label: "PP 57: regions of degree at least 4" },
+    "pp58": { s: 10, file: 'S10_Planar_graphs.html', label: "PP 58: regions with at least five edges" },
+    "nx3": { s: 10, file: 'S10_Planar_graphs.html', label: "NX section 3: bounds, is_planar and a certificate" },
+    "nx3try": { s: 10, file: 'S10_Planar_graphs.html', label: "NX section 3, try it yourself (a), (b), (c)" },
+    "nx3mcq": { s: 10, file: 'S10_Planar_graphs.html', label: "NX section 3, MCQ 3" },
+    // S10 end
+    // S11 begin
+    "cl1": { s: 11, file: 'S11_Colouring.html', label: "Concept 11.1 Colouring vertices" },
+    "cl2": { s: 11, file: 'S11_Colouring.html', label: "Concept 11.2 Colouring planar graphs (Theorems 5.3, 5.4, 5.5)" },
+    "cl3": { s: 11, file: 'S11_Colouring.html', label: "Concept 11.3 Chromatic polynomials (Section 5.2)" },
+    "cl4": { s: 11, file: 'S11_Colouring.html', label: "Concept 11.4 Colouring maps (Section 5.3)" },
+    "cl6": { s: 11, file: 'S11_Colouring.html', label: "Concept 11.6 Colouring edges (Section 5.5)" },
+    "w5-6": { s: 11, file: 'S11_Colouring.html', label: "Exercise 5.6: a lecture timetable" },
+    "w5-7": { s: 11, file: 'S11_Colouring.html', label: "Exercise 5.7: a regular graph has \\chi(G)\\ge n/(n-d)" },
+    "w5-9": { s: 11, file: 'S11_Colouring.html', label: "Exercises 5.9 and 5.10: counting colourings of K_n and K_{1,s}" },
+    "w5-11": { s: 11, file: 'S11_Colouring.html', label: "Exercise 5.11: the six connected graphs on four vertices" },
+    "w5-12": { s: 11, file: 'S11_Colouring.html', label: "Exercises 5.12 and 5.13: K_{2,s} and the cycle C_n" },
+    "w5-14": { s: 11, file: 'S11_Colouring.html', label: "Exercise 5.14: a graph that is not connected" },
+    "w5-15": { s: 11, file: 'S11_Colouring.html', label: "Exercise 5.15: the coefficients (used by 5.16)" },
+    "w5-16": { s: 11, file: 'S11_Colouring.html', label: "Exercise 5.16(i): P_G(k)=k(k-1)^n forces a tree" },
+    "col-pp61": { s: 11, file: 'S11_Colouring.html', label: "PP 61: planar, chromatic number 3, not Hamiltonian" },
+    "col-pp62": { s: 11, file: 'S11_Colouring.html', label: "PP 62: \\chi(G)\\le n-\\alpha+1" },
+    "col-pp63": { s: 11, file: 'S11_Colouring.html', label: "PP 63: critical graphs" },
+    "nx3col": { s: 11, file: 'S11_Colouring.html', label: "NX section 3: greedy colouring checked edge by edge" },
+    "nx-c2": { s: 11, file: 'S11_Colouring.html', label: "NX Problem C2: independent sets and n/\\alpha" },
+    "r7-thm": { s: 11, file: 'S11_Colouring.html', label: "Rahman Theorem 7.5.1: deletion and contraction" },
+    "r7-4": { s: 11, file: 'S11_Colouring.html', label: "Rahman Chapter 7, Exercise 4" },
+    "r7-5": { s: 11, file: 'S11_Colouring.html', label: "Rahman Chapter 7, Exercise 5" },
+    // S11 end
+    // S14 begin
+    pp80: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "PP 80: random graphs" },
+    pp81: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "PP 81: degrees in G(n,p)" },
+    pp82: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "PP 82: clustering coefficient" },
+    pp83: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "PP 83: short cycles and the first moment" },
+    pp85: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "PP 85: a large bipartite subgraph" },
+    nxC5: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "NX Problem C5: predicting a simulation" },
+    nxC6: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "NX Problem C6: a random three-way cut" },
+    nxtry: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "NX: \"Try it yourself\" (a) to (f)" },
+    nx2mcq: { s: 14, file: 'S14_Random_graphs_and_networks.html', label: "NX MCQ 1 and MCQ 2" },
+    // S14 end
+    // NX start
+    'nx-how': { s: 15, file: 'NX_Code_Notes.html', label: "Reading code: how to think" },
+    'nx-2a': { s: 15, file: 'NX_Code_Notes.html', label: "2.1 Edges and triangles" },
+    'nx-2b': { s: 15, file: 'NX_Code_Notes.html', label: "2.2 Degrees" },
+    'nx-2c': { s: 15, file: 'NX_Code_Notes.html', label: "2.3 The giant component" },
+    'nx-2d': { s: 15, file: 'NX_Code_Notes.html', label: "2.4 The connectivity threshold" },
+    'nx-2e': { s: 15, file: 'NX_Code_Notes.html', label: "2.5 A real network: clustering and friends" },
+    'nx-t2': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 2: Try it yourself (a) to (f)" },
+    'nx-mcq12': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 2: MCQ 1 and MCQ 2" },
+    'nx-3a': { s: 15, file: 'NX_Code_Notes.html', label: "3.1 Planarity: the edge bounds" },
+    'nx-3b': { s: 15, file: 'NX_Code_Notes.html', label: "3.2 A certificate for “not planar”" },
+    'nx-3c': { s: 15, file: 'NX_Code_Notes.html', label: "3.3 Colouring: greedy and brute force" },
+    'nx-t3': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 3: Try it yourself (a) to (e)" },
+    'nx-mcq34': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 3: MCQ 3 and MCQ 4" },
+    'nx-4a': { s: 15, file: 'NX_Code_Notes.html', label: "4.1 Trees, bridges and cut vertices" },
+    'nx-4b': { s: 15, file: 'NX_Code_Notes.html', label: "4.2 Counting labelled trees" },
+    'nx-4c': { s: 15, file: 'NX_Code_Notes.html', label: "4.3 The matrix-tree theorem" },
+    'nx-t4': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 4: Try it yourself (a) to (d)" },
+    'nx-mcq56': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 4: MCQ 5 and MCQ 6" },
+    'nx-5a': { s: 15, file: 'NX_Code_Notes.html', label: "5.1 Distances" },
+    'nx-5b': { s: 15, file: 'NX_Code_Notes.html', label: "5.2 The adjacency spectrum" },
+    'nx-5c': { s: 15, file: 'NX_Code_Notes.html', label: "5.3 The Laplacian spectrum" },
+    'nx-t5': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 5: Try it yourself (a) to (e)" },
+    'nx-mcq78': { s: 15, file: 'NX_Code_Notes.html', label: "NX Section 5: MCQ 7 and MCQ 8" },
+    'nx-c1': { s: 15, file: 'NX_Code_Notes.html', label: "Problem C1: a cut vertex" },
+    'nx-c2': { s: 15, file: 'NX_Code_Notes.html', label: "Problem C2: an independent set" },
+    'nx-c3': { s: 15, file: 'NX_Code_Notes.html', label: "Problem C3: a growing graph" },
+    'nx-c4': { s: 15, file: 'NX_Code_Notes.html', label: "Problem C4: building a forest" },
+    'nx-c5': { s: 15, file: 'NX_Code_Notes.html', label: "Problem C5: predicting a simulation" },
+    'nx-c6': { s: 15, file: 'NX_Code_Notes.html', label: "Problem C6: a random three-way cut" },
+    // NX end
+    'x239': { s: 6, file: 'S06_Scheduling.html', label: 'Exercise 2.39' },
+    'x240': { s: 6, file: 'S06_Scheduling.html', label: 'Exercise 2.40' },
+    'c2crit': { s: 6, file: 'S06_Scheduling.html', label: 'Critical path problem' },
     'm41': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'Adjacency matrix' },
     'm42': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'Walks and powers of A' },
     'm43': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'Bipartite block form' },
@@ -69,6 +155,7 @@
     'nx5mcq': { s: 4, file: 'S04_Graphs_and_matrices.html', label: 'NX MCQ 7, 8' },
     'd51': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'Strong connectivity' },
     'd52': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'Tournaments' },
+    'd53': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'Digraph clustering coefficient' },
     'x235': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'Exercise 2.35' },
     'vd67': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'van Steen Q67' },
     'vd68': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'van Steen Q68' },
@@ -77,24 +164,9 @@
     'pp29': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'PP 29' },
     'pp30': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'PP 30' },
     'pp31': { s: 5, file: 'S05_Directed_graphs_and_tournaments.html', label: 'PP 31' },
-    'p61': { s: 6, file: 'S06_Scheduling.html', label: 'Critical path (the guideline topic)' },
-    'p62': { s: 6, file: 'S06_Scheduling.html', label: 'Schedules as shortest paths' },
-    'p63': { s: 6, file: 'S06_Scheduling.html', label: 'Dijkstra step by step' },
-    'vp60': { s: 6, file: 'S06_Scheduling.html', label: 'van Steen Q60' },
-    'vp61': { s: 6, file: 'S06_Scheduling.html', label: 'van Steen Q61' },
-    'pp32': { s: 6, file: 'S06_Scheduling.html', label: 'PP 32' },
-    'pp33': { s: 6, file: 'S06_Scheduling.html', label: 'PP 33' },
-    'pp34': { s: 6, file: 'S06_Scheduling.html', label: 'PP 34' },
-    c2sp: { s: 3, file: 'Chapter2_Exercises.html', label: 'Shortest path problem' },
-    c2sp: { s: 3, file: 'Chapter2_Exercises.html', label: 'Shortest path problem' },
-    c81: { s: 8, file: 'S08_Rooted_trees.html', label: 'Rooted trees' },
-    c82: { s: 8, file: 'S08_Rooted_trees.html', label: 'Sink trees' },
-    a1b: { s: 8, file: 'S08_Rooted_trees.html', label: '2018 A-1(b)' },
-    vq128: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q128' },
-    vq129: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q129' },
-    vq134: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q134' },
-    vq136: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q136' },
-    vq137: { s: 8, file: 'S08_Rooted_trees.html', label: 'van Steen Q137' },
+    'p63': { s: 6, file: 'S06_Scheduling.html', label: 'Dijkstra on a digraph' },
+    c2sp: { s: 6, file: 'S06_Scheduling.html', label: 'Shortest path problem' },
+    c2sp: { s: 6, file: 'S06_Scheduling.html', label: 'Shortest path problem' },
     /* Wilson chapter 3 page */
     c3tree: { s: 7, file: 'Chapter3_Exercises.html', label: 'Theorem 3.1' },
     c3forest: { s: 7, file: 'Chapter3_Exercises.html', label: 'Forests' },
@@ -216,6 +288,7 @@
     pp1: { s: 1, label: 'PP 1: wolf, goat and cabbage' }, pp2: { s: 1, label: 'PP 2: jealous husbands' },
     pp3: { s: 1, label: 'PP 3: three jealous wives' }, pp4: { s: 1, label: 'PP 4: water jugs' },
     r13: { s: 1, label: 'Rahman 1.3: conflict graph' },
+    ex236: { s: 1, label: 'Exercise 2.36: shortest path from A to G' }, ex238: { s: 1, label: 'Exercise 2.38: shortest paths from S' }, ex07: { s: 1, label: 'Exercise 0.7: the Hampton Court maze' },
     r21: { s: 2, label: 'Rahman 2.1: regular graph of odd degree' }, r26: { s: 2, label: 'Rahman 2.6: distinct degrees' },
     c21: { s: 2, label: 'Concept 2.1: degree and the handshaking lemma' },
     c22: { s: 2, label: 'Concept 2.2: density, complete graphs, complements' },
@@ -435,6 +508,21 @@
   /* keys: text blocks as before (oid#n), so saved highlights keep their place; headings, table headers,
      summaries, captions, quotes and display formulas get their own prefix (x:oid#n) */
   function buildBlocks() {
+    /* a bullet that has a nested list: its own lead text sits outside any block, so wrap it in a span to make it highlightable */
+    document.querySelectorAll('li').forEach(function (li) {
+      if (li.closest(HL_SKIP)) return;
+      var kids = Array.prototype.slice.call(li.childNodes), lead = [];
+      for (var i = 0; i < kids.length; i++) {
+        var k = kids[i];
+        if (k.nodeType === 1 && (k.tagName === 'UL' || k.tagName === 'OL')) break;
+        lead.push(k);
+      }
+      if (lead.length === kids.length || !lead.some(function (n) { return (n.textContent || '').trim(); })) return;
+      var sp = document.createElement('span');
+      sp.className = 'hl-lead';
+      li.insertBefore(sp, lead[0]);
+      lead.forEach(function (n) { sp.appendChild(n); });
+    });
     var counts = {};
     document.querySelectorAll(HL_BLOCKS).forEach(function (el) {
       if (el.closest(HL_SKIP)) return;
@@ -443,6 +531,14 @@
       var oid = owner ? owner.id : 'main';
       counts[oid] = (counts[oid] || 0) + 1;
       el.setAttribute('data-hl-key', oid + '#' + counts[oid]);
+      blocks.push(el);
+    });
+    var counts3 = {};
+    document.querySelectorAll('span.hl-lead').forEach(function (el) {
+      var owner = el.closest('article[id], section[id]');
+      var oid = owner ? owner.id : 'main';
+      counts3[oid] = (counts3[oid] || 0) + 1;
+      el.setAttribute('data-hl-key', 'l:' + oid + '#' + counts3[oid]);
       blocks.push(el);
     });
     var counts2 = {};

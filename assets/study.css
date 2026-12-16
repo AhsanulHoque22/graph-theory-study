@@ -3,8 +3,8 @@
     --bg: #ddd6c6;
     --surface: #d2cab8;
     --paper: #f3efe4;
-    --ink: #2a2a26;
-    --muted: #4f4d45;
+    --ink: #0f0f0d;
+    --muted: #2b2924;
     --accent: #4f6238;
     --accent-light: #cdd5b8;
     --field: #3f5a2a;
@@ -28,7 +28,7 @@
     font-family: var(--sans);
     font-size: var(--step-body);
     line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    font-weight: 500;
   }
   ::selection { background: var(--accent); color: #fff; }
   a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -326,6 +326,7 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 
 /* Guideline marker (CSE 817 exam guideline): material outside the guideline is kept and labelled */
 .gl-mark { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.5; white-space: nowrap; color: #7a4b00; background: #ffe9b3; border: 1px dashed #b57a16; border-radius: 999px; }
+.gl-mark.gl-ok { color: #1d4d2b; background: #dcf1e2; border: 1px solid #5b9a6e; }
 .gl-legend { font-size: 0.9rem; margin: 0.4rem 0 1rem; }
 
 /* per-step edge roles: spanning tree, its complement, a cutset or cycle, the shared edge */
@@ -359,3 +360,28 @@ mark.hl { background: #f0dc7a; color: inherit; padding: 0 2px; border-radius: 2p
 /* a hidden tooltip still takes scroll space, so only lay it out when shown */
 .doubt-cite::after { display: none; }
 .doubt-cite:hover::after, .doubt-cite:focus-visible::after { display: block; }
+
+/* S10: face labels and hidden nodes in plane-graph figures */
+.viz-svg .node.face { fill: var(--paper); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.viz-svg .node.face.c1 { fill: #4f6238; stroke: #4f6238; stroke-dasharray: none; }
+.viz-svg .node.face.c2 { fill: #2f4f6f; stroke: #2f4f6f; stroke-dasharray: none; }
+.viz-svg .node.face.cur { stroke-dasharray: none; }
+.viz-svg .lbl.face { font-size: 12px; }
+.viz-svg .gone { display: none; }
+
+/* Section 11: more colours for vertex and edge colouring figures */
+.viz-svg .node.c3 { fill: #a3452a; stroke: #a3452a; }
+.viz-svg .node.c4 { fill: #b8851f; stroke: #b8851f; }
+.viz-svg .node.c5 { fill: #6b4b7a; stroke: #6b4b7a; }
+.viz-svg .node.c6 { fill: #3c7d7d; stroke: #3c7d7d; }
+.viz-svg .node.face.c3 { fill: #a3452a; stroke: #a3452a; stroke-dasharray: none; }
+.viz-svg .node.face.c4 { fill: #b8851f; stroke: #b8851f; stroke-dasharray: none; }
+.viz-svg .edge.e1 { stroke: #4f6238; stroke-width: 5; }
+.viz-svg .edge.e2 { stroke: #2f4f6f; stroke-width: 5; }
+.viz-svg .edge.e3 { stroke: #a3452a; stroke-width: 5; }
+.viz-svg .edge.e4 { stroke: #b8851f; stroke-width: 5; }
+.viz-svg .edge.e5 { stroke: #6b4b7a; stroke-width: 5; }
+
+/* Problem pages with the theory inside each problem (Section 14) */
+.item .learn-h { margin: 28px 0 6px; padding-top: 14px; border-top: 2px solid currentColor; }
+.item pre { overflow-x: auto; padding: 12px 14px; border: 1px solid rgba(0,0,0,.15); border-radius: 8px; font-size: .88em; line-height: 1.5; }

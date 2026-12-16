@@ -14,7 +14,7 @@
 <body data-section="2c">
 
 <nav class="topbar" aria-label="Breadcrumb">
-  <a class="back-btn" href="plan.html"><span aria-hidden="true">&larr;</span> Back to the study plan</a>
+  <a class="back-btn" href="../Graph_Theory_Study_Plan.html"><span aria-hidden="true">&larr;</span> Back to the study plan</a>
   <span class="crumb">Wilson Chapter 2 notes</span>
 </nav>
 
@@ -340,61 +340,8 @@
 
     <h3 class="part-h">Section 2.4: applications (shortest path, critical path, travelling salesman)</h3>
 
-    <article class="concept" id="c2sp">
-      <h3>The shortest path problem (labelling algorithm)</h3>
-      <details class="background"><summary>Background: a weighted graph</summary><div><p>A weighted graph has a number w(e) on each edge e, for example a road length or a travel time. The weight of a path is the sum of its edge weights. The shortest path problem asks for a path from A to L with the least total weight.</p></div></details>
-      <div class="book-def"><p><strong>Wilson's method (Section 2.4).</strong> Move across the graph, labelling each vertex V with l(V), the shortest distance from A found so far. Labels are permanent or temporary. The method works when every weight is non-negative.</p></div>
-      <ol class="steps">
-        <li><strong>Start.</strong> Give A the permanent label 0.</li>
-        <li><strong>Update.</strong> For each neighbour of the newest permanent vertex, give it the temporary label (its label + the edge weight), or keep a smaller temporary label.</li>
-        <li><strong>Make permanent.</strong> The smallest temporary label becomes permanent.</li>
-        <li><strong>Repeat</strong> steps 2 and 3 until the target vertex is permanent. Its label is the shortest distance.</li>
-        <li><strong>Trace back.</strong> An edge uv is on a shortest path when
-          <div class="math">$$l(v)-l(u)=w(uv)$$</div>
-          Read the path back from the target.</li>
-      </ol>
-      <div class="viz" data-viz="sp1" data-goto="c2sp"></div>
-      <ul class="points">
-        <li>Wilson's example is Figure 2.35, with the labels in Figure 2.36. For the exercises, see <a class="goto" data-goto="x236">Exercise 2.36</a> (Figure 2.42) and <a class="goto" data-goto="x237">Exercise 2.37</a> (Figure 2.35).</li>
-      </ul>
-    </article>
+    <p class="muted" id="moved-th">The shortest path problem and the critical path problem are in Section 6: <a class="goto" data-goto="c2sp"></a>, <a class="goto" data-goto="c2crit"></a>.</p>
 
-    <article class="concept" id="c2crit">
-      <h3>The critical path problem</h3>
-      <details class="background"><summary>Background: what is a critical path?</summary><div><p>Imagine building a house. Some jobs must wait for other jobs. The whole job is finished only when every chain of jobs is finished. The longest chain decides the total time. That longest chain is the critical path.</p></div></details>
-      <h4 class="sub-h">Words to know</h4>
-      <ul class="points">
-        <li><strong>Activity.</strong> One task, such as painting the walls. In the picture it is an arrow.</li>
-        <li><strong>Duration.</strong> How many days the task takes. It is the number on the arrow.</li>
-        <li><strong>Event.</strong> A dot. It is a moment when some tasks are finished.</li>
-        <li><strong>Slack.</strong> How many days a task can be late without making the whole job late.</li>
-        <li><strong>Critical path.</strong> The chain of tasks with no slack. It sets the total time.</li>
-      </ul>
-      <h4 class="sub-h">The method, step by step</h4>
-      <ol class="steps">
-        <li><strong>Step 1: earliest days (left to right).</strong> Start at S on day 0. For each dot, look at the tasks that arrive at it. For each one, add the duration to the day that task starts. The earliest day of the dot is the largest of these sums.</li>
-        <li><strong>Step 2: total time.</strong> The earliest day of the last dot T is the total time of the job.</li>
-        <li><strong>Step 3: latest days (right to left).</strong> Start at T with the total time. For each dot, look at the tasks that leave it. For each one, take the latest day of the task's end and subtract the duration. The latest day of the dot is the smallest of these numbers.</li>
-        <li><strong>Step 4: slack.</strong> For a task, slack = (latest day of its end) - (earliest day of its start) - (duration). Slack 0 means the task has no room to wait.</li>
-        <li><strong>Step 5: critical path.</strong> Join the tasks with slack 0 from S to T. This chain is the critical path.</li>
-      </ol>
-      <h4 class="sub-h">Worked example</h4>
-      <p>Look at the figure below. It has six dots, S, a, b, c, d and T. The table shows the two days for each dot.</p>
-      <table>
-        <tr><th>Dot</th><th>Earliest day</th><th>Latest day</th><th>Slack</th></tr>
-        <tr><td>S</td><td>0</td><td>0</td><td>0</td></tr>
-        <tr><td>a</td><td>3</td><td>4</td><td>1</td></tr>
-        <tr><td>b</td><td>2</td><td>2</td><td>0</td></tr>
-        <tr><td>d</td><td>5</td><td>6</td><td>1</td></tr>
-        <tr><td>c</td><td>8</td><td>8</td><td>0</td></tr>
-        <tr><td>T</td><td>11</td><td>11</td><td>0</td></tr>
-      </table>
-      <p>The dots with slack 0 are S, b, c and T. The critical path is S to b to c to T. The job takes 2 + 6 + 3 = 11 days. Tasks a and d have 1 day of slack each.</p>
-      <div class="viz" data-viz="cp1" data-goto="c2crit"></div>
-      <ul class="points">
-        <li>Wilson's example is Figure 2.37 (the activity network). For the exercises, see <a class="goto" data-goto="x239">Exercise 2.39</a> (latest times, Figures 2.37 and 2.38) and <a class="goto" data-goto="x240">Exercise 2.40</a> (longest path, Figure 2.44).</li>
-      </ul>
-    </article>
 
     <article class="concept" id="c2tsp">
       <h3>The travelling salesman problem</h3>
@@ -420,7 +367,7 @@
 
   <section class="part" id="solved" aria-labelledby="solved-h">
     <h2 id="solved-h">Exercises</h2>
-    <p class="lede">Only the exercises on the topics covered in class, and the two Section 2.3 items the exam guideline lists. Exercises 2.36 to 2.40 are worked out on the book's figures.</p>
+    <p class="lede">Only the exercises on the topics covered in class, and the two Section 2.3 items the exam guideline lists. Exercises 2.39 and 2.40 are worked out on the book's figures.</p>
 <article class="item" id="x21">
       <div class="item-head"><h3>Exercise 2.1: trails, paths, cycles and cutsets in the Petersen graph <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson 2.1s</span></div>
       <div class="statement"><p><strong>Problem.</strong> The Petersen graph is labelled as in Exercise 1.4: outer ring O1 to O5, inner star I1 to I5.</p><p><strong>Question.</strong> (i) a trail of length 5; (ii) a path of length 9; (iii) cycles of lengths 5, 6, 8 and 9; (iv) cutsets with three, four and five edges.</p></div>
@@ -609,169 +556,7 @@
         <div class="viz" data-viz="ch231" data-goto="x231"></div>
       </div></details>
     </article>
-    <article class="item" id="x236">
-      <div class="item-head"><h3>Exercise 2.36: shortest path from A to G</h3><span class="ref">Wilson</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Use the shortest path algorithm to find the shortest path from A to G in the weighted graph of Figure 2.42.</p></div>
-      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-42.png" alt="Book Figure 2.42: weighted graph for Exercise 2.36" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.42: weighted graph for Exercise 2.36 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
-   <li>A gets the permanent label:
-     <div class="math">$$A=0$$</div>
-     Its neighbours get temporary labels:
-     <div class="math">$$B=30,\quad C=50$$</div></li>
-   <li>B has the smallest temporary label, so it becomes permanent:
-     <div class="math">$$B=30$$</div>
-     From B the labels update to:
-     <div class="math">$$C=30+19=49,\quad D=36,\quad E=30+40=70$$</div></li>
-   <li>D becomes permanent:
-     <div class="math">$$D=36$$</div>
-     From D the labels update to:
-     <div class="math">$$C=36+12=48,\quad F=36+23=59$$</div>
-     E keeps its label:
-     <div class="math">$$E=70$$</div></li>
-   <li>C becomes permanent:
-     <div class="math">$$C=48$$</div>
-     From C, F improves to:
-     <div class="math">$$F=48+10=58$$</div></li>
-   <li>F becomes permanent:
-     <div class="math">$$F=58$$</div>
-     From F the labels update to:
-     <div class="math">$$E=58+11=69,\quad G=58+20=78$$</div></li>
-   <li>E becomes permanent:
-     <div class="math">$$E=69$$</div>
-     From E, G improves to:
-     <div class="math">$$G=69+8=77$$</div></li>
-   <li>G becomes permanent, so the shortest distance from A to G is:
-     <div class="math">$$77$$</div></li>
-   <li><strong>Trace back.</strong> Read the path back from G, using the edge that gives each label:
-     <div class="math">$$G \leftarrow E:\ 69+8=77,\quad E \leftarrow F:\ 58+11=69,\quad F \leftarrow C:\ 58=48+10$$</div>
-     <div class="math">$$C \leftarrow D:\ 48=36+12,\quad D \leftarrow B:\ 36=30+6,\quad B \leftarrow A:\ 30$$</div></li>
-  </ol>
-  <p><strong>Answer.</strong> The shortest path is A-B-D-C-F-E-G, with length</p>
-    <div class="math">$$30+6+12+10+11+8=77$$</div></div></details>
-    </article>
-    <article class="item" id="x237">
-      <div class="item-head"><h3>Exercise 2.37: shortest path from L to A in Figure 2.35 <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Wilson</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Use the shortest path algorithm to find the shortest path from L to A in Figure 2.35, and check that your answer agrees with that given in Figure 2.36.</p></div>
-      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-35.png" alt="Book Figure 2.35: road network for Exercise 2.37" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.35: road network for Exercise 2.37 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
-   <li>L gets the permanent label:
-     <div class="math">$$L=0$$</div>
-     Its neighbours get temporary labels:
-     <div class="math">$$K=3,\quad J=5,\quad H=9$$</div></li>
-   <li>K becomes permanent. From K the labels update to:
-     <div class="math">$$I=3+2=5,\quad H=\min(9,\ 3+6)=9$$</div></li>
-   <li>I becomes permanent. From I, F gets its label:
-     <div class="math">$$F=5+2=7$$</div></li>
-   <li>F becomes permanent. From F the labels update to:
-     <div class="math">$$H=\min(9,\ 7+1)=8,\quad C=7+9=16$$</div></li>
-   <li>J becomes permanent. From J, G gets its label:
-     <div class="math">$$G=5+5=10$$</div></li>
-   <li>H becomes permanent. From H, E gets its label:
-     <div class="math">$$E=8+2=10$$</div></li>
-   <li>E becomes permanent. From E the labels update to:
-     <div class="math">$$B=10+4=14,\quad A=10+9=19,\quad C=\min(16,\ 10+6)=16$$</div>
-     The label of G stays:
-     <div class="math">$$G=10$$</div></li>
-   <li>G becomes permanent. From G, D gets its label:
-     <div class="math">$$D=10+3=13$$</div></li>
-   <li>D becomes permanent. From D:
-     <div class="math">$$B=\min(14,\ 13+2)=14$$</div></li>
-   <li>B becomes permanent. From B, A improves to:
-     <div class="math">$$A=14+3=17$$</div></li>
-   <li>C becomes permanent. From C:
-     <div class="math">$$A=\min(17,\ 16+2)=17$$</div></li>
-   <li>A becomes permanent, so the shortest distance from L to A is:
-     <div class="math">$$17$$</div></li>
-   <li><strong>Trace back.</strong> Read the path back from A, using the edge that gives each label:
-   <div class="math">$$A \leftarrow B:\ 14+3=17,\quad B \leftarrow E:\ 10+4=14,\quad E \leftarrow H:\ 8+2=10$$</div>
-   <div class="math">$$H \leftarrow F:\ 7+1=8,\quad F \leftarrow I:\ 5+2=7,\quad I \leftarrow K:\ 3+2=5,\quad K \leftarrow L:\ 3$$</div></li>
-  </ol>
-  <p><strong>Check against Figure 2.36.</strong> The path L-K-I-F-H-E-B-A has length</p>
-    <div class="math">$$3+2+2+1+2+4+3=17$$</div>
-    <p>The book's labels give the same total, so the answers agree.</p></div></details>
-    </article>
-    <article class="item" id="x238">
-      <div class="item-head"><h3>Exercise 2.38: shortest paths from S</h3><span class="ref">Wilson</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Find the shortest path from S to each other vertex in the weighted graph of Figure 2.43.</p></div>
-      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-43.png" alt="Book Figure 2.43: weighted graph for Exercise 2.38" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.43: weighted graph for Exercise 2.38 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
-   <li>The start S gets the permanent label:
-     <div class="math">$$S=0$$</div>
-     The temporary labels are:
-     <div class="math">$$A=1,\quad B=3,\quad C=6$$</div></li>
-   <li>A becomes permanent. From A the labels update to:
-     <div class="math">$$D=1+2=3,\quad E=1+4=5$$</div>
-     The label of B stays:
-     <div class="math">$$B=3$$</div></li>
-   <li>B becomes permanent. From B the labels update to:
-     <div class="math">$$C=3+2=5,\quad F=3+3=6$$</div>
-     E keeps its label:
-     <div class="math">$$E=5$$</div></li>
-   <li>D becomes permanent. From D, E improves to:
-     <div class="math">$$E=3+1=4$$</div></li>
-   <li>E becomes permanent. From E, T gets its label:
-     <div class="math">$$T=4+5=9$$</div></li>
-   <li>C becomes permanent. The label of F stays:
-     <div class="math">$$F=6$$</div></li>
-   <li>F becomes permanent. From F, T improves to:
-     <div class="math">$$T=6+2=8$$</div></li>
-   <li>T becomes permanent, so the shortest distance from S to T is:
-     <div class="math">$$8$$</div></li>
-  </ol>
-  <table class="grid"><thead><tr><th scope="col">Vertex</th><th scope="col">Shortest path from S</th><th scope="col">Length</th></tr></thead><tbody>
-   <tr><td>A</td><td>S-A</td><td>1</td></tr>
-   <tr><td>B</td><td>S-B</td><td>3</td></tr>
-   <tr><td>C</td><td>S-B-C</td><td>5</td></tr>
-   <tr><td>D</td><td>S-A-D</td><td>3</td></tr>
-   <tr><td>E</td><td>S-A-D-E</td><td>4</td></tr>
-   <tr><td>F</td><td>S-B-F</td><td>6</td></tr>
-   <tr><td>T</td><td>S-B-F-T</td><td>8</td></tr>
-  </tbody></table></div></details>
-    </article>
-    <article class="item" id="x239">
-      <div class="item-head"><h3>Exercise 2.39: latest times at G, E and B</h3><span class="ref">Wilson</span></div>
-      <div class="statement"><p><strong>Problem.</strong> In the critical path problem in the text (Figure 2.37), calculate the latest times at which we can reach the vertices G, E and B.</p></div>
-      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-37.png" alt="Book Figure 2.37: the activity network for the critical path" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.37: the activity network for the critical path (screenshot from Wilson).</figcaption></figure>
-      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-38.png" alt="Book Figure 2.38: the activity network with earliest times" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.38: the same activity network with the earliest times circled (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
-   <li><strong>Earliest times</strong> (left to right):
-     <div class="math">$$A=0,\ B=3,\ C=2,\ D=5,\ F=11,\ E=9,\ G=10,\ H=12,\ I=13,\ J=17,\ K=18,\ L=22$$</div>
-     The job takes
-     <div class="math">$$22$$</div></li>
-   <li><strong>Latest times</strong> (right to left, starting with <span>$$L=22$$</span>):
-     <div class="math">$$J=22-5=17,\quad K=22-3=19,\quad H=\min(17-5,\ 22-9,\ 19-6)=12$$</div>
-     <div class="math">$$I=19-2=17,\quad F=\min(12-1,\ 17-2)=11,\quad G=17-5=12$$</div></li>
-   <li>E has arcs to G and to H, so its latest time is:
-     <div class="math">$$E=\min(12-1,\ 12-2)=10$$</div></li>
-   <li>B has arcs to D, E and C. D's latest time is G's latest minus 3, which is 9. So B's latest time is:
-     <div class="math">$$B=\min(9-2,\ 10-4,\ \text{latest}(C)-2)=\min(7,\ 6,\ \ldots)=6$$</div></li>
-  </ol>
-  <p><strong>Answer.</strong> The latest times are:</p>
-    <div class="math">$$G=12,\quad E=10,\quad B=6$$</div></div></details>
-    </article>
-    <article class="item" id="x240">
-      <div class="item-head"><h3>Exercise 2.40: longest path from A to G in Figure 2.44</h3><span class="ref">Wilson</span></div>
-      <div class="statement"><p><strong>Problem.</strong> Find the longest path from A to G in the network of Figure 2.44.</p></div>
-      <figure class="book-fig" style="margin:12px 0"><img src="assets/book-figures/ch2-fig2-44.png" alt="Book Figure 2.44: network for Exercise 2.40" style="max-width:640px;width:100%;background:#fff"><figcaption class="muted">Book Figure 2.44: network for Exercise 2.40 (screenshot from Wilson).</figcaption></figure>
-      <details class="solution" open><summary>Solution</summary><div><p>Figure 2.44 is an acyclic digraph, so we can label the vertices in order A, B, C, D, F, E, G, and take the largest sum into each vertex.</p>
-  <ol class="steps">
-   <li>A gets its label:
-     <div class="math">$$A=0$$</div>
-     B gets its label:
-     <div class="math">$$B=30$$</div>
-     C takes the larger of two sums:
-     <div class="math">$$C=\max(50,\ 30+19)=50$$</div></li>
-   <li>D and F take the largest sums:
-     <div class="math">$$D=\max(30+6,\ 50+12)=62,\quad F=\max(50+10,\ 62+23)=85$$</div></li>
-   <li>E takes the largest sum:
-     <div class="math">$$E=\max(30+40,\ 62+35,\ 85+11)=97$$</div></li>
-   <li>G takes the largest sum:
-     <div class="math">$$G=\max(97+8,\ 85+20)=105$$</div></li>
-  </ol>
-  <p><strong>Answer.</strong> The longest path from A to G has length 105. Two paths achieve it: A-C-D-E-G and A-C-D-F-G. Their lengths are:</p>
-  <div class="math">$$50+12+35+8=105$$</div>
-  <div class="math">$$50+12+23+20=105$$</div></div></details>
-    </article>
+    <p class="muted" id="moved-ex">Exercises on shortest and critical paths are in Section 6: <a class="goto" data-goto="x239"></a>, <a class="goto" data-goto="x240"></a>.</p>
 <article class="item" id="x244">
       <div class="item-head"><h3>Exercise 2.44: triangle-free graphs on 2k vertices have at most k&sup2; edges</h3><span class="ref">Wilson 2.44</span></div>
       <div class="statement"><p><strong>Problem.</strong> A triangle is three vertices that are all joined to each other. A graph with no triangle is triangle-free.</p><p><strong>Question.</strong></p>
