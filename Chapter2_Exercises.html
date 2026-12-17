@@ -58,7 +58,7 @@
     <h3 class="part-h">Section 2.1: connectivity (up to Theorem 2.4)</h3>
 
 <article class="concept" id="c2walk">
-      <h3>Walks, trails, paths and cycles</h3>
+      <h3>Walks, trails, paths and cycles <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <details class="background"><summary>Background: going from one vertex to another</summary><div><p>A walk is a route through a graph: you follow edges, one after another. The rules below make the route stricter, step by step.</p></div></details>
       <div class="book-def"><p><strong>Wilson's definitions (Section 2.1):</strong> A <em>walk</em> in G is a finite sequence of edges</p>
         <div class="math">$$v_0v_1,\ v_1v_2,\ \ldots,\ v_{m-1}v_m$$</div>
@@ -78,39 +78,54 @@
 
     <article class="concept" id="c2bip">
       <h3>Theorem 2.1: bipartite graphs and even cycles</h3>
-      <details class="background"><summary>Background: two colours with no clash</summary><div><p>A graph is bipartite if its vertices split into two sets A and B so that every edge joins A to B. Equivalently, you can colour the vertices with two colours so that no edge has two ends of the same colour.</p></div></details>
+      <details class="background"><summary>Background: two colours with no clash</summary><div><ul class="points"><li>A graph is bipartite if its vertices split into two sets A and B.</li><li>Every edge goes from A to B.</li><li>Same thing: colour the vertices with two colours so that no edge has two ends of the same colour.</li></ul></div></details>
       <div class="book-def"><p><strong>Theorem 2.1 (Wilson).</strong> A graph G is bipartite if and only if every cycle of G has even length.</p></div>
       <h4 class="sub-h">Proof</h4>
+      <p>"If and only if" means two parts. We prove both.</p>
       <p><strong>Part 1: if G is bipartite, every cycle has even length.</strong></p>
-      <p>Proof:</p>
       <ol class="steps">
-        <li>Since G is bipartite, we can divide its vertices into two disjoint sets A and B.</li>
-        <li>Every edge connects a vertex from A to a vertex from B.</li>
-        <li>Consider a cycle:
-          <div class="math">$$v_0 \to v_1 \to v_2 \to \cdots \to v_m \to v_0$$</div>
+        <li>G is bipartite, so its vertices split into two sets A and B.</li>
+        <li>Every edge joins a vertex of A to a vertex of B.</li>
+        <li>Take any cycle and start at a vertex \(v_0\) in A:
+          <div class="math">$$v_0 \to v_1 \to v_2 \to \cdots \to v_{m-1} \to v_0$$</div>
         </li>
-        <li>Assume v<sub>0</sub> belongs to A. Since edges connect different sets, the vertices must alternate:
+        <li>Each edge changes the set, so the vertices alternate:
           <div class="math">$$A \to B \to A \to B \to \cdots$$</div>
         </li>
-        <li>To return to the starting vertex v<sub>0</sub>, we must return to set A. Therefore, the cycle must contain an even number of edges.</li>
+        <li>The cycle ends back at \(v_0\), which is in A. We only come back to A after an even number of steps.</li>
+        <li>So the number of edges m is even. Every cycle has even length. &#9633;</li>
       </ol>
-      <p>Hence, every cycle has even length. &#9633;</p>
       <p><strong>Part 2: if every cycle has even length, G is bipartite.</strong></p>
-      <p>Proof:</p>
       <ol class="steps">
-        <li>Choose any vertex v in the connected graph G. (If G is not connected, apply the argument to each component.)</li>
-        <li>Divide all vertices into two sets:
-          <ul>
-            <li><strong>Set A:</strong> vertices whose shortest distance from v is even (0, 2, 4, ...).</li>
-            <li><strong>Set B:</strong> vertices whose shortest distance from v is odd (1, 3, 5, ...).</li>
+        <li>Assume G is connected. If not, do the same in each component.</li>
+        <li>Pick any vertex v. Make two sets:
+          <ul class="points">
+            <li><strong>A:</strong> vertices at even distance from v (0, 2, 4, ...).</li>
+            <li><strong>B:</strong> vertices at odd distance from v (1, 3, 5, ...).</li>
           </ul>
         </li>
-        <li>Now, suppose two vertices belonging to the same set are connected by an edge.</li>
-        <li>Their shortest paths to v have the same length, so they have the same parity. The two shortest paths and the edge between them form a closed walk of odd length, and such a walk contains an odd cycle.</li>
-        <li>But this contradicts the given condition that every cycle has even length.</li>
-        <li>Therefore, no two vertices within the same set can be adjacent. Every edge must connect a vertex from A to a vertex from B.</li>
+        <li>We must show that no edge has both ends in A, or both ends in B. Suppose, for a contradiction, that an edge xy has both ends in the same set.</li>
+        <li>x and y are in the same set. So their distances from v are both even, or both odd.
+          <ul class="points">
+            <li>Let P be a shortest path from v to x.</li>
+            <li>Let Q be a shortest path from v to y.</li>
+            <li>The length of a path is its number of edges. Write it \(|P|\) and \(|Q|\).</li>
+            <li>So \(|P|\) and \(|Q|\) are both even, or both odd.</li>
+            <li>Now walk: from v along P to x, across the edge xy, then back along Q to v.</li>
+            <li>This walk ends where it began. Its length is \(|P|\) plus 1 (for the edge xy) plus \(|Q|\).</li>
+          </ul>
+          <div class="math">$$|P| + 1 + |Q|$$</div>
+          <ul class="points">
+            <li>If both are even: even + 1 + even is odd.</li>
+            <li>If both are odd: odd + 1 + odd is odd.</li>
+          </ul>
+          <div class="math">$$\text{even} + 1 + \text{even} = \text{odd} \qquad \text{odd} + 1 + \text{odd} = \text{odd}$$</div>
+          <p>Either way, the walk has odd length.</p>
+        </li>
+        <li>A closed walk of odd length always contains an odd cycle.</li>
+        <li>But every cycle of G is even. This is a contradiction.</li>
+        <li>So every edge joins A to B. G is bipartite. &#9633;</li>
       </ol>
-      <p>Hence, G is bipartite. &#9633;</p>
       <div class="viz" data-viz="ch2bip" data-goto="c2bip"></div>
       <h4 class="sub-h">The method: two-colouring test</h4>
       <div class="key-box">
@@ -166,7 +181,7 @@
     </article>
 
     <article class="concept" id="c2menger">
-      <h3>Menger's Theorem (Theorem 2.4)</h3>
+      <h3>Menger's Theorem (Theorem 2.4) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <p><strong>Important theorem</strong></p>
       <p><strong>Textbook statement:</strong></p>
       <p>A graph \(G\) is \(k\)-edge-connected if and only if any two distinct vertices of \(G\) are joined by at least \(k\) paths, no two of which have any edges in common.</p>
@@ -192,7 +207,7 @@
     </article>
 
     <article class="concept" id="c2sep">
-      <h3>Separating Set and Cut-Vertex</h3>
+      <h3>Separating Set and Cut-Vertex <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <p>Now the textbook introduces a similar concept, but instead of removing edges, we remove vertices.</p>
       <h4 class="sub-h">Separating Set</h4>
       <p>A separating set in a connected graph \(G\) is a set of vertices whose deletion makes the graph disconnected.</p>
@@ -226,7 +241,7 @@
     </article>
 
     <article class="concept" id="c2kappa">
-      <h3>Vertex Connectivity \(\kappa(G)\)</h3>
+      <h3>Vertex Connectivity \(\kappa(G)\) <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <p>The textbook defines vertex connectivity as:</p>
       <div class="math">$$\boxed{\kappa(G)=\text{size of the smallest separating set}}$$</div>
       <p>In simple words:</p>
@@ -251,7 +266,7 @@
         <tr><td>2-connected</td><td>At least 2 vertices must be removed.</td></tr>
         <tr><td>3-connected</td><td>At least 3 vertices must be removed.</td></tr>
       </table>
-      <h3>Relationship between 2-connected graphs and paths</h3>
+      <h3>Relationship between 2-connected graphs and paths <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <p>Your textbook gives another important result:</p>
       <p>A graph with at least 3 vertices is 2-connected if and only if any two distinct vertices are joined by at least two paths with no other vertices in common.</p>
       <div class="viz" data-viz="twoiff" data-goto="c2kappa"></div>
@@ -265,7 +280,7 @@
       <p>If two vertices have two internally vertex-disjoint paths, removing any single internal vertex cannot destroy both paths.</p>
       <div class="viz" data-viz="twoconn" data-goto="c2kappa"></div>
       <p>This is the key idea behind 2-connectivity.</p>
-      <h3>Final exam revision</h3>
+      <h3>Final exam revision <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <table>
         <tr><th>Term</th><th>Definition</th></tr>
         <tr><td>Edge-disjoint paths</td><td>Paths that share no edges.</td></tr>
@@ -327,7 +342,7 @@
     </article>
 
     <article class="concept" id="c2infinite">
-      <h3>Theorems 2.14 and 2.15: infinite Eulerian graphs</h3>
+      <h3>Theorems 2.14 and 2.15: infinite Eulerian graphs <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <div class="book-def"><p><strong>Theorem 2.14 (Wilson).</strong> Let G be a countable connected graph which is Eulerian. Then (i) G has no vertices of odd degree; (ii) for each finite subgraph H of G, the infinite graph K obtained by deleting the edges of H has at most two infinite components; (iii) if, in addition, each vertex of H has even degree, then K has exactly one infinite component.</p></div>
       <div class="book-def"><p><strong>Theorem 2.15 (Wilson).</strong> If G is a connected countable graph, then G is Eulerian if and only if conditions (i), (ii) and (iii) of Theorem 2.14 are satisfied.</p></div>
       <ul class="points">
@@ -344,7 +359,7 @@
 
 
     <article class="concept" id="c2tsp">
-      <h3>The travelling salesman problem</h3>
+      <h3>The travelling salesman problem <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3>
       <div class="book-def"><p><strong>Definition (Wilson, Section 2.4).</strong> In a weighted complete graph, find a Hamiltonian cycle (a tour through every vertex once, back to the start) with the least total weight.</p></div>
       <ul class="points">
         <li><strong>No efficient method is known.</strong> For
@@ -561,6 +576,7 @@
       <div class="item-head"><h3>Exercise 2.44: triangle-free graphs on 2k vertices have at most k&sup2; edges</h3><span class="ref">Wilson 2.44</span></div>
       <div class="statement"><p><strong>Problem.</strong> A triangle is three vertices that are all joined to each other. A graph with no triangle is triangle-free.</p><p><strong>Question.</strong></p>
       <div class="math">$$\text{Let } G \text{ be a simple graph on } 2k \text{ vertices with no triangle.}$$</div>
+      <p><a class="doubt-cite" href="#doubt-what-is-k" data-tip="In Exercise 2.44, what is k?" aria-label="Doubt 1: what is k">D1</a></p>
       <p>Prove, by induction on k, that G has at most</p>
       <div class="math">$$k^2 \text{ edges.}$$</div>
       <p>Give an example where this bound is reached.</p></div>
@@ -588,8 +604,12 @@
 <p>Now consider a triangle-free graph \(G\) with \(2k\) vertices.</p>
 <p>Choose any edge \(uv\).</p>
 <p>Since the graph contains no triangles, \(u\) and \(v\) cannot have a common neighbour. Otherwise, \(u,v\) and their common neighbour would form a triangle.</p>
-<p>Therefore, their neighbours (excluding each other) must be distinct.</p>
-<p>There are \(2k-2\) vertices remaining after choosing \(u\) and \(v\).</p>
+<p>Take away u and v. There are \(2k-2\) other vertices. Count the edges at u and at v:</p>
+<ul class="points">
+<li>Each other vertex is joined to at most one of u and v. It cannot be joined to both.</li>
+<li>So at most \(2k-2\) edges go from u or v to the other vertices.</li>
+<li>The edge uv itself is counted once in \(\deg(u)\) and once in \(\deg(v)\). That is 2 more. <a class="doubt-cite" href="#doubt-plus-two" data-tip="Why is there a +2 in deg(u) + deg(v) at most (2k - 2) + 2?" aria-label="Doubt 2: why plus 2">D2</a></li>
+</ul>
 <p>Hence,</p>
 <div class="math">$$\deg(u)+\deg(v) \leq (2k-2)+2$$</div>
 <div class="math">$$\boxed{\deg(u)+\deg(v)\leq 2k}$$</div>
@@ -793,16 +813,23 @@
       <div class="item-head"><h3>PP 49: every edge in exactly one cycle implies Eulerian <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
       <div class="statement"><p><strong>Problem.</strong> Let G be a connected graph with at least two vertices in which every edge belongs to exactly one cycle. Prove that G is Eulerian.</p></div>
       <div class="viz" data-viz="pp49" data-goto="pp49"></div>
-      <details class="solution" open><summary>Solution</summary><div><ol class="steps">
-     <li>By Theorem 2.9, it is enough to show every vertex v has even degree.</li>
-     <li>Each cycle through v uses exactly two edges at v.</li>
-     <li>Every edge at v lies in exactly one cycle, so no edge belongs to two of these cycles. The cycles through v therefore use disjoint pairs of edges at v.</li>
-     <li>So
+      <details class="solution" open><summary>Solution</summary><div>
+    <p><strong>Plan.</strong> Theorem 2.9 says a connected graph is Eulerian when every vertex has even degree. G is connected. So we only show that every vertex has even degree.</p>
+    <ol class="steps">
+     <li><strong>Pick any vertex v.</strong> Look at the edges at v. There are deg(v) of them.</li>
+     <li><strong>Every edge at v is in exactly one cycle.</strong> That cycle goes through v.</li>
+     <li><strong>A cycle through v uses exactly two edges at v.</strong> It comes in on one edge and goes out on another.</li>
+     <li><strong>No edge is shared.</strong> An edge lies in only one cycle. So two different cycles through v never use the same edge at v.</li>
+     <li><strong>So the edges at v split into pairs,</strong> one pair for each cycle through v.
      <div class="math">$$\deg(v)=2\times(\text{number of cycles through } v)$$</div>
-     which is even.</li>
-     <li>G is connected and every degree is even, so G is Eulerian.</li>
+     This is an even number.</li>
+     <li><strong>Every vertex has even degree and G is connected.</strong> So G is Eulerian. &#9633;</li>
     </ol>
-    <p>In the figure, the vertex v lies on two triangles. Its degree is 4, and every other vertex has degree 2.</p></div></details>
+    <ul class="points">
+     <li>In the figure, v is on two triangles.</li>
+     <li>Each triangle uses 2 edges at v. So deg(v) = 2 &times; 2 = 4.</li>
+     <li>Every other vertex is on one triangle, so it has degree 2.</li>
+    </ul></div></details>
     </article>
     <article class="item" id="pp50">
       <div class="item-head"><h3>PP 50: deciding Eulerian from the adjacency matrix <span class="gl-mark" title="Not in the CSE 817 exam guideline. Kept and marked.">Not in guideline</span></h3><span class="ref">Practice problem</span></div>
@@ -845,7 +872,36 @@
   <section class="doubts" id="doubts" aria-labelledby="doubts-h">
     <h2 id="doubts-h">My doubts</h2>
     <p>Questions about this chapter are saved here, each with its answer.</p>
-    <p class="muted">No doubts yet.</p>
+    <article class="entry" id="doubt-what-is-k">
+      <h3>D1 · In Exercise 2.44, what is k?</h3>
+      <p><strong>Question:</strong> In "triangle-free graphs on 2k vertices have at most k&sup2; edges", what is k?</p>
+      <p><strong>Answer:</strong> k is just a counting number: 1, 2, 3, and so on. It is half the number of vertices.</p>
+      <ul class="points">
+        <li>The graph has 2k vertices. So the number of vertices is always even.</li>
+        <li>k = 1: 2 vertices, at most 1 edge.</li>
+        <li>k = 2: 4 vertices, at most 4 edges.</li>
+        <li>k = 3: 6 vertices, at most 9 edges.</li>
+        <li>The best graph splits the 2k vertices into two sides of k vertices each. Every vertex on one side is joined to every vertex on the other side. This is \(K_{k,k}\).</li>
+        <li>It has \(k \times k = k^2\) edges, and it has no triangle.</li>
+      </ul>
+      <p>The induction goes from k - 1 to k. That means it adds 2 vertices at a time.</p>
+      <div class="viz" data-viz="ch2turan"></div>
+    </article>
+    <article class="entry" id="doubt-plus-two">
+      <h3>D2 · Why +2 in deg(u) + deg(v) &le; (2k - 2) + 2?</h3>
+      <p><strong>Question:</strong> In Exercise 2.44, why is the bound \(\deg(u)+\deg(v) \le (2k-2)+2\)? Where does the +2 come from?</p>
+      <p><strong>Answer:</strong> The +2 is the edge uv, counted once at u and once at v.</p>
+      <ul class="points">
+        <li>The graph has 2k vertices. Besides u and v there are 2k - 2 others.</li>
+        <li>No triangle means u and v share no neighbour. So each other vertex touches at most one of them.</li>
+        <li>That gives at most 2k - 2 edges from u or v to the others. This is the 2k - 2 part.</li>
+        <li>The edge uv goes from u to v. It is one edge at u, so it adds 1 to \(\deg(u)\).</li>
+        <li>The same edge is one edge at v, so it adds 1 to \(\deg(v)\). Together that is +2.</li>
+      </ul>
+      <p>Total: \(\deg(u)+\deg(v) \le (2k-2)+2 = 2k\).</p>
+      <p class="example-intro">Example: k = 3, so 6 vertices. u and v are joined. The 4 other vertices can each touch u or v, not both.</p>
+      <div class="viz" data-viz="ch2plus2"></div>
+    </article>
   </section>
 
   <nav class="section-nav" id="section-nav" aria-label="Section navigation"></nav>
